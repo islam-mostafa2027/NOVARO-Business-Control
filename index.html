@@ -4550,7 +4550,7 @@ function employeeLeaveReportData(year){
   const item=employees.get(id);if(row.code)item.code=row.code;if(row.name)item.name=row.name;if(row.jobTitle)item.jobTitle=row.jobTitle;
   for(const [date,value] of Object.entries(row.days||{})){if(!String(date).startsWith(String(year)+"-"))continue;const mark=String(value||"").trim().toUpperCase();if((mark==="H"||mark==="V")&&!item.days.has(date))item.days.set(date,mark);}
  }}
- return [...employees.values()].map(item=>{const months=Array.from({length:12},(_,i)=>({month:i+1,h:0,v:0,total:0}));for(const [date,mark] of item.days){const month=Number(date.slice(5,7));if(month>=1&&month<=12){const x=months[month-1];if(mark==="H")x.h++;else x.v++;x.total++;}}const h=months.reduce((a,x)=>a+x.h,0),v=months.reduce((a,x)=>a+x.v,0);return {...item,months,h,v,total:h+v};}).sort((a,b)=>String(a.name).localeCompare(String(b.name),language==="en"?"en":"ar"));
+ return [...employees.values()].filter(item=>item.name.trim()||item.code.trim()||item.jobTitle.trim()||item.days.size).map(item=>{const months=Array.from({length:12},(_,i)=>({month:i+1,h:0,v:0,total:0}));for(const [date,mark] of item.days){const month=Number(date.slice(5,7));if(month>=1&&month<=12){const x=months[month-1];if(mark==="H")x.h++;else x.v++;x.total++;}}const h=months.reduce((a,x)=>a+x.h,0),v=months.reduce((a,x)=>a+x.v,0);return {...item,months,h,v,total:h+v};});
 }
 function employeeLeaveReportYears(){const years=new Set([String(new Date().getFullYear())]);for(const sheet of employeeAttendanceSheets)for(const row of employeeAttendanceRows(sheet))for(const date of Object.keys(row.days||{})){const y=String(date).slice(0,4);if(/^\d{4}$/.test(y))years.add(y);}return [...years].sort((a,b)=>Number(b)-Number(a));}
 function employeeLeaveReportMarkup(branch){
