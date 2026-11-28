@@ -4533,7 +4533,7 @@ function employeeAttendanceViewMarkup(branch,title,view){
  if(view==="balances"){
   root.querySelector(".hka-title-stack .hka-zoom-controls")?.remove();
   root.querySelector(".hka-heading")?.remove();root.querySelector(".hka-table-wrap")?.remove();root.querySelector(".hka-tabs-row:not(.eha-leave-tabs-row)")?.remove();
-  const actions=root.querySelector(".hka-actions");if(actions){const save=actions.querySelector("#ehaSave"),status=actions.querySelector("#ehaStatus");actions.querySelectorAll("button").forEach(button=>{if(button!==save)button.remove();});}
+  const actions=root.querySelector(".hka-actions");if(actions){actions.classList.add("eha-balance-actions");const save=actions.querySelector("#ehaSave");actions.querySelectorAll("button").forEach(button=>{if(button!==save)button.remove();});}
   const stack=root.querySelector(".hka-title-stack");if(stack){const heading=document.createElement("div");heading.className="hka-title-line";heading.innerHTML="<h3>"+(language==="en"?"Leave Balances":"أرصدة الإجازات")+"</h3>";stack.appendChild(heading);}
   root.querySelector(".eha-vacation-header")?.remove();
   const panel=root.querySelector("#ehaVacationPanel");
@@ -13545,3 +13545,4 @@ html body #app#app .eha-page .eha-leave-table tbody td:nth-child(3) input{
   padding-inline:2px!important;
 }
 </style>
+\n<style id="novaro-leave-balance-save-width-v1">\n#app .eha-page .eha-balance-actions{padding:0!important;border:0!important;background:transparent!important;}\n#app .eha-page .eha-balance-actions .hka-action-grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important;}\n#app .eha-page .eha-balance-actions .hka-action-grid #ehaSave{grid-column:1/-1!important;width:100%!important;min-width:0!important;}\n</style>\n
