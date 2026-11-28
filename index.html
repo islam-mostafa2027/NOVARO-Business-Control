@@ -11390,6 +11390,100 @@ html[data-novaro-mode="light"] body #app .app-header.novaro-header-column .heade
   box-shadow:none!important;
 }
 </style>
+
+<style id="novaro-leave-report-compact-and-eha-sticky-fix-v1">
+/* Leave report: the month label is ordinary content, not a frozen attendance-name column. */
+#app .elr-leave-report .elr-report-detail-wrap{
+ width:100%!important;max-width:100%!important;overflow-x:auto!important;
+ -webkit-overflow-scrolling:touch!important;overscroll-behavior-inline:contain!important;
+}
+#app .elr-leave-report .elr-report-detail-table{
+ width:max-content!important;min-width:0!important;max-width:100%!important;
+ table-layout:auto!important;border-collapse:collapse!important;margin:0!important;
+}
+#app .elr-leave-report .elr-report-detail-table th,
+#app .elr-leave-report .elr-report-detail-table td{
+ box-sizing:border-box!important;padding:4px 9px!important;
+ height:29px!important;min-height:29px!important;line-height:1.2!important;
+ white-space:nowrap!important;text-align:center!important;vertical-align:middle!important;
+ font-size:11px!important;
+}
+#app .elr-leave-report .elr-report-detail-table thead th{
+ height:31px!important;min-height:31px!important;padding:5px 9px!important;font-size:11px!important;
+}
+#app .elr-leave-report .elr-report-detail-table tfoot th{
+ height:30px!important;min-height:30px!important;padding:5px 9px!important;font-weight:800!important;
+}
+#app .elr-leave-report .elr-report-detail-table .hka-name{
+ position:static!important;inset-inline-start:auto!important;inset-inline-end:auto!important;
+ z-index:auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+}
+#app .elr-leave-report .elr-report-detail-table th:not(.hka-name),
+#app .elr-leave-report .elr-report-detail-table td:not(.hka-name){
+ width:auto!important;min-width:34px!important;max-width:none!important;
+}
+@media(max-width:600px){
+ #app .elr-leave-report .elr-report-detail-table th,
+ #app .elr-leave-report .elr-report-detail-table td{padding:4px 7px!important;font-size:10px!important;}
+}
+
+/* Employee attendance: keep the identity columns pinned to the logical start edge
+   while the date columns scroll. Explicit widths keep sticky offsets in sync. */
+#app#app .eha-page .hka-table-wrap{
+ position:relative!important;width:100%!important;max-width:100%!important;
+ overflow:auto!important;-webkit-overflow-scrolling:touch!important;
+ overscroll-behavior-inline:contain!important;isolation:isolate!important;
+}
+#app#app .eha-page .eha-table{
+ width:max-content!important;min-width:100%!important;table-layout:fixed!important;
+ border-collapse:separate!important;border-spacing:0!important;
+}
+#app#app .eha-page .eha-table th.hka-seq,
+#app#app .eha-page .eha-table td.hka-seq{
+ position:sticky!important;inset-inline-start:0!important;
+ box-sizing:border-box!important;width:24px!important;min-width:24px!important;max-width:24px!important;
+ z-index:6!important;background:var(--card)!important;
+}
+#app#app .eha-page .eha-table th.eha-code,
+#app#app .eha-page .eha-table td.eha-code{
+ position:sticky!important;inset-inline-start:24px!important;
+ box-sizing:border-box!important;width:82px!important;min-width:82px!important;max-width:82px!important;
+ z-index:5!important;background:var(--card)!important;
+}
+#app#app .eha-page .eha-table th.hka-name,
+#app#app .eha-page .eha-table td.hka-name{
+ position:sticky!important;inset-inline-start:106px!important;
+ box-sizing:border-box!important;width:128px!important;min-width:128px!important;max-width:128px!important;
+ z-index:4!important;background:var(--card)!important;
+}
+#app#app .eha-page .eha-table th.eha-job-title,
+#app#app .eha-page .eha-table td.eha-job-title{
+ position:sticky!important;inset-inline-start:234px!important;
+ box-sizing:border-box!important;width:72px!important;min-width:72px!important;max-width:72px!important;
+ z-index:4!important;background:var(--card)!important;
+}
+#app#app .eha-page .eha-table thead th.hka-seq{z-index:16!important;background:var(--bg,#f6f7f4)!important;}
+#app#app .eha-page .eha-table thead th.eha-code{z-index:15!important;background:var(--bg,#f6f7f4)!important;}
+#app#app .eha-page .eha-table thead th.hka-name,
+#app#app .eha-page .eha-table thead th.eha-job-title{z-index:14!important;background:var(--bg,#f6f7f4)!important;}
+#app#app .eha-page .eha-table.hka-selection-mode th.hka-seq,
+#app#app .eha-page .eha-table.hka-selection-mode td.hka-seq{inset-inline-start:24px!important;}
+#app#app .eha-page .eha-table.hka-selection-mode th.eha-code,
+#app#app .eha-page .eha-table.hka-selection-mode td.eha-code{inset-inline-start:48px!important;}
+#app#app .eha-page .eha-table.hka-selection-mode th.hka-name,
+#app#app .eha-page .eha-table.hka-selection-mode td.hka-name{inset-inline-start:130px!important;}
+#app#app .eha-page .eha-table.hka-selection-mode th.eha-job-title,
+#app#app .eha-page .eha-table.hka-selection-mode td.eha-job-title{inset-inline-start:258px!important;}
+#app#app .eha-page .eha-table.hka-selection-mode th.hka-row-select-col,
+#app#app .eha-page .eha-table.hka-selection-mode td.hka-row-select-col{
+ position:sticky!important;inset-inline-start:0!important;width:24px!important;
+ min-width:24px!important;max-width:24px!important;z-index:17!important;
+ background:var(--card)!important;box-sizing:border-box!important;
+}
+#app#app .eha-page .eha-table.hka-selection-mode thead th.hka-row-select-col{
+ z-index:18!important;background:var(--bg,#f6f7f4)!important;
+}
+</style>
 </body>
 
 
