@@ -4531,6 +4531,7 @@ function employeeAttendanceViewMarkup(branch,title,view){
  const leaveCard=root.querySelector(".eha-vacation-card");
  if(view==="attendance"){leaveCard?.remove();return template.innerHTML;}
  if(view==="balances"){
+  root.querySelector(".hka-title-stack .hka-zoom-controls")?.remove();
   root.querySelector(".hka-heading")?.remove();root.querySelector(".hka-table-wrap")?.remove();root.querySelector(".hka-tabs-row:not(.eha-leave-tabs-row)")?.remove();
   const actions=root.querySelector(".hka-actions");if(actions){const save=actions.querySelector("#ehaSave"),status=actions.querySelector("#ehaStatus");actions.querySelectorAll("button").forEach(button=>{if(button!==save)button.remove();});}
   const stack=root.querySelector(".hka-title-stack");if(stack){const heading=document.createElement("div");heading.className="hka-title-line";heading.innerHTML="<h3>"+(language==="en"?"Leave Balances":"أرصدة الإجازات")+"</h3>";stack.appendChild(heading);}
