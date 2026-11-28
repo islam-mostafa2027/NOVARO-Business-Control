@@ -5992,7 +5992,7 @@ document.addEventListener("click",async e=>{
  
  if(e.target.closest("[data-toggle-headcount-leaves]")){
   branchCommunicationInlineOpen=false;branchLeaveMenuOpen=!branchLeaveMenuOpen;branchAttendanceMenuOpen=false;
-  const workforceButton=document.querySelector("[data-hc-workforce-rebuilt=\\"workforce\\"]"),workforcePanel=document.getElementById("hcWorkforcePanel");
+   const workforceButton=document.querySelector('[data-hc-workforce-rebuilt="workforce"]'),workforcePanel=document.getElementById("hcWorkforcePanel");
   if(workforcePanel)workforcePanel.hidden=true;if(workforceButton){workforceButton.classList.remove("is-active");workforceButton.setAttribute("aria-expanded","false");}
   render();return;
  }
