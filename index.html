@@ -4534,9 +4534,10 @@ function employeeAttendanceViewMarkup(branch,title,view){
   root.querySelector(".hka-heading")?.remove();root.querySelector(".hka-table-wrap")?.remove();root.querySelector(".hka-tabs-row:not(.eha-leave-tabs-row)")?.remove();
   const actions=root.querySelector(".hka-actions");if(actions){const save=actions.querySelector("#ehaSave"),status=actions.querySelector("#ehaStatus");actions.querySelectorAll("button").forEach(button=>{if(button!==save)button.remove();});}
   const stack=root.querySelector(".hka-title-stack");if(stack){const heading=document.createElement("div");heading.className="hka-title-line";heading.innerHTML="<h3>"+(language==="en"?"Leave Balances":"أرصدة الإجازات")+"</h3>";stack.appendChild(heading);}
-  const toggle=root.querySelector("[data-eha-vacation-toggle]"),panel=root.querySelector("#ehaVacationPanel");
-  if(toggle){toggle.setAttribute("aria-expanded","true");const label=toggle.querySelector(".eha-vacation-label");if(label)label.textContent=language==="en"?"Leave Balances":"أرصدة الإجازات";const chevron=toggle.querySelector(".eha-vacation-chevron");if(chevron)chevron.textContent="⌃";}
-  if(panel)panel.hidden=false;return template.innerHTML;
+  root.querySelector(".eha-vacation-header")?.remove();
+  const panel=root.querySelector("#ehaVacationPanel");
+  if(panel){panel.hidden=false;panel.removeAttribute("hidden");}
+  return template.innerHTML;
  }
  return html;
 }
