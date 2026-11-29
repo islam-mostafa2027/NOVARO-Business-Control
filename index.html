@@ -5033,6 +5033,17 @@ async function loadBranchPerformanceSummaryCopy(branchId){
   if(status)status.textContent=(language==="en"?"Could not load saved values: ":"تعذر تحميل البيانات: ")+(error.message||String(error));
  }
 }
+function applyMonthlySalesTargetToStatistics(month,monthlyTarget,tableRoot=document.querySelector(".sales-report-page .sales-statistics-table")){
+ const parts=statisticsMonthParts(month);if(!parts||!tableRoot)return;
+ const amount=Number(monthlyTarget);if(!Number.isFinite(amount)||amount<0)return;
+ const dayCount=parts.days||new Date(parts.year,parts.monthIndex+1,0).getDate();
+ const weights=Array.from({length:dayCount},(_,index)=>[4,5,6].includes(new Date(parts.year,parts.monthIndex,index+1).getDay())?1.5:1);
+ const totalWeight=weights.reduce((sum,value)=>sum+value,0),raw=weights.map(weight=>amount*weight/totalWeight);
+ const allocations=raw.map(Math.floor);let remainder=Math.round(amount)-allocations.reduce((sum,value)=>sum+value,0);
+ raw.map((value,index)=>({index,fraction:value-Math.floor(value)})).sort((a,b)=>b.fraction-a.fraction||a.index-b.index).slice(0,remainder).forEach(item=>allocations[item.index]++);
+ tableRoot.querySelectorAll("tbody tr").forEach((row,index)=>{const field=row.querySelector("[data-stat-target]");if(!field)return;field.value=String(allocations[index]??"");field.readOnly=true;field.setAttribute("aria-readonly","true");field.title=language==="en"?"Automatically calculated from the monthly Sales Target":"محسوب تلقائيًا من مستهدف المبيعات الشهري";});
+ syncStatisticsMonthlyTotals();
+}
 async function saveBranchPerformanceSummaryCopy(button){
  const card=button.closest(".novaro-branch-performance-copy");
  const status=card?.querySelector("[data-branch-performance-copy-status]");
@@ -5054,6 +5065,7 @@ async function saveBranchPerformanceSummaryCopy(button){
  try{
   const result=await db.from("branch_communication_metrics").upsert(payload,{onConflict:"branch_id"});
   if(result.error)throw result.error;
+  if(payload.sales_target!==null)applyMonthlySalesTargetToStatistics(salesStatisticsSelectedMonth||salesReportSelectedMonth,payload.sales_target);
   show(language==="en"?"Indicators saved successfully.":"تم حفظ المؤشرات بنجاح.");
  }catch(error){show((language==="en"?"Could not save: ":"تعذر الحفظ: ")+(error.message||String(error)));}
  finally{button.disabled=false;}
@@ -5819,18 +5831,19 @@ document.addEventListener("click",async e=>{
   const loadButton=e.target.closest("#loadSalesMonth");loadButton.disabled=true;if(status)status.textContent=language==="en"?"Loading...":"جارٍ التحميل...";
   try{
    const statisticsMonth=salesStatisticsSelectedMonth||month;
-   const [sheetsResult,reportResult,targetResult,statisticsResult]=await Promise.all([
+   const [sheetsResult,reportResult,targetResult,monthlyMetricsResult,statisticsResult]=await Promise.all([
     statisticsSheetsLoad(branch.id,statisticsMonth),
     db.from("sales_report_months").select("daily_sales_target,month_to_date_sales,yesterday_sales,yesterday_tip,month_to_date_tip").eq("branch_id",branch.id).eq("report_month",month).maybeSingle(),
     db.from("sales_report_targets").select("sales_target").eq("branch_id",branch.id).eq("report_month",month).maybeSingle(),
+    db.from("branch_communication_metrics").select("sales_target").eq("branch_id",branch.id).maybeSingle(),
     db.from("sales_report_statistics_entries").select("report_day,dinein_tickets,dinein_sales,takeaway_tickets,takeaway_sales,delivery_tickets,delivery_sales,catering_tickets,catering_sales,daily_target").eq("branch_id",branch.id).eq("report_month",statisticsMonth)
    ]);
-   if(reportResult.error)throw reportResult.error;if(targetResult.error)throw targetResult.error;if(statisticsResult.error)throw statisticsResult.error;
+   if(reportResult.error)throw reportResult.error;if(targetResult.error)throw targetResult.error;if(monthlyMetricsResult.error)throw monthlyMetricsResult.error;if(statisticsResult.error)throw statisticsResult.error;
    const values={...(reportResult.data||{}),sales_target:targetResult.data?.sales_target??""};
    salesMonthCard.querySelectorAll("[data-sales-metric]").forEach(input=>{const value=values[input.dataset.salesMetric];input.value=value===null||value===undefined?"":String(value);formatMoneyField(input);});
    const monthlyTargetMirror=salesMonthCard.querySelector("#monthlyAnalysisField1"),salesTargetSource=salesMonthCard.querySelector('[data-sales-metric="sales_target"]'),monthlySalesMirror=salesMonthCard.querySelector("#monthlyAnalysisField2"),monthToDateSalesSource=salesMonthCard.querySelector('[data-sales-metric="month_to_date_sales"]');if(monthlyTargetMirror)monthlyTargetMirror.value=salesTargetSource?.value||"";if(monthlySalesMirror)monthlySalesMirror.value=monthToDateSalesSource?.value||"";
    const statisticsTable=document.querySelector(".sales-report-page .sales-statistics-table"),statisticsFields={dinein_tickets:"[data-stat-tickets='dinein']",dinein_sales:"[data-stat-sales='dinein']",takeaway_tickets:"[data-stat-tickets='takeaway']",takeaway_sales:"[data-stat-sales='takeaway']",delivery_tickets:"[data-stat-tickets='delivery']",delivery_sales:"[data-stat-sales='delivery']",catering_tickets:"[data-stat-tickets='catering']",catering_sales:"[data-stat-sales='catering']",daily_target:"[data-stat-target]"};
-   if(statisticsTable){const savedRows=new Map((statisticsResult.data||[]).map(item=>[Number(item.report_day),item]));statisticsTable.querySelectorAll("tbody tr").forEach((row,index)=>{const saved=savedRows.get(index+1)||{};Object.entries(statisticsFields).forEach(([key,selector])=>{const field=row.querySelector(selector);if(field)field.value=saved[key]===null||saved[key]===undefined?"":formatStatisticsNumber(Number(saved[key]));});syncStatisticsAverages(row,true);});syncStatisticsMonthlyTotals();syncSelectedStatisticsDailyTarget();}
+   if(statisticsTable){const savedRows=new Map((statisticsResult.data||[]).map(item=>[Number(item.report_day),item]));statisticsTable.querySelectorAll("tbody tr").forEach((row,index)=>{const saved=savedRows.get(index+1)||{};Object.entries(statisticsFields).forEach(([key,selector])=>{const field=row.querySelector(selector);if(field)field.value=saved[key]===null||saved[key]===undefined?"":formatStatisticsNumber(Number(saved[key]));});syncStatisticsAverages(row,true);});if(monthlyMetricsResult.data?.sales_target!==null&&monthlyMetricsResult.data?.sales_target!==undefined)applyMonthlySalesTargetToStatistics(statisticsMonth,monthlyMetricsResult.data.sales_target,statisticsTable);else syncStatisticsMonthlyTotals();syncSelectedStatisticsDailyTarget();}
    salesMonthCard.dataset.loadedMonth=month;
    /* Statistics month loading is independent from Daily Tip sheets. */
    if(status)status.textContent=language==="en"?"Month loaded.":"تم تحميل بيانات الشهر.";
