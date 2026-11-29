@@ -4142,16 +4142,7 @@ function novaroApplyColorMode(p){
  const media=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
  const mode=media&&media.matches?"dark":"light";
  if(media&&!novaroColorSchemeListener){
-  novaroColorSchemeListener=event=>{
-   const nextMode=event.matches?"dark":"light";
-   root.setAttribute("data-novaro-mode",nextMode);
-   root.style.colorScheme=nextMode;
-   const currentMeta=document.querySelector('meta[name="theme-color"]');
-   const currentTheme=globalAppearanceSettings||p;
-   const nextColor=nextMode==="dark"?"#19251f":(novaroThemeMap()[currentTheme.theme]||novaroThemeMap().default)[1];
-   if(currentMeta&&currentMeta.getAttribute("content")!==nextColor)currentMeta.setAttribute("content",nextColor);
-   novaroSyncAppearanceToggle();
-  };
+  novaroColorSchemeListener=()=>applyNovaroAppearance(getNovaroPrefs());
   if(typeof media.addEventListener==="function")media.addEventListener("change",novaroColorSchemeListener);
   else if(typeof media.addListener==="function")media.addListener(novaroColorSchemeListener);
  }
