@@ -4687,6 +4687,18 @@ html body #app#app#app .elr-leave-report .elr-table thead th.elr-name{
   font-weight:800!important;
 }
 </style>
+
+<style id="novaro-leave-report-view-heading-neutral-v1">
+/* Keep the View heading in the table's standard neutral header style. */
+html body #app#app#app .elr-leave-report .elr-table thead th.elr-view{
+  background:var(--surface,var(--bg,#f1f6f3))!important;
+  background-color:var(--surface,var(--bg,#f1f6f3))!important;
+  background-image:none!important;
+  color:var(--text,var(--ink,#26352d))!important;
+  -webkit-text-fill-color:var(--text,var(--ink,#26352d))!important;
+  border-color:var(--line,#cbd5cf)!important;
+}
+</style>
 </body></html>';
  if(kind==="excel"){const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Employee-Attendance-"+sh.start_date+".xls";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return;}
  const w=window.open("","_blank");if(!w)return;w.document.write(html);w.document.close();w.focus();w.print();
