@@ -6953,6 +6953,18 @@ if(page==="sales"){
     ["month_to_date_sales",en?"Month To Date Sales":"مبيعات الشهر حتى تاريخه"],
     ["yesterday_sales",en?"Yesterday Sales":"مبيعات أمس"]
    ].map(([key,label])=>'<div class="sales-metric"><label>'+label+'</label><div class="sales-metric-input-wrap"><input type="text" readonly aria-readonly="true" tabindex="-1" placeholder="—" data-branch-performance-copy="'+key+'"><span class="sales-metric-currency" aria-hidden="true">'+(en?"EGP":"ج.م")+'</span></div></div>').join("")+'</div><div class="muted" data-branch-performance-copy-status aria-live="polite"></div>';
+   const performanceCopyStyle=document.createElement("style");
+   performanceCopyStyle.id="novaro-branch-performance-copy-style-v1";
+   performanceCopyStyle.textContent=`
+    #app .novaro-branch-performance-copy{box-sizing:border-box!important;display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0 0 12px!important;padding:12px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--surface,#fff)!important;box-shadow:0 2px 8px rgba(0,0,0,.035)!important}
+    #app .novaro-branch-performance-copy .novaro-communication-card-heading{margin:0 0 10px!important;padding:8px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:8px!important;background:var(--mint)!important;color:var(--ink)!important;font-size:13px!important;text-align:center!important}
+    #app .novaro-branch-performance-copy .sales-metrics-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+    #app .novaro-branch-performance-copy .sales-metric{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:6px!important;min-width:0!important;min-height:68px!important;margin:0!important;padding:7px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:var(--surface-soft,var(--surface,#fff))!important}
+    #app .novaro-branch-performance-copy .sales-metric label{display:flex!important;align-items:center!important;justify-content:center!important;min-height:28px!important;margin:0!important;padding:4px!important;border-radius:6px!important;background:var(--mint)!important;color:var(--ink)!important;font-size:10px!important;font-weight:800!important;text-align:center!important}
+    #app .novaro-branch-performance-copy .sales-metric input{box-sizing:border-box!important;width:100%!important;height:25px!important;min-height:25px!important;padding:2px 5px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:var(--surface,#fff)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;font-size:12px!important;opacity:1!important}
+    @media(max-width:600px){#app .novaro-branch-performance-copy{padding:8px!important;margin-bottom:9px!important}#app .novaro-branch-performance-copy .sales-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}#app .novaro-branch-performance-copy .sales-metric{min-height:66px!important;padding:5px!important}#app .novaro-branch-performance-copy .sales-metric label{font-size:9px!important}}
+   `;
+   if(!document.getElementById(performanceCopyStyle.id))document.head.appendChild(performanceCopyStyle);
    categoryCard.appendChild(performanceCopy);
    if(statisticsCard){
     statisticsCard.hidden=false;
