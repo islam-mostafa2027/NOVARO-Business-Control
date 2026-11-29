@@ -5262,18 +5262,21 @@ function syncBranchPerformanceCopyDailyTarget(table=document.querySelector(".sal
  const page=document.querySelector(".sales-report-page"),display=page?.querySelector(".novaro-branch-performance-copy [data-branch-performance-copy='daily_sales_target']");
  if(!display)return;
  const rows=Array.from(table?.querySelectorAll("tbody tr")||[]);
- let lastEnteredIndex=-1;
- rows.forEach((row,index)=>{
-  const hasEnteredData=Array.from(row.querySelectorAll("[data-stat-tickets],[data-stat-sales]")).some(field=>String(field.value??"").trim()!=="");
-  if(hasEnteredData)lastEnteredIndex=index;
- });
- const nextRow=rows[lastEnteredIndex+1];
- const target=nextRow?.querySelector("[data-stat-target]");
+ const groups=["dinein","takeaway","delivery","catering"];
+ const requiredFields=groups.flatMap(group=>[
+  '[data-stat-tickets="'+group+'"]',
+  '[data-stat-sales="'+group+'"]'
+ ]);
+ const nextIncompleteRow=rows.find(row=>requiredFields.every(selector=>{
+  const field=row.querySelector(selector);
+  return Boolean(field)&&String(field.value??"").trim()!=="";
+ })===false);
+ const target=nextIncompleteRow?.querySelector("[data-stat-target]");
  const raw=String(target?.value??"").trim(),value=statisticsNumber(raw);
  display.value=raw!==""&&Number.isFinite(value)?String(value):"";
  display.readOnly=true;
  display.setAttribute("aria-readonly","true");
- display.title=language==="en"?"Automatically taken from the next empty Statistics row":"يُسحب تلقائيًا من خانة Daily Target في أول صف فارغ بعد آخر يوم مُدخل";
+ display.title=language==="en"?"Automatically taken from the Daily Target of the first row that is not fully completed":"يُسحب تلقائيًا من خانة Daily Target لأول صف لم تكتمل خاناته الثمانية بعد";
  formatMoneyField(display);
 }
 window.syncStatisticsAverages=syncStatisticsAverages;
