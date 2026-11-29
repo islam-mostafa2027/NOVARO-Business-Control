@@ -5015,6 +5015,24 @@ async function loadBranchCommunicationMetrics(){
   if(status)status.textContent="";
  }catch(error){if(status)status.textContent=(language==="en"?"Could not load saved values: ":"تعذر تحميل البيانات المحفوظة: ")+(error.message||String(error));}
 }
+async function loadBranchPerformanceSummaryCopy(branchId){
+ const card=document.querySelector(".novaro-branch-performance-copy");
+ if(!card||!branchId)return;
+ const status=card.querySelector("[data-branch-performance-copy-status]");
+ if(status)status.textContent=language==="en"?"Loading saved values...":"جارٍ تحميل البيانات...";
+ try{
+  const result=await db.from("branch_communication_metrics").select("sales_target,daily_sales_target,month_to_date_sales,yesterday_sales").eq("branch_id",branchId).maybeSingle();
+  if(result.error)throw result.error;
+  const values=result.data||{};
+  card.querySelectorAll("[data-branch-performance-copy]").forEach(field=>{
+   const value=values[field.dataset.branchPerformanceCopy];
+   field.value=value===null||value===undefined?"":formatStatisticsNumber(Number(value));
+  });
+  if(status)status.textContent="";
+ }catch(error){
+  if(status)status.textContent=(language==="en"?"Could not load saved values: ":"تعذر تحميل البيانات: ")+(error.message||String(error));
+ }
+}
 async function saveCommunicationBookPage(button){
  const branch=salesReportBranches().find(item=>item.id===salesReportBranchId);
  const status=document.getElementById("communicationMetricsStatus");
@@ -6927,6 +6945,15 @@ if(page==="sales"){
    const statisticsCard=statisticsSave?.closest(".sales-statistics-card")||statisticsSave?.closest(".sales-month-card")||null;
    const categoryCard=document.createElement("section");categoryCard.className="novaro-branch-report-statistics-layout";
    categoryCard.innerHTML='<div class="novaro-branch-reports-rebuilt-head"><button type="button" class="soft headcount-back" id="branchReportsLogbookBack">← '+(en?"Back":"رجوع")+'</button><div><h3>'+(en?"Statistics":"الإحصائيات")+'</h3></div></div>';
+   const performanceCopy=document.createElement("section");
+   performanceCopy.className="sales-month-card saved-sales-report-card novaro-communication-summary novaro-branch-performance-copy";
+   performanceCopy.innerHTML='<h3 class="novaro-communication-card-heading">'+(en?"Branch Performance Summary":"ملخص مؤشرات الفرع")+'</h3><div class="sales-metrics-grid">'+[
+    ["sales_target",en?"Sales Target":"مستهدف المبيعات"],
+    ["daily_sales_target",en?"Daily Sales Target":"المستهدف اليومي للمبيعات"],
+    ["month_to_date_sales",en?"Month To Date Sales":"مبيعات الشهر حتى تاريخه"],
+    ["yesterday_sales",en?"Yesterday Sales":"مبيعات أمس"]
+   ].map(([key,label])=>'<div class="sales-metric"><label>'+label+'</label><div class="sales-metric-input-wrap"><input type="text" readonly aria-readonly="true" tabindex="-1" placeholder="—" data-branch-performance-copy="'+key+'"><span class="sales-metric-currency" aria-hidden="true">'+(en?"EGP":"ج.م")+'</span></div></div>').join("")+'</div><div class="muted" data-branch-performance-copy-status aria-live="polite"></div>';
+   categoryCard.appendChild(performanceCopy);
    if(statisticsCard){
     statisticsCard.hidden=false;
     statisticsCard.removeAttribute("aria-hidden");
@@ -6934,7 +6961,7 @@ if(page==="sales"){
     statisticsCard.style.removeProperty("visibility");
     categoryCard.appendChild(statisticsCard);
    }
-   /* Keep only the actual Statistics table visible. The six-metric branch summary and other legacy cards are removed from this page. */
+   /* Keep only the actual Statistics table visible. The original Communication Book summary remains untouched; only its four requested indicators are mirrored here. */
    const support=document.createElement("div");support.hidden=true;support.setAttribute("aria-hidden","true");support.style.setProperty("display","none","important");
    Array.from(reportRoot.children).forEach(node=>{
     if(node===categoryCard||node===statisticsCard)return;
@@ -6942,6 +6969,7 @@ if(page==="sales"){
     support.appendChild(node);
    });
    reportRoot.replaceChildren(categoryCard,support);
+   loadBranchPerformanceSummaryCopy(selectedSalesBranch.id);
   }
   const autoLoad=$("loadSalesMonth");if(autoLoad)autoLoad.click();
  }
