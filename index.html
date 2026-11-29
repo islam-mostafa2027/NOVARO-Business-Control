@@ -4680,26 +4680,7 @@ async function employeeAttendanceSave(){
 }
 function employeeAttendanceExport(kind){
  const sh=employeeAttendanceActive();if(!sh)return;const en=language==="en",dates=housekeepingDates(sh),rows=employeeAttendanceRows(sh).filter(row=>row.isActive!==false),matrix=[[en?"No.":"م",en?"Employee Code":"الكود الوظيفي",en?"Employee Name":"اسم الموظف",en?"Job Title":"المسمى الوظيفي",...dates],...rows.map((r,i)=>[i+1,r.code,r.name,r.jobTitle,...dates.map(d=>r.days[d]||"")])];
- const html='<html><head><meta charset="UTF-8"></head><body><table border="1">'+matrix.map((r,i)=>'<tr>'+r.map(v=>'<'+(i?"td":"th")+'>'+esc(v)+'</'+(i?"td":"th")+'>').join("")+'</tr>').join("")+'</table>
-<style id="novaro-leave-report-employee-name-heading-bold-v1">
-/* Bold only the Employee name column heading; keep every employee cell unchanged. */
-html body #app#app#app .elr-leave-report .elr-table thead th.elr-name{
-  font-weight:800!important;
-}
-</style>
-
-<style id="novaro-leave-report-view-heading-neutral-v1">
-/* Keep the View heading in the table's standard neutral header style. */
-html body #app#app#app .elr-leave-report .elr-table thead th.elr-view{
-  background:var(--surface,var(--bg,#f1f6f3))!important;
-  background-color:var(--surface,var(--bg,#f1f6f3))!important;
-  background-image:none!important;
-  color:var(--text,var(--ink,#26352d))!important;
-  -webkit-text-fill-color:var(--text,var(--ink,#26352d))!important;
-  border-color:var(--line,#cbd5cf)!important;
-}
-</style>
-</body></html>';
+ const html='<html><head><meta charset="UTF-8"></head><body><table border="1">'+matrix.map((r,i)=>'<tr>'+r.map(v=>'<'+(i?"td":"th")+' >'+esc(v)+'</'+(i?"td":"th")+">").join("")+"</tr>").join("")+"</table></body></html>";
  if(kind==="excel"){const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Employee-Attendance-"+sh.start_date+".xls";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return;}
  const w=window.open("","_blank");if(!w)return;w.document.write(html);w.document.close();w.focus();w.print();
 }
@@ -14324,5 +14305,23 @@ html body #app#app#app .elr-leave-report .elr-zoom-controls button.hka-compact-i
 }
 html body #app#app#app .elr-leave-report .elr-zoom-controls button.hka-compact-icon-button:active {
   transform:scale(.96)!important;
+}
+</style>
+
+<style id="novaro-leave-report-employee-name-heading-bold-v1">
+/* Bold only the Employee name column heading; keep every employee cell unchanged. */
+html body #app#app#app .elr-leave-report .elr-table thead th.elr-name{
+  font-weight:800!important;
+}
+</style>
+<style id="novaro-leave-report-view-heading-neutral-v1">
+/* Keep the View heading in the table's standard neutral header style. */
+html body #app#app#app .elr-leave-report .elr-table thead th.elr-view{
+  background:var(--surface,var(--bg,#f1f6f3))!important;
+  background-color:var(--surface,var(--bg,#f1f6f3))!important;
+  background-image:none!important;
+  color:var(--text,var(--ink,#26352d))!important;
+  -webkit-text-fill-color:var(--text,var(--ink,#26352d))!important;
+  border-color:var(--line,#cbd5cf)!important;
 }
 </style>
