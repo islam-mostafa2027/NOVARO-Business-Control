@@ -5060,8 +5060,8 @@ document.addEventListener("click",async event=>{
    const label=metric.querySelector("label")?.innerText.trim()||"",field=metric.querySelector("input,textarea,select"),value=field?(field.value??""):(metric.querySelector(".sales-metric-value")?.innerText.trim()||"");
    return {label,value:value||"—"};
   });
-  try{await ensureExcelJS();}catch(error){alert(en?"Excel export library could not be loaded. Check your connection and try again.":"تعذر تحميل مكتبة Excel. تأكد من اتصال الإنترنت وحاول مرة أخرى.");return;}
   exportButton.disabled=true;
+  try{await ensureExcelJS();}catch(error){exportButton.disabled=false;alert(en?"Excel export library could not be loaded. Check your connection and try again.":"تعذر تحميل مكتبة Excel. تأكد من اتصال الإنترنت وحاول مرة أخرى.");return;}
   try{
    const workbook=new ExcelJS.Workbook();workbook.creator="NOVARO Business Control";workbook.subject=en?"Communication Book":"دفتر التواصل";workbook.title=en?"NOVARO Communication Book":"دفتر التواصل - NOVARO";
    const sheet=workbook.addWorksheet(en?"Communication Book":"دفتر التواصل",{views:[{state:"frozen",ySplit:3}]});
@@ -5983,7 +5983,8 @@ document.addEventListener("click",async e=>{
   const savedView=exportButton.closest("[data-saved-sales-report]");
   const report=savedView?savedView.querySelector(".sales-report-page"):(exportButton.closest(".shift-report-page, .sales-report-page")||Array.from(document.querySelectorAll(".shift-report-page, .sales-report-page")).find(node=>node.getClientRects().length>0));
   if(!report)return;
-  try{await ensureExcelJS();}catch(error){alert(language==="en"?"Excel export library could not be loaded. Check your connection and try again.":"تعذر تحميل مكتبة Excel. تأكد من اتصال الإنترنت وحاول مرة أخرى.");return;}
+  exportButton.disabled=true;
+  try{await ensureExcelJS();}catch(error){exportButton.disabled=false;alert(language==="en"?"Excel export library could not be loaded. Check your connection and try again.":"تعذر تحميل مكتبة Excel. تأكد من اتصال الإنترنت وحاول مرة أخرى.");return;}
   const button=exportButton,branchId=savedView?.dataset.savedBranchId||salesReportBranchId,branch=salesReportBranches().find(b=>b.id===branchId);
   const en=language==="en",isShiftReport=report.classList.contains("shift-report-page"),branchName=branch?nameOf(branch):(report.querySelector(".sales-month-heading")?.innerText.trim()||""),monthLabel=isShiftReport?(report.querySelector("#shiftReportActiveDate")?.dataset.shiftReportDate||""):(savedView?(report.querySelector(".sales-date-field .sales-date-value")?.innerText.trim()||salesReportSelectedMonth||""):statisticsMonthLabel(salesStatisticsSelectedMonth||salesReportSelectedMonth)),dateParts=isShiftReport||savedView?Array.from(report.querySelectorAll(".sales-date-field .sales-date-value")).map(x=>x.innerText.trim()):[monthLabel];
   button.disabled=true;
