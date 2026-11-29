@@ -5363,7 +5363,32 @@ function syncSelectedStatisticsDailyTarget(){
 }
 document.addEventListener("input",e=>{const field=e.target.closest&&e.target.closest("[data-stat-tickets],[data-stat-sales],[data-stat-target]");if(field){syncStatisticsAverages(field.closest("tr"));if(field.matches("[data-stat-target]"))syncSelectedStatisticsDailyTarget();}},true);
 document.addEventListener("change",e=>{const field=e.target.closest&&e.target.closest("[data-stat-target]");if(field)syncSelectedStatisticsDailyTarget();},true);
-function setActiveStatisticsRow(row){if(!row)return;const table=row.closest(".sales-statistics-table");if(!table)return;table.querySelectorAll("tbody tr.sales-stat-row-active").forEach(active=>active.classList.remove("sales-stat-row-active"));row.classList.add("sales-stat-row-active");}
+function setActiveStatisticsRow(row){
+ if(!row)return;
+ const table=row.closest(".sales-statistics-table");
+ if(!table)return;
+ table.querySelectorAll("tbody tr.sales-stat-row-active").forEach(active=>active.classList.remove("sales-stat-row-active"));
+ row.classList.add("sales-stat-row-active");
+ if(!table.matches(".sales-statistics-table:not(.daily-tip-table)")||!table.closest(".sales-report-page"))return;
+ const rows=Array.from(table.querySelectorAll("tbody tr")),day=rows.indexOf(row)+1;
+ if(day<1)return;
+ salesReportSelectedDay=day;
+ const hiddenDay=document.getElementById("salesReportDay"),toggle=document.getElementById("salesReportDayToggle");
+ if(hiddenDay)hiddenDay.value=String(day);
+ const month=salesStatisticsSelectedMonth||salesReportSelectedMonth,parts=statisticsMonthParts(month);
+ const numberLabel=language==="en"?String(day):String(day).replace(/\\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+ const weekdayLabel=parts?new Intl.DateTimeFormat(language==="en"?"en":"ar-EG",{weekday:"long"}).format(new Date(parts.year,parts.monthIndex,day)):"";
+ const numberNode=toggle?.querySelector("[data-day-value]"),weekdayNode=toggle?.querySelector("[data-day-weekday]");
+ if(numberNode)numberNode.textContent=numberLabel;
+ if(weekdayNode)weekdayNode.textContent=weekdayLabel;
+ const panel=document.getElementById("salesReportDayPanel");
+ panel?.querySelectorAll("[data-sales-report-day]").forEach(option=>{
+  const active=Number(option.dataset.salesReportDay)===day;
+  option.classList.toggle("active",active);
+  option.setAttribute("aria-pressed",active?"true":"false");
+ });
+ syncSelectedStatisticsDailyTarget();
+}
 document.addEventListener("click",e=>{const row=e.target.closest&&e.target.closest(".sales-report-page .sales-statistics-table tbody tr");if(row)setActiveStatisticsRow(row);},true);
 document.addEventListener("focusin",e=>{const row=e.target.closest&&e.target.closest(".sales-report-page .sales-statistics-table tbody tr");if(row)setActiveStatisticsRow(row);},true);
 document.addEventListener("change",e=>{const field=e.target.closest&&e.target.closest("[data-stat-tickets],[data-stat-sales],[data-stat-target]");if(field)syncStatisticsAverages(field.closest("tr"));},true);
