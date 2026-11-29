@@ -5048,7 +5048,7 @@ async function saveBranchPerformanceSummaryCopy(button){
  const card=button.closest(".novaro-branch-performance-copy");
  const status=card?.querySelector("[data-branch-performance-copy-status]");
  const branch=salesReportBranches().find(item=>item.id===salesReportBranchId);
- const keys=["sales_target","daily_sales_target","month_to_date_sales","yesterday_sales"];
+ const keys=["sales_target","daily_sales_target","yesterday_sales"];
  const show=message=>{if(status)status.textContent=message;};
  if(!branch){show(language==="en"?"You do not have permission to save this branch.":"ليس لديك صلاحية حفظ بيانات هذا الفرع.");return;}
  const payload={branch_id:branch.id,updated_by:user.id,updated_at:new Date().toISOString()};
@@ -5250,7 +5250,10 @@ function syncStatisticsMonthlyTotals(changedRow){
  const totals={"total-tickets":cache.totalTickets,"total-sales":cache.totalSales,target:cache.target,ach:cache.target>0?cache.totalSales/cache.target*100:null};
  Object.entries(totals).forEach(([key,value])=>{const cell=table.querySelector("[data-stat-total='"+key+"']");if(cell)cell.textContent=value===null?"—":formatStatisticsNumber(Number(value.toFixed(2)));});
  const page=document.querySelector(".sales-report-page"),monthToDateField=page?.querySelector("[data-sales-metric='month_to_date_sales']"),totalSalesCell=table.querySelector("[data-stat-total='total-sales']");
- if(monthToDateField){monthToDateField.value=totalSalesCell?.textContent?.trim()||"";syncMonthlyAnalysis();}
+ if(monthToDateField)monthToDateField.value=totalSalesCell?.textContent?.trim()||"";
+ const copiedMonthToDateField=page?.querySelector(".novaro-branch-performance-copy [data-branch-performance-copy='month_to_date_sales']");
+ if(copiedMonthToDateField)copiedMonthToDateField.value=totalSalesCell?.textContent?.trim()||"";
+ if(monthToDateField||copiedMonthToDateField)syncMonthlyAnalysis();
  const yesterdaySalesField=page?.querySelector("[data-sales-metric='yesterday_sales']"),selectedDay=Number(page?.querySelector("#salesReportDay")?.value||0),rows=table.querySelectorAll("tbody tr"),previousDayRow=selectedDay>1?rows[selectedDay-2]:null,previousDaySales=previousDayRow?.querySelector("[data-stat-total-sales]");
  if(yesterdaySalesField)yesterdaySalesField.value=selectedDay>1&&previousDaySales?String(previousDaySales.value||"").trim():"";
 }
@@ -6992,9 +6995,9 @@ if(page==="sales"){
    performanceCopy.innerHTML='<h3 class="novaro-communication-card-heading">'+(en?"Branch Performance Summary":"ملخص مؤشرات الفرع")+'</h3><div class="sales-metrics-grid">'+[
     ["sales_target",en?"Sales Target":"مستهدف المبيعات"],
     ["daily_sales_target",en?"Daily Sales Target":"المستهدف اليومي للمبيعات"],
-    ["month_to_date_sales",en?"Month To Date Sales":"مبيعات الشهر حتى تاريخه"],
+    ["month_to_date_sales",en?"Month To Date Sales":"مبيعات الشهر حتى تاريخه",true],
     ["yesterday_sales",en?"Yesterday Sales":"مبيعات أمس"]
-   ].map(([key,label])=>'<div class="sales-metric"><label>'+label+'</label><div class="sales-metric-input-wrap"><input type="text" inputmode="decimal" autocomplete="off" placeholder="—" data-branch-performance-copy="'+key+'"><span class="sales-metric-currency" aria-hidden="true">'+(en?"EGP":"ج.م")+'</span></div></div>').join("")+'</div><button type="button" class="primary" data-branch-performance-copy-save style="width:100%;margin-top:10px">'+(en?"Save Indicators":"حفظ المؤشرات")+'</button><div class="muted" data-branch-performance-copy-status aria-live="polite"></div>';
+   ].map(([key,label,readOnly])=>'<div class="sales-metric"><label>'+label+'</label><div class="sales-metric-input-wrap"><input type="text" inputmode="decimal" autocomplete="off" placeholder="—" data-branch-performance-copy="'+key+'"'+(readOnly?' readonly aria-readonly="true" title="'+(en?"Automatically linked to Statistics total sales":"مرتبط تلقائيًا بإجمالي المبيعات في الإحصائيات")+'"':"")+'><span class="sales-metric-currency" aria-hidden="true">'+(en?"EGP":"ج.م")+'</span></div></div>').join("")+'</div><button type="button" class="primary" data-branch-performance-copy-save style="width:100%;margin-top:10px">'+(en?"Save Indicators":"حفظ المؤشرات")+'</button><div class="muted" data-branch-performance-copy-status aria-live="polite"></div>';
    const performanceCopyStyle=document.createElement("style");
    performanceCopyStyle.id="novaro-branch-performance-copy-style-v1";
    performanceCopyStyle.textContent=`
