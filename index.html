@@ -4592,7 +4592,7 @@ function novaroAttendanceDisplay(value,kind){
  const map={"ا":"a","ب":"b","ت":"t","ث":"th","ج":"g","ح":"h","خ":"kh","د":"d","ذ":"z","ر":"r","ز":"z","س":"s","ش":"sh","ص":"s","ض":"d","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"k","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","و":"w","ي":"y","ى":"y","ء":"","ؤ":"u","ئ":"e","ة":"a"};
  return normalized.split(/\s+/).map(word=>names[word]||[...word].map(ch=>map[ch]??ch).join("")).join(" ").replace(/\b[a-z]/g,c=>c.toUpperCase());
 }
-function employeeAttendanceMarkup(branch,title){
+function employeeAttendanceMarkup(branch,title,view="full"){
  const sh=employeeAttendanceActive();if(!sh)return "";const en=language==="en",edit=canManageHeadcount(),showLeave=view!=="attendance",dates=housekeepingDates(sh),rows=employeeAttendanceRows(sh).filter(row=>row.isActive!==false),state=attendanceRowActionState("eha",sh.id),selecting=!!state.mode;
  const heads=dates.map(d=>{const x=new Date(d+"T12:00:00");return '<th><span>'+x.getDate()+' '+esc(new Intl.DateTimeFormat(en?"en":"ar-EG",{month:"short"}).format(x))+'</span><small>'+esc(new Intl.DateTimeFormat(en?"en":"ar-EG",{weekday:"short"}).format(x))+'</small></th>';}).join("");
  const selectHead=selecting?'<th class="hka-row-select-col">'+(state.mode==="delete"?'<input type="checkbox" data-attendance-select-all="eha" '+(rows.length&&state.selected.length===rows.length?"checked":"")+' aria-label="'+(en?"Select all employees":"اختيار كل الموظفين")+'" title="'+(en?"Select all":"اختيار الكل")+'">':"")+'</th>':"";
