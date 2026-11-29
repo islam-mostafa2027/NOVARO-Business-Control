@@ -5099,7 +5099,7 @@ async function loadBranchPerformanceSummaryCopy(branchId,month=salesStatisticsSe
 function applyMonthlySalesTargetToStatistics(month,monthlyTarget,tableRoot=document.querySelector(".sales-report-page .sales-statistics-table")){
  const allocations=statisticsMonthlyTargetAllocations(month,monthlyTarget);
  if(!allocations.length||!tableRoot)return;
- tableRoot.querySelectorAll("tbody tr").forEach((row,index)=>{const field=row.querySelector("[data-stat-target]");if(!field)return;field.value=String(allocations[index]??"");field.readOnly=true;field.setAttribute("aria-readonly","true");field.title=language==="en"?"Automatically calculated from the monthly Sales Target":"محسوب تلقائيًا من مستهدف المبيعات الشهري";});
+ tableRoot.querySelectorAll("tbody tr").forEach((row,index)=>{const field=row.querySelector("[data-stat-target]");if(!field)return;const allocation=allocations[index];field.value=allocation===null||allocation===undefined?"":formatStatisticsNumber(Number(allocation));field.readOnly=true;field.setAttribute("aria-readonly","true");field.title=language==="en"?"Automatically calculated from the monthly Sales Target":"محسوب تلقائيًا من مستهدف المبيعات الشهري";});
  syncStatisticsMonthlyTotals();
 }
 async function saveBranchPerformanceSummaryCopy(button){
