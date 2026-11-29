@@ -13792,4 +13792,58 @@ html body #app#app .eha-page .eha-leave-table tbody td:nth-child(3) input{
   #main:has(.home-summary-stats){padding:7px!important}
   #main:has(.home-summary-stats) .home-summary-stats > .stat-card{padding:14px!important}
 }
+
+/* Extend the same palette to every visible control on the Home screen only. */
+#appLayout:has(#main .home-summary-stats) .tabs button,
+#appLayout:has(#main .home-summary-stats) .tabs button:not(.active){
+  background:#dce7df!important;
+  background-image:none!important;
+  color:#285747!important;
+  -webkit-text-fill-color:#285747!important;
+  border:1px solid #c2d2c7!important;
+  box-shadow:0 2px 7px #263a350a!important;
+}
+#appLayout:has(#main .home-summary-stats) .tabs button.active{
+  background:#236e5d!important;
+  background-image:none!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-color:#1d5e50!important;
+  box-shadow:0 3px 9px #236e5d25!important;
+}
+#appLayout:has(#main .home-summary-stats) .tabs button .nav-icon{
+  background:#cbdcd1!important;
+  color:#285747!important;
+}
+#appLayout:has(#main .home-summary-stats) .tabs button.active .nav-icon{
+  background:#ffffff24!important;
+  color:#fff!important;
+}
+#main:has(.home-summary-stats) button,
+#main:has(.home-summary-stats) a[role="button"]{
+  background-color:#dce7df!important;
+  background-image:none!important;
+  color:#285747!important;
+  -webkit-text-fill-color:#285747!important;
+  border-color:#c2d2c7!important;
+  box-shadow:0 2px 7px #263a350a!important;
+}
+#main:has(.home-summary-stats) button:hover,
+#main:has(.home-summary-stats) a[role="button"]:hover{
+  background-color:#cfddd3!important;
+}
+#main:has(.home-summary-stats) button:focus-visible,
+#appLayout:has(#main .home-summary-stats) .tabs button:focus-visible{
+  outline:2px solid #6e9b84!important;
+  outline-offset:2px!important;
+}
+#main:has(.home-summary-stats) .status-pill{
+  background:#d8e7dd!important;
+  color:#285c49!important;
+  -webkit-text-fill-color:#285c49!important;
+  border:1px solid #c4d8ca!important;
+}
+#main:has(.home-summary-stats) svg{
+  color:inherit;
+}
 </style>
