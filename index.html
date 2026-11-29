@@ -11837,6 +11837,15 @@ html body #app#app .elr-leave-report .elr-table thead th{
   background:var(--surface,var(--bg,#f1f6f3))!important;
   color:var(--text,var(--ink,#26352d))!important;
 }
+/* Identity headers: use the same soft green header color as the leave-balance table. */
+html body #app#app .elr-leave-report .elr-table thead th:nth-child(-n+4){
+  background:#E8F2EA!important;
+  background-color:#E8F2EA!important;
+  background-image:none!important;
+  color:#31583B!important;
+  -webkit-text-fill-color:#31583B!important;
+  border-color:#D0E2D4!important;
+}
 html body #app#app .elr-leave-report .elr-table thead th:nth-child(5){
   background:#00B050!important;background-color:#00B050!important;
   color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#00B050!important;
@@ -11861,9 +11870,10 @@ html body #app#app .elr-leave-report .elr-table .elr-no{
 html body #app#app .elr-leave-report .elr-table .elr-code{
   width:90px!important;min-width:90px!important;max-width:90px!important;
 }
-html body #app#app .elr-leave-report .elr-table .elr-name{
+html body #app#app .elr-leave-report .elr-table .elr-name,
+html body #app#app .elr-leave-report .elr-table .elr-name *{
   width:150px!important;min-width:150px!important;max-width:150px!important;
-  font-weight:700!important;
+  font-weight:400!important;
 }
 html body #app#app .elr-leave-report .elr-table .elr-job{
   width:115px!important;min-width:115px!important;max-width:115px!important;
