@@ -5033,7 +5033,20 @@ function statisticsSummaryFromSavedRows(month,monthlyTarget,entries){
  }
  return {sales_target:monthlyTarget,daily_sales_target:dailyTarget,month_to_date_sales:monthlySales,yesterday_sales:yesterdaySales};
 }
-async function loadBranchCommunicationMetrics(){
+async function statisticsSummaryFromTable(month,monthlyTarget,table){
+ const groups=["dinein","takeaway","delivery","catering"];
+ const entries=Array.from(table?.querySelectorAll("tbody tr")||[]).map((row,index)=>{
+  const entry={report_day:index+1};
+  groups.forEach(group=>{
+   entry[group+"_tickets"]=row.querySelector('[data-stat-tickets="'+group+'"]')?.value??null;
+   entry[group+"_sales"]=row.querySelector('[data-stat-sales="'+group+'"]')?.value??null;
+  });
+  entry.daily_target=row.querySelector("[data-stat-target]")?.value??null;
+  return entry;
+ });
+ return statisticsSummaryFromSavedRows(month,monthlyTarget,entries);
+}
+function loadBranchCommunicationMetrics(){
  const branch=salesReportBranches().find(item=>item.id===salesReportBranchId),status=document.getElementById("communicationMetricsStatus");
  const fields=document.querySelectorAll("[data-communication-metric]");
  if(!branch){if(status)status.textContent=language==="en"?"You do not have permission to access this branch.":"ليس لديك صلاحية الوصول إلى هذا الفرع.";return;}
@@ -5316,17 +5329,11 @@ function statisticsSequentialProgress(table){
  return {rows,groups,lastCompletedIndex};
 }
 function syncBranchPerformanceCopyYesterdaySales(table=document.querySelector(".sales-report-page .sales-statistics-card:not(.daily-tip-card) .sales-statistics-table")){
- const display=document.querySelector(".sales-report-page .novaro-branch-performance-copy [data-branch-performance-copy='yesterday_sales']");
+ const page=document.querySelector(".sales-report-page"),display=page?.querySelector(".novaro-branch-performance-copy [data-branch-performance-copy='yesterday_sales']");
  if(!display)return;
- const {rows,groups,lastCompletedIndex}=statisticsSequentialProgress(table);
- const completedRow=lastCompletedIndex>=0?rows[lastCompletedIndex]:null;
- const hasCompleteSales=Boolean(completedRow);
- const total=hasCompleteSales?groups.reduce((sum,group)=>{
-  const raw=String(completedRow.querySelector('[data-stat-sales="'+group+'"]')?.value??"").trim();
-  const value=statisticsNumber(raw);
-  return sum+(Number.isFinite(value)?value:0);
- },0):null;
- display.value=hasCompleteSales?formatStatisticsNumber(Number(total.toFixed(2))):"";
+ const month=salesStatisticsSelectedMonth||salesReportSelectedMonth,target=statisticsNumber(page?.querySelector("[data-sales-metric='sales_target']")?.value);
+ const summary=statisticsSummaryFromTable(month,target,table);
+ display.value=summary.yesterday_sales===null||summary.yesterday_sales===undefined?"":formatStatisticsNumber(Number(summary.yesterday_sales));
  display.readOnly=true;
  display.setAttribute("aria-readonly","true");
  display.title=language==="en"?"Automatically linked to the last fully completed Statistics row":"مرتبط تلقائيًا بآخر صف مكتمل بالكامل في جدول الإحصائيات";
@@ -5334,15 +5341,12 @@ function syncBranchPerformanceCopyYesterdaySales(table=document.querySelector(".
 function syncBranchPerformanceCopyDailyTarget(table=document.querySelector(".sales-report-page .sales-statistics-card:not(.daily-tip-card) .sales-statistics-table")){
  const page=document.querySelector(".sales-report-page"),display=page?.querySelector(".novaro-branch-performance-copy [data-branch-performance-copy='daily_sales_target']");
  if(!display)return;
- const {rows,lastCompletedIndex}=statisticsSequentialProgress(table);
- const nextRow=lastCompletedIndex>=0?rows[lastCompletedIndex+1]:null;
- const target=nextRow?.querySelector("[data-stat-target]");
- const raw=String(target?.value??"").trim(),value=statisticsNumber(raw);
- display.value=raw!==""&&Number.isFinite(value)?String(value):"";
+ const month=salesStatisticsSelectedMonth||salesReportSelectedMonth,target=statisticsNumber(page?.querySelector("[data-sales-metric='sales_target']")?.value);
+ const summary=statisticsSummaryFromTable(month,target,table),value=summary.daily_sales_target;
+ display.value=value===null||value===undefined?"":formatStatisticsNumber(Number(value));
  display.readOnly=true;
  display.setAttribute("aria-readonly","true");
  display.title=language==="en"?"Available after the previous Statistics row is fully completed":"يظهر بعد اكتمال الصف السابق بالكامل في جدول الإحصائيات";
- formatMoneyField(display);
 }
 window.syncStatisticsAverages=syncStatisticsAverages;
 window.syncStatisticsMonthlyTotals=syncStatisticsMonthlyTotals;
