@@ -5267,16 +5267,23 @@ function syncBranchPerformanceCopyDailyTarget(table=document.querySelector(".sal
   '[data-stat-tickets="'+group+'"]',
   '[data-stat-sales="'+group+'"]'
  ]);
- const nextIncompleteRow=rows.find(row=>requiredFields.every(selector=>{
-  const field=row.querySelector(selector);
-  return Boolean(field)&&String(field.value??"").trim()!=="";
- })===false);
- const target=nextIncompleteRow?.querySelector("[data-stat-target]");
+ let lastCompletedIndex=-1;
+ for(let index=0;index<rows.length;index++){
+  const row=rows[index];
+  const isComplete=requiredFields.every(selector=>{
+   const field=row.querySelector(selector);
+   return Boolean(field)&&String(field.value??"").trim()!=="";
+  });
+  if(!isComplete)break;
+  lastCompletedIndex=index;
+ }
+ const nextRow=lastCompletedIndex>=0?rows[lastCompletedIndex+1]:null;
+ const target=nextRow?.querySelector("[data-stat-target]");
  const raw=String(target?.value??"").trim(),value=statisticsNumber(raw);
  display.value=raw!==""&&Number.isFinite(value)?String(value):"";
  display.readOnly=true;
  display.setAttribute("aria-readonly","true");
- display.title=language==="en"?"Automatically taken from the Daily Target of the first row that is not fully completed":"يُسحب تلقائيًا من خانة Daily Target لأول صف لم تكتمل خاناته الثمانية بعد";
+ display.title=language==="en"?"Available after the previous Statistics row is fully completed":"يظهر بعد اكتمال الصف السابق بالكامل في جدول الإحصائيات";
  formatMoneyField(display);
 }
 window.syncStatisticsAverages=syncStatisticsAverages;
