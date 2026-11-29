@@ -5376,7 +5376,7 @@ function setActiveStatisticsRow(row){
  const hiddenDay=document.getElementById("salesReportDay"),toggle=document.getElementById("salesReportDayToggle");
  if(hiddenDay)hiddenDay.value=String(day);
  const month=salesStatisticsSelectedMonth||salesReportSelectedMonth,parts=statisticsMonthParts(month);
- const numberLabel=language==="en"?String(day):String(day).replace(/\\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+ const numberLabel=language==="en"?String(day):String(day).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
  const weekdayLabel=parts?new Intl.DateTimeFormat(language==="en"?"en":"ar-EG",{weekday:"long"}).format(new Date(parts.year,parts.monthIndex,day)):"";
  const numberNode=toggle?.querySelector("[data-day-value]"),weekdayNode=toggle?.querySelector("[data-day-weekday]");
  if(numberNode)numberNode.textContent=numberLabel;
