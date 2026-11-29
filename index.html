@@ -11912,6 +11912,64 @@ html body #app#app .elr-leave-report .elr-table .elr-view-button{
   html body #app#app .elr-leave-report .elr-table .elr-view{width:68px!important;min-width:68px!important;max-width:68px!important}
 }
 </style>
+
+
+<style id="novaro-leave-report-employee-detail-full-width-v1">
+/* Employee leave detail: fill the card width and reuse the main report table design. */
+html body #app#app#app .elr-leave-report .elr-report-detail-card{
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  border:1px solid var(--line,#cbd5cf)!important;border-radius:10px!important;
+  background:var(--card,#fff)!important;box-shadow:0 3px 12px rgba(24,62,48,.06)!important;
+}
+html body #app#app#app .elr-leave-report .elr-report-detail-wrap{
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  overflow-x:hidden!important;margin:0!important;border-radius:8px!important;
+}
+html body #app#app#app .elr-leave-report table.elr-report-detail-table{
+  display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important;
+  margin:0!important;background:var(--card,#fff)!important;font-size:12px!important;
+}
+html body #app#app#app .elr-leave-report .elr-report-detail-table th,
+html body #app#app#app .elr-leave-report .elr-report-detail-table td{
+  box-sizing:border-box!important;width:25%!important;min-width:0!important;max-width:none!important;
+  height:32px!important;min-height:32px!important;padding:5px 6px!important;
+  border:1px solid var(--line,#cbd5cf)!important;line-height:1.25!important;
+  text-align:center!important;vertical-align:middle!important;white-space:nowrap!important;
+  color:var(--text,var(--ink,#26352d))!important;background:var(--card,#fff)!important;
+  font-size:12px!important;
+}
+html body #app#app#app .elr-leave-report .elr-report-detail-table thead th{
+  height:32px!important;font-size:11px!important;font-weight:800!important;
+  background:#E8F2EA!important;color:#31583B!important;
+  -webkit-text-fill-color:#31583B!important;border-color:#D0E2D4!important;
+}
+html body #app#app#app .elr-leave-report .elr-report-detail-table thead th:nth-child(2){
+  background:#00B050!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#00B050!important;
+}
+html body #app#app#app .elr-leave-report .elr-report-detail-table thead th:nth-child(3){
+  background:#FF8C00!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#FF8C00!important;
+}
+html body #app#app#app .elr-leave-report .elr-report-detail-table tbody tr:nth-child(even) td{
+  background:var(--surface,var(--bg,#f7faf8))!important;
+}
+html body #app#app#app .elr-leave-report .elr-report-detail-table tbody tr:hover td{
+  background:var(--mint,#e8f3ed)!important;
+}
+html body #app#app#app .elr-leave-report .elr-report-detail-table tfoot th{
+  height:32px!important;font-weight:800!important;padding:5px 6px!important;
+  background:#E8F2EA!important;color:#31583B!important;
+  -webkit-text-fill-color:#31583B!important;border-color:#D0E2D4!important;
+}
+@media(max-width:600px){
+  html body #app#app#app .elr-leave-report .elr-report-detail-table th,
+  html body #app#app#app .elr-leave-report .elr-report-detail-table td{
+    padding:4px 3px!important;font-size:11px!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  }
+  html body #app#app#app .elr-leave-report .elr-report-detail-table thead th{font-size:10px!important;}
+}
+</style>
 </body>
 
 
