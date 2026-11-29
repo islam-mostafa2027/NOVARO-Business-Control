@@ -5123,6 +5123,7 @@ async function saveCommunicationBookPage(button){
   novaroSaveCommunicationPages();
   const result=await db.from("branch_communication_metrics").upsert(payload,{onConflict:"branch_id"});
   if(result.error)throw result.error;
+  await loadBranchCommunicationMetrics();
   showStatus(language==="en"?"Page data saved successfully.":"تم حفظ بيانات الصفحة بنجاح.");
   const actionStatus=document.querySelector("[data-communication-actions-status]");if(actionStatus)actionStatus.textContent=language==="en"?"Page saved successfully.":"تم حفظ الصفحة بنجاح.";
  }catch(error){showStatus((language==="en"?"Could not save: ":"تعذر الحفظ: ")+(error.message||String(error)));}
