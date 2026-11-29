@@ -14051,3 +14051,94 @@ html body #app#app .hka-page .hka-back-zoom .hka-zoom-controls button.hka-compac
   }
 }
 </style>
+
+<style id="novaro-communication-date-inline-fix">
+/* Keep the date as one natural inline string: day month year. */
+#app .novaro-communication-date-fields{
+  grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr)!important;
+}
+#app .novaro-communication-date-field{
+  background:var(--surface,#fff)!important;
+}
+#app .novaro-communication-date-field > span{
+  flex:0 0 38px!important;
+  width:38px!important;
+  min-width:38px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--text,var(--ink))!important;
+  font-size:10px!important;
+  font-weight:700!important;
+}
+#app .novaro-communication-date-field .novaro-communication-date-display{
+  position:absolute!important;
+  inset-inline-start:47px!important;
+  inset-inline-end:5px!important;
+  top:0!important;
+  bottom:0!important;
+  z-index:4!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:3px!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  pointer-events:none!important;
+  color:var(--text,var(--ink))!important;
+  font-size:10px!important;
+  font-weight:600!important;
+  line-height:1!important;
+  text-align:start!important;
+  direction:inherit!important;
+}
+#app .novaro-communication-date-display .novaro-communication-date-day,
+#app .novaro-communication-date-display .novaro-communication-date-month,
+#app .novaro-communication-date-display .novaro-communication-date-year{
+  display:inline!important;
+  flex:0 0 auto!important;
+  justify-self:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+#app .novaro-communication-date-field input[data-communication-header-field="date"]{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  opacity:0!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  background:transparent!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+}
+@media(max-width:480px){
+  #app .novaro-communication-date-fields{
+    grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)!important;
+  }
+  #app .novaro-communication-date-field > span{
+    flex-basis:36px!important;
+    width:36px!important;
+    min-width:36px!important;
+  }
+  #app .novaro-communication-date-field .novaro-communication-date-display{
+    inset-inline-start:44px!important;
+    inset-inline-end:4px!important;
+    gap:2px!important;
+    font-size:9px!important;
+  }
+}
+</style>
