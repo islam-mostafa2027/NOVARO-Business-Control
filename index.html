@@ -11954,7 +11954,20 @@ html body #app#app#app .elr-leave-report .elr-report-detail-table thead th:nth-c
 html body #app#app#app .elr-leave-report .elr-report-detail-table tbody tr:nth-child(even) td{
   background:var(--surface,var(--bg,#f7faf8))!important;
 }
-html body #app#app#app .elr-leave-report .elr-report-detail-table tbody tr:hover td{
+html body /* Force leave-value colors above the later general table, stripe and hover rules. */
+html body #app#app#app .elr-leave-report table.elr-report-detail-table tbody td.elr-h-value,
+html body #app#app#app .elr-leave-report table.elr-report-detail-table tbody tr:nth-child(even) td.elr-h-value,
+html body #app#app#app .elr-leave-report table.elr-report-detail-table tbody tr:hover td.elr-h-value{
+ background:#00B050!important;background-color:#00B050!important;background-image:none!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700!important;
+}
+html body #app#app#app .elr-leave-report table.elr-report-detail-table tbody td.elr-v-value,
+html body #app#app#app .elr-leave-report table.elr-report-detail-table tbody tr:nth-child(even) td.elr-v-value,
+html body #app#app#app .elr-leave-report table.elr-report-detail-table tbody tr:hover td.elr-v-value{
+ background:#FF8C00!important;background-color:#FF8C00!important;background-image:none!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700!important;
+}
+#app#app#app .elr-leave-report .elr-report-detail-table tbody tr:hover td{
   background:var(--mint,#e8f3ed)!important;
 }
 html body #app#app#app .elr-leave-report .elr-report-detail-table tfoot th{
