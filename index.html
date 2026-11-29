@@ -6267,7 +6267,7 @@ document.addEventListener("click",async e=>{
  if(communicationPageTab){
   if(communicationPageHoldTriggered){communicationPageHoldTriggered=false;return;}
   if(communicationPageTab.classList.contains("is-editing")||e.target.closest(".novaro-communication-page-name-input"))return;
-  branchCommunicationActivePage=Number(communicationPageTab.dataset.communicationPageIndex)||0;novaroSaveCommunicationPages();render();loadBranchCommunicationMetrics();return;
+  branchCommunicationActivePage=Number(communicationPageTab.dataset.communicationPageIndex)||0;render();novaroSaveCommunicationPages();loadBranchCommunicationMetrics();return;
  }
  const communicationSheetField=e.target.closest("[data-communication-sheet-field]");
  if(communicationSheetField){const activeSheet=branchCommunicationPages[branchCommunicationActivePage];if(activeSheet){activeSheet.values=activeSheet.values||{};activeSheet.values[communicationSheetField.dataset.communicationSheetField]=communicationSheetField.value;}}
