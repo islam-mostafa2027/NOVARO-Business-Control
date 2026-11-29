@@ -5033,6 +5033,35 @@ async function loadBranchPerformanceSummaryCopy(branchId){
   if(status)status.textContent=(language==="en"?"Could not load saved values: ":"تعذر تحميل البيانات: ")+(error.message||String(error));
  }
 }
+async function saveBranchPerformanceSummaryCopy(button){
+ const card=button.closest(".novaro-branch-performance-copy");
+ const status=card?.querySelector("[data-branch-performance-copy-status]");
+ const branch=salesReportBranches().find(item=>item.id===salesReportBranchId);
+ const keys=["sales_target","daily_sales_target","month_to_date_sales","yesterday_sales"];
+ const show=message=>{if(status)status.textContent=message;};
+ if(!branch){show(language==="en"?"You do not have permission to save this branch.":"ليس لديك صلاحية حفظ بيانات هذا الفرع.");return;}
+ const payload={branch_id:branch.id,updated_by:user.id,updated_at:new Date().toISOString()};
+ for(const key of keys){
+  const field=card.querySelector('[data-branch-performance-copy="'+key+'"]');
+  const raw=String(field?.value??"").trim();
+  if(raw===""){payload[key]=null;continue;}
+  const value=statisticsNumber(raw);
+  if(!Number.isFinite(value)||value<0){show(language==="en"?"Enter valid non-negative numbers in all fields.":"راجع الخانات؛ لازم تكون القيم أرقام صحيحة وغير سالبة.");field?.focus();return;}
+  payload[key]=value;
+ }
+ button.disabled=true;
+ show(language==="en"?"Saving indicators...":"جارٍ حفظ المؤشرات...");
+ try{
+  const result=await db.from("branch_communication_metrics").upsert(payload,{onConflict:"branch_id"});
+  if(result.error)throw result.error;
+  show(language==="en"?"Indicators saved successfully.":"تم حفظ المؤشرات بنجاح.");
+ }catch(error){show((language==="en"?"Could not save: ":"تعذر الحفظ: ")+(error.message||String(error)));}
+ finally{button.disabled=false;}
+}
+document.addEventListener("click",async event=>{
+ const button=event.target.closest?.("[data-branch-performance-copy-save]");
+ if(button)await saveBranchPerformanceSummaryCopy(button);
+});
 async function saveCommunicationBookPage(button){
  const branch=salesReportBranches().find(item=>item.id===salesReportBranchId);
  const status=document.getElementById("communicationMetricsStatus");
@@ -6952,7 +6981,7 @@ if(page==="sales"){
     ["daily_sales_target",en?"Daily Sales Target":"المستهدف اليومي للمبيعات"],
     ["month_to_date_sales",en?"Month To Date Sales":"مبيعات الشهر حتى تاريخه"],
     ["yesterday_sales",en?"Yesterday Sales":"مبيعات أمس"]
-   ].map(([key,label])=>'<div class="sales-metric"><label>'+label+'</label><div class="sales-metric-input-wrap"><input type="text" readonly aria-readonly="true" tabindex="-1" placeholder="—" data-branch-performance-copy="'+key+'"><span class="sales-metric-currency" aria-hidden="true">'+(en?"EGP":"ج.م")+'</span></div></div>').join("")+'</div><div class="muted" data-branch-performance-copy-status aria-live="polite"></div>';
+   ].map(([key,label])=>'<div class="sales-metric"><label>'+label+'</label><div class="sales-metric-input-wrap"><input type="text" inputmode="decimal" autocomplete="off" placeholder="—" data-branch-performance-copy="'+key+'"><span class="sales-metric-currency" aria-hidden="true">'+(en?"EGP":"ج.م")+'</span></div></div>').join("")+'</div><button type="button" class="primary" data-branch-performance-copy-save style="width:100%;margin-top:10px">'+(en?"Save Indicators":"حفظ المؤشرات")+'</button><div class="muted" data-branch-performance-copy-status aria-live="polite"></div>';
    const performanceCopyStyle=document.createElement("style");
    performanceCopyStyle.id="novaro-branch-performance-copy-style-v1";
    performanceCopyStyle.textContent=`
