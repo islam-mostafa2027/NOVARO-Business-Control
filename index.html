@@ -5031,7 +5031,7 @@ function statisticsSummaryFromSavedRows(month,monthlyTarget,entries){
   if(allocations.length)dailyTarget=allocations[lastCompletedIndex+1]??null;
   else{const value=statisticsNumber(rows[lastCompletedIndex+1]?.daily_target);dailyTarget=Number.isFinite(value)?value:null;}
  }
- return {sales_target:monthlyTarget,daily_sales_target:dailyTarget,month_to_date_sales:monthlySales,yesterday_sales:yesterdaySales};
+ return {sales_target:monthlyTarget,daily_sales_target:dailyTarget,month_to_date_sales:monthlySales===null?null:Number(monthlySales.toFixed(2)),yesterday_sales:yesterdaySales===null?null:Number(yesterdaySales.toFixed(2))};
 }
 async function statisticsSummaryFromTable(month,monthlyTarget,table){
  const groups=["dinein","takeaway","delivery","catering"];
