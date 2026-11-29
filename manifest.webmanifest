@@ -1,0 +1,24 @@
+{
+  "name": "NOVARO Business Control",
+  "short_name": "NOVARO",
+  "description": "NOVARO Business Control — Restaurant Business Management Platform",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#19251f",
+  "theme_color": "#19251f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
