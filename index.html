@@ -4509,11 +4509,20 @@ async function employeeAttendanceLoadSheetData(sheet,branchId=headcountBranchId)
  const q=await db.from("branch_attendance_sheets").select("sheet_data").eq("id",sheet.id).eq("branch_id",branchId).eq("title","Employee Attendance").eq("is_archived",false).maybeSingle();if(q.error)throw q.error;
  sheet.sheet_data=q.data?.sheet_data||{rows:[]};sheet.sheetDataLoaded=true;employeeAttendanceRows(sheet);
 }
+let employeeAttendanceLoadPromise=null,employeeAttendanceLoadPromiseBranchId="";
 async function employeeAttendanceLoad(branchId){
- employeeVacationPanelOpen=false;
  if(!branchId||!canManageHeadcount()&&profile?.role!=="viewer"&&profile?.role!=="inventory_staff")return;
- const q=await db.from("branch_attendance_sheets").select("id,branch_id,title,start_date,end_date,is_archived,created_by,updated_by").eq("branch_id",branchId).eq("title","Employee Attendance").eq("is_archived",false).order("start_date",{ascending:true});if(q.error)throw q.error;
- employeeAttendanceSheets=(q.data||[]).map(x=>({...x,sheet_data:{rows:[]},sheetDataLoaded:false}));if(!employeeAttendanceSheets.length)employeeAttendanceSheets=[employeeAttendanceMakeSheet()];employeeAttendanceActiveSheetId=employeeAttendanceSheets[0].id;await Promise.all(employeeAttendanceSheets.map(sheet=>employeeAttendanceLoadSheetData(sheet,branchId)));const rosterChanged=employeeAttendanceSyncRoster(branchId);if(rosterChanged.length&&canManageHeadcount()){for(const changedSheet of rosterChanged)if(!String(changedSheet.id).startsWith("local-"))await employeeAttendancePersistSheet(changedSheet);}employeeAttendanceLoadedBranchId=branchId;
+ if(employeeAttendanceLoadedBranchId===branchId&&employeeAttendanceSheets.length)return;
+ if(employeeAttendanceLoadPromise&&String(employeeAttendanceLoadPromiseBranchId)===String(branchId))return employeeAttendanceLoadPromise;
+ if(employeeAttendanceLoadPromise){try{await employeeAttendanceLoadPromise;}catch(_){}}
+ employeeAttendanceLoadPromiseBranchId=String(branchId);
+ const task=(async()=>{
+  employeeVacationPanelOpen=false;
+  const q=await db.from("branch_attendance_sheets").select("id,branch_id,title,start_date,end_date,is_archived,created_by,updated_by").eq("branch_id",branchId).eq("title","Employee Attendance").eq("is_archived",false).order("start_date",{ascending:true});if(q.error)throw q.error;
+  employeeAttendanceSheets=(q.data||[]).map(x=>({...x,sheet_data:{rows:[]},sheetDataLoaded:false}));if(!employeeAttendanceSheets.length)employeeAttendanceSheets=[employeeAttendanceMakeSheet()];employeeAttendanceActiveSheetId=employeeAttendanceSheets[0].id;await Promise.all(employeeAttendanceSheets.map(sheet=>employeeAttendanceLoadSheetData(sheet,branchId)));const rosterChanged=employeeAttendanceSyncRoster(branchId);if(rosterChanged.length&&canManageHeadcount()){for(const changedSheet of rosterChanged)if(!String(changedSheet.id).startsWith("local-"))await employeeAttendancePersistSheet(changedSheet);}employeeAttendanceLoadedBranchId=branchId;
+ })();
+ employeeAttendanceLoadPromise=task;
+ try{return await task;}finally{if(employeeAttendanceLoadPromise===task){employeeAttendanceLoadPromise=null;employeeAttendanceLoadPromiseBranchId="";}}
 }
 function employeeAttendanceSyncRoster(branchId){
  const roster=headcountEmployees.filter(employee=>String(employee.branch_id)===String(branchId)),rosterIds=new Set(roster.map(employee=>String(employee.id))),changed=[];
