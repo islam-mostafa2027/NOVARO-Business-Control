@@ -5008,10 +5008,39 @@ async function loadBranchCommunicationMetrics(){
  if(!branch){if(status)status.textContent=language==="en"?"You do not have permission to access this branch.":"ليس لديك صلاحية الوصول إلى هذا الفرع.";return;}
  if(status)status.textContent=language==="en"?"Loading saved values...":"جارٍ تحميل البيانات المحفوظة...";
  try{
-  const result=await db.from("branch_communication_metrics").select("sales_target,daily_sales_target,month_to_date_sales,yesterday_sales,yesterday_tip,month_to_date_tip").eq("branch_id",branch.id).maybeSingle();
-  if(result.error)throw result.error;
-  const values=result.data||{};
+  const now=new Date(),month=salesStatisticsSelectedMonth||salesReportSelectedMonth||(["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][now.getMonth()]+"-"+now.getFullYear());
+  const [metricsResult,statisticsResult]=await Promise.all([
+   db.from("branch_communication_metrics").select("sales_target,daily_sales_target,month_to_date_sales,yesterday_sales,yesterday_tip,month_to_date_tip").eq("branch_id",branch.id).maybeSingle(),
+   db.from("sales_report_statistics_entries").select("report_day,dinein_tickets,dinein_sales,takeaway_tickets,takeaway_sales,delivery_tickets,delivery_sales,catering_tickets,catering_sales,daily_target").eq("branch_id",branch.id).eq("report_month",month)
+  ]);
+  if(metricsResult.error)throw metricsResult.error;if(statisticsResult.error)throw statisticsResult.error;
+  const values=metricsResult.data||{};
   fields.forEach(field=>{const value=values[field.dataset.communicationMetric];field.value=value===null||value===undefined?"":formatStatisticsNumber(Number(value));});
+  const parts=statisticsMonthParts(month),savedRows=new Map((statisticsResult.data||[]).map(item=>[Number(item.report_day),item]));
+  if(parts){
+   const groups=["dinein","takeaway","delivery","catering"],salesKeys=groups.map(group=>group+"_sales"),ticketKeys=groups.map(group=>group+"_tickets");
+   const rows=Array.from({length:parts.days},(_,index)=>savedRows.get(index+1)||{});
+   const monthlySales=rows.reduce((sum,row)=>sum+salesKeys.reduce((dayTotal,key)=>{const value=statisticsNumber(row[key]);return dayTotal+(Number.isFinite(value)?value:0);},0),0);
+   const completed=value=>ticketKeys.every(key=>value[key]!==null&&value[key]!==undefined&&String(value[key]).trim()!=="")&&salesKeys.every(key=>value[key]!==null&&value[key]!==undefined&&String(value[key]).trim()!=="");
+   let lastCompletedIndex=-1;
+   for(let index=0;index<rows.length;index++){if(!completed(rows[index]))break;lastCompletedIndex=index;}
+   const yesterdayRow=lastCompletedIndex>=0?rows[lastCompletedIndex]:null;
+   const yesterdaySales=yesterdayRow?salesKeys.reduce((sum,key)=>{const value=statisticsNumber(yesterdayRow[key]);return sum+(Number.isFinite(value)?value:0);},0):null;
+   let nextDailyTarget=null;
+   if(lastCompletedIndex+1<rows.length){
+    if(values.sales_target!==null&&values.sales_target!==undefined&&String(values.sales_target).trim()!==""){
+     const amount=Number(values.sales_target),weights=Array.from({length:parts.days},(_,index)=>[4,5,6].includes(new Date(parts.year,parts.monthIndex,index+1).getDay())?1.3:1),totalWeight=weights.reduce((sum,value)=>sum+value,0),raw=weights.map(weight=>amount*weight/totalWeight),allocations=raw.map(Math.floor);
+     let remainder=Math.round(amount)-allocations.reduce((sum,value)=>sum+value,0);
+     raw.map((value,index)=>({index,fraction:value-Math.floor(value)})).sort((a,b)=>b.fraction-a.fraction||a.index-b.index).slice(0,remainder).forEach(item=>allocations[item.index]++);
+     nextDailyTarget=allocations[lastCompletedIndex+1]??null;
+    }else{
+     const value=statisticsNumber(rows[lastCompletedIndex+1]?.daily_target);
+     nextDailyTarget=Number.isFinite(value)?value:null;
+    }
+   }
+   const derived={month_to_date_sales:monthlySales,yesterday_sales:yesterdaySales,daily_sales_target:nextDailyTarget};
+   Object.entries(derived).forEach(([key,value])=>{const field=document.querySelector('[data-communication-metric="'+key+'"]');if(field)field.value=value===null?"":formatStatisticsNumber(value);});
+  }
   if(status)status.textContent="";
  }catch(error){if(status)status.textContent=(language==="en"?"Could not load saved values: ":"تعذر تحميل البيانات المحفوظة: ")+(error.message||String(error));}
 }
@@ -5077,7 +5106,7 @@ document.addEventListener("click",async event=>{
 async function saveCommunicationBookPage(button){
  const branch=salesReportBranches().find(item=>item.id===salesReportBranchId);
  const status=document.getElementById("communicationMetricsStatus");
- const fields=["sales_target","daily_sales_target","month_to_date_sales","yesterday_sales","yesterday_tip","month_to_date_tip"];
+ const fields=["sales_target","yesterday_tip","month_to_date_tip"];
  const showStatus=message=>{if(status)status.textContent=message;};
  if(!branch){showStatus(language==="en"?"You do not have permission to save this branch.":"ليس لديك صلاحية حفظ بيانات هذا الفرع.");return;}
  const payload={branch_id:branch.id,updated_by:user.id,updated_at:new Date().toISOString()};
@@ -6932,7 +6961,7 @@ function novaroLoadCommunicationPages(){try{const raw=localStorage.getItem(novar
 function novaroSaveCommunicationPages(){const header={};document.querySelectorAll("[data-communication-header-field]").forEach(field=>header[field.dataset.communicationHeaderField]=field.value);const payload={version:1,branchId:salesReportBranchId,activePage:branchCommunicationActivePage,pages:branchCommunicationPages,header,savedAt:new Date().toISOString()};localStorage.setItem(novaroCommunicationStorageKey(),JSON.stringify(payload));}
 function novaroCommunicationBookMarkup(inline=false){
   const en=language==="en";
-  const metric=(key,label)=>'<div class="sales-metric"><label>'+label+'</label><div class="sales-metric-input-wrap"><input data-communication-metric="'+key+'" type="text" inputmode="decimal" placeholder="—"><span class="sales-metric-currency" aria-hidden="true">'+(en?"EGP":"ج.م")+'</span></div></div>';
+  const metric=(key,label)=>'<div class="sales-metric"><label>'+label+'</label><div class="sales-metric-input-wrap"><input data-communication-metric="'+key+'" type="text" inputmode="decimal" '+(["daily_sales_target","month_to_date_sales","yesterday_sales"].includes(key)?'readonly aria-readonly="true" tabindex="-1" title="'+(en?"Automatically synced from Statistics":"يتم تحديثها تلقائيًا من الإحصائيات")+'"':'')+' placeholder="—"><span class="sales-metric-currency" aria-hidden="true">'+(en?"EGP":"ج.م")+'</span></div></div>';
   const savedHeader=(()=>{try{return JSON.parse(localStorage.getItem(novaroCommunicationStorageKey())||"{}").header||{};}catch(_){return {};}})();
   const communicationHeaderFields='<div class="novaro-communication-date-fields"><label class="novaro-communication-date-field"><span>'+(en?"Day":"اليوم")+'</span><input data-communication-header-field="day" type="text" value="'+esc(savedHeader.day||"")+'" aria-label="'+(en?"Day":"اليوم")+'"></label><label class="novaro-communication-date-field"><span>'+(en?"Date":"التاريخ")+'</span><input data-communication-header-field="date" type="text" value="'+esc(savedHeader.date||"")+'" aria-label="'+(en?"Date":"التاريخ")+'"></label></div>';
   if(!branchCommunicationPages.length&&!novaroLoadCommunicationPages()){const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");branchCommunicationPages=[{id:Date.now(),date:today}];branchCommunicationActivePage=0;}
