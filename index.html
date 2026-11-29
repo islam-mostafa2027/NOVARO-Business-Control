@@ -5046,7 +5046,7 @@ async function statisticsSummaryFromTable(month,monthlyTarget,table){
  });
  return statisticsSummaryFromSavedRows(month,monthlyTarget,entries);
 }
-function loadBranchCommunicationMetrics(){
+async function loadBranchCommunicationMetrics(){
  const branch=salesReportBranches().find(item=>item.id===salesReportBranchId),status=document.getElementById("communicationMetricsStatus");
  const fields=document.querySelectorAll("[data-communication-metric]");
  if(!branch){if(status)status.textContent=language==="en"?"You do not have permission to access this branch.":"ليس لديك صلاحية الوصول إلى هذا الفرع.";return;}
