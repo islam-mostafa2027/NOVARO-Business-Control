@@ -5042,7 +5042,7 @@ async function loadBranchCommunicationMetrics(){
   const now=new Date(),month=salesStatisticsSelectedMonth||salesReportSelectedMonth||(["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][now.getMonth()]+"-"+now.getFullYear());
   const [metricsResult,targetResult,statisticsResult]=await Promise.all([
    db.from("branch_communication_metrics").select("yesterday_tip,month_to_date_tip").eq("branch_id",branch.id).maybeSingle(),
-   db.from("sales_report_targets").select("sales_target").eq("branch_id",branch.id).eq("report_month",statisticsMonth).maybeSingle(),
+   db.from("sales_report_targets").select("sales_target").eq("branch_id",branch.id).eq("report_month",month).maybeSingle(),
    db.from("sales_report_statistics_entries").select("report_day,dinein_tickets,dinein_sales,takeaway_tickets,takeaway_sales,delivery_tickets,delivery_sales,catering_tickets,catering_sales,daily_target").eq("branch_id",branch.id).eq("report_month",month)
   ]);
   if(metricsResult.error)throw metricsResult.error;
@@ -5102,6 +5102,7 @@ async function saveBranchPerformanceSummaryCopy(button){
   const result=await db.from("sales_report_targets").upsert({branch_id:branch.id,report_month:month,sales_target:value,created_by:user.id,updated_by:user.id,updated_at:new Date().toISOString()},{onConflict:"branch_id,report_month"});
   if(result.error)throw result.error;
   if(value!==null)applyMonthlySalesTargetToStatistics(month,value);
+  const mainTarget=document.querySelector('[data-sales-metric="sales_target"]');if(mainTarget){mainTarget.value=value===null?"":formatStatisticsNumber(value);syncMonthlyAnalysis();}
   await loadBranchPerformanceSummaryCopy(branch.id,month);
   if(branchReportsCommunicationPage)await loadBranchCommunicationMetrics();
   show(language==="en"?"Sales Target saved successfully.":"تم حفظ مستهدف المبيعات بنجاح.");
@@ -5974,6 +5975,7 @@ document.addEventListener("click",async e=>{
    if(managerCanEdit&&targetValue!==null){const targetSave=await db.from("sales_report_targets").upsert({branch_id:branch.id,report_month:salesStatisticsSelectedMonth||month,sales_target:targetValue,created_by:user.id,updated_by:user.id,updated_at:now},{onConflict:"branch_id,report_month"});if(targetSave.error)throw targetSave.error;}
    const statisticsSave=await db.from("sales_report_statistics_entries").upsert(statisticsPayload,{onConflict:"branch_id,report_month,report_day"});
    if(statisticsSave.error)throw statisticsSave.error;
+   await loadBranchPerformanceSummaryCopy(branch.id,salesStatisticsSelectedMonth||month);
    showStatus(language==="en"?"All page data saved successfully.":"تم حفظ كل بيانات الصفحة بنجاح.");
   }catch(error){showStatus((language==="en"?"Could not save all page data: ":"تعذر حفظ كل بيانات الصفحة: ")+(error.message||String(error)));}
   finally{saveButton.disabled=false;}
@@ -7078,8 +7080,8 @@ if(page==="sales"){
    const performanceCopy=document.createElement("section");
    performanceCopy.className="sales-month-card saved-sales-report-card novaro-communication-summary novaro-branch-performance-copy";
    performanceCopy.innerHTML='<h3 class="novaro-communication-card-heading">'+(en?"Branch Performance Summary":"ملخص مؤشرات الفرع")+'</h3><div class="sales-metrics-grid">'+[
-    ["sales_target",en?"Sales Target":"مستهدف المبيعات"],
-    ["daily_sales_target",en?"Daily Sales Target":"المستهدف اليومي للمبيعات"],
+    ["sales_target",en?"Sales Target":"مستهدف المبيعات",true],
+    ["daily_sales_target",en?"Daily Sales Target":"المستهدف اليومي للمبيعات",true],
     ["month_to_date_sales",en?"Month To Date Sales":"مبيعات الشهر حتى تاريخه",true],
     ["yesterday_sales",en?"Yesterday Sales":"مبيعات أمس",true]
    ].map(([key,label,readOnly])=>'<div class="sales-metric"><label>'+label+'</label><div class="sales-metric-input-wrap"><input type="text" inputmode="decimal" autocomplete="off" placeholder="—" data-branch-performance-copy="'+key+'"'+(readOnly?' readonly aria-readonly="true" title="'+(en?"Automatically linked to Statistics total sales":"مرتبط تلقائيًا بإجمالي المبيعات في الإحصائيات")+'"':"")+'><span class="sales-metric-currency" aria-hidden="true">'+(en?"EGP":"ج.م")+'</span></div></div>').join("")+'</div><button type="button" class="primary" data-branch-performance-copy-save style="width:100%;margin-top:10px">'+(en?"Save Indicators":"حفظ المؤشرات")+'</button><div class="muted" data-branch-performance-copy-status aria-live="polite"></div>';
