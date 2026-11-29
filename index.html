@@ -5048,7 +5048,7 @@ async function saveBranchPerformanceSummaryCopy(button){
  const card=button.closest(".novaro-branch-performance-copy");
  const status=card?.querySelector("[data-branch-performance-copy-status]");
  const branch=salesReportBranches().find(item=>item.id===salesReportBranchId);
- const keys=["sales_target","yesterday_sales"];
+ const keys=["sales_target"];
  const show=message=>{if(status)status.textContent=message;};
  if(!branch){show(language==="en"?"You do not have permission to save this branch.":"ليس لديك صلاحية حفظ بيانات هذا الفرع.");return;}
  const payload={branch_id:branch.id,updated_by:user.id,updated_at:new Date().toISOString()};
@@ -5254,13 +5254,10 @@ function syncStatisticsMonthlyTotals(changedRow){
  const copiedMonthToDateField=page?.querySelector(".novaro-branch-performance-copy [data-branch-performance-copy='month_to_date_sales']");
  if(copiedMonthToDateField)copiedMonthToDateField.value=totalSalesCell?.textContent?.trim()||"";
  if(monthToDateField||copiedMonthToDateField)syncMonthlyAnalysis();
- const yesterdaySalesField=page?.querySelector("[data-sales-metric='yesterday_sales']"),selectedDay=Number(page?.querySelector("#salesReportDay")?.value||0),rows=table.querySelectorAll("tbody tr"),previousDayRow=selectedDay>1?rows[selectedDay-2]:null,previousDaySales=previousDayRow?.querySelector("[data-stat-total-sales]");
- if(yesterdaySalesField)yesterdaySalesField.value=selectedDay>1&&previousDaySales?String(previousDaySales.value||"").trim():"";
+ syncBranchPerformanceCopyYesterdaySales(table);
  syncBranchPerformanceCopyDailyTarget(table);
 }
-function syncBranchPerformanceCopyDailyTarget(table=document.querySelector(".sales-report-page .sales-statistics-card:not(.daily-tip-card) .sales-statistics-table")){
- const page=document.querySelector(".sales-report-page"),display=page?.querySelector(".novaro-branch-performance-copy [data-branch-performance-copy='daily_sales_target']");
- if(!display)return;
+function statisticsSequentialProgress(table){
  const rows=Array.from(table?.querySelectorAll("tbody tr")||[]);
  const groups=["dinein","takeaway","delivery","catering"];
  const requiredFields=groups.flatMap(group=>[
@@ -5269,14 +5266,35 @@ function syncBranchPerformanceCopyDailyTarget(table=document.querySelector(".sal
  ]);
  let lastCompletedIndex=-1;
  for(let index=0;index<rows.length;index++){
-  const row=rows[index];
   const isComplete=requiredFields.every(selector=>{
-   const field=row.querySelector(selector);
+   const field=rows[index].querySelector(selector);
    return Boolean(field)&&String(field.value??"").trim()!=="";
   });
   if(!isComplete)break;
   lastCompletedIndex=index;
  }
+ return {rows,groups,lastCompletedIndex};
+}
+function syncBranchPerformanceCopyYesterdaySales(table=document.querySelector(".sales-report-page .sales-statistics-card:not(.daily-tip-card) .sales-statistics-table")){
+ const display=document.querySelector(".sales-report-page .novaro-branch-performance-copy [data-branch-performance-copy='yesterday_sales']");
+ if(!display)return;
+ const {rows,groups,lastCompletedIndex}=statisticsSequentialProgress(table);
+ const completedRow=lastCompletedIndex>=0?rows[lastCompletedIndex]:null;
+ const hasCompleteSales=Boolean(completedRow);
+ const total=hasCompleteSales?groups.reduce((sum,group)=>{
+  const raw=String(completedRow.querySelector('[data-stat-sales="'+group+'"]')?.value??"").trim();
+  const value=statisticsNumber(raw);
+  return sum+(Number.isFinite(value)?value:0);
+ },0):null;
+ display.value=hasCompleteSales?formatStatisticsNumber(Number(total.toFixed(2))):"";
+ display.readOnly=true;
+ display.setAttribute("aria-readonly","true");
+ display.title=language==="en"?"Automatically linked to the last fully completed Statistics row":"مرتبط تلقائيًا بآخر صف مكتمل بالكامل في جدول الإحصائيات";
+}
+function syncBranchPerformanceCopyDailyTarget(table=document.querySelector(".sales-report-page .sales-statistics-card:not(.daily-tip-card) .sales-statistics-table")){
+ const page=document.querySelector(".sales-report-page"),display=page?.querySelector(".novaro-branch-performance-copy [data-branch-performance-copy='daily_sales_target']");
+ if(!display)return;
+ const {rows,lastCompletedIndex}=statisticsSequentialProgress(table);
  const nextRow=lastCompletedIndex>=0?rows[lastCompletedIndex+1]:null;
  const target=nextRow?.querySelector("[data-stat-target]");
  const raw=String(target?.value??"").trim(),value=statisticsNumber(raw);
@@ -7025,7 +7043,7 @@ if(page==="sales"){
     ["sales_target",en?"Sales Target":"مستهدف المبيعات"],
     ["daily_sales_target",en?"Daily Sales Target":"المستهدف اليومي للمبيعات"],
     ["month_to_date_sales",en?"Month To Date Sales":"مبيعات الشهر حتى تاريخه",true],
-    ["yesterday_sales",en?"Yesterday Sales":"مبيعات أمس"]
+    ["yesterday_sales",en?"Yesterday Sales":"مبيعات أمس",true]
    ].map(([key,label,readOnly])=>'<div class="sales-metric"><label>'+label+'</label><div class="sales-metric-input-wrap"><input type="text" inputmode="decimal" autocomplete="off" placeholder="—" data-branch-performance-copy="'+key+'"'+(readOnly?' readonly aria-readonly="true" title="'+(en?"Automatically linked to Statistics total sales":"مرتبط تلقائيًا بإجمالي المبيعات في الإحصائيات")+'"':"")+'><span class="sales-metric-currency" aria-hidden="true">'+(en?"EGP":"ج.م")+'</span></div></div>').join("")+'</div><button type="button" class="primary" data-branch-performance-copy-save style="width:100%;margin-top:10px">'+(en?"Save Indicators":"حفظ المؤشرات")+'</button><div class="muted" data-branch-performance-copy-status aria-live="polite"></div>';
    const performanceCopyStyle=document.createElement("style");
    performanceCopyStyle.id="novaro-branch-performance-copy-style-v1";
