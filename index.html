@@ -5048,7 +5048,7 @@ async function saveBranchPerformanceSummaryCopy(button){
  const card=button.closest(".novaro-branch-performance-copy");
  const status=card?.querySelector("[data-branch-performance-copy-status]");
  const branch=salesReportBranches().find(item=>item.id===salesReportBranchId);
- const keys=["sales_target","daily_sales_target","yesterday_sales"];
+ const keys=["sales_target","yesterday_sales"];
  const show=message=>{if(status)status.textContent=message;};
  if(!branch){show(language==="en"?"You do not have permission to save this branch.":"ليس لديك صلاحية حفظ بيانات هذا الفرع.");return;}
  const payload={branch_id:branch.id,updated_by:user.id,updated_at:new Date().toISOString()};
@@ -5256,6 +5256,25 @@ function syncStatisticsMonthlyTotals(changedRow){
  if(monthToDateField||copiedMonthToDateField)syncMonthlyAnalysis();
  const yesterdaySalesField=page?.querySelector("[data-sales-metric='yesterday_sales']"),selectedDay=Number(page?.querySelector("#salesReportDay")?.value||0),rows=table.querySelectorAll("tbody tr"),previousDayRow=selectedDay>1?rows[selectedDay-2]:null,previousDaySales=previousDayRow?.querySelector("[data-stat-total-sales]");
  if(yesterdaySalesField)yesterdaySalesField.value=selectedDay>1&&previousDaySales?String(previousDaySales.value||"").trim():"";
+ syncBranchPerformanceCopyDailyTarget(table);
+}
+function syncBranchPerformanceCopyDailyTarget(table=document.querySelector(".sales-report-page .sales-statistics-card:not(.daily-tip-card) .sales-statistics-table")){
+ const page=document.querySelector(".sales-report-page"),display=page?.querySelector(".novaro-branch-performance-copy [data-branch-performance-copy='daily_sales_target']");
+ if(!display)return;
+ const rows=Array.from(table?.querySelectorAll("tbody tr")||[]);
+ let lastEnteredIndex=-1;
+ rows.forEach((row,index)=>{
+  const hasEnteredData=Array.from(row.querySelectorAll("[data-stat-tickets],[data-stat-sales]")).some(field=>String(field.value??"").trim()!=="");
+  if(hasEnteredData)lastEnteredIndex=index;
+ });
+ const nextRow=rows[lastEnteredIndex+1];
+ const target=nextRow?.querySelector("[data-stat-target]");
+ const raw=String(target?.value??"").trim(),value=statisticsNumber(raw);
+ display.value=raw!==""&&Number.isFinite(value)?String(value):"";
+ display.readOnly=true;
+ display.setAttribute("aria-readonly","true");
+ display.title=language==="en"?"Automatically taken from the next empty Statistics row":"يُسحب تلقائيًا من خانة Daily Target في أول صف فارغ بعد آخر يوم مُدخل";
+ formatMoneyField(display);
 }
 window.syncStatisticsAverages=syncStatisticsAverages;
 window.syncStatisticsMonthlyTotals=syncStatisticsMonthlyTotals;
