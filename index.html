@@ -14053,37 +14053,53 @@ html body #app#app .hka-page .hka-back-zoom .hka-zoom-controls button.hka-compac
 </style>
 
 <style id="novaro-communication-date-inline-fix">
-/* Keep the date as one natural inline string: day month year. */
+/* Restore balanced Day/Date fields and the original Mint Green label chips. */
 #app .novaro-communication-date-fields{
-  grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr)!important;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
 }
 #app .novaro-communication-date-field{
+  box-sizing:border-box!important;
+  height:30px!important;
+  min-width:0!important;
+  padding:2px 6px!important;
+  gap:6px!important;
   background:var(--surface,#fff)!important;
 }
 #app .novaro-communication-date-field > span{
-  flex:0 0 38px!important;
-  width:38px!important;
-  min-width:38px!important;
-  padding:0!important;
+  position:relative!important;
+  z-index:5!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 42px!important;
+  width:42px!important;
+  min-width:42px!important;
+  min-height:22px!important;
+  padding:2px 4px!important;
   border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
+  border-radius:6px!important;
+  background:var(--mint)!important;
   box-shadow:none!important;
-  color:var(--text,var(--ink))!important;
+  color:var(--ink)!important;
   font-size:10px!important;
-  font-weight:700!important;
+  font-weight:800!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+}
+#app .novaro-communication-date-field > span:after{
+  content:none!important;
 }
 #app .novaro-communication-date-field .novaro-communication-date-display{
   position:absolute!important;
-  inset-inline-start:47px!important;
-  inset-inline-end:5px!important;
+  inset-inline-start:59px!important;
+  inset-inline-end:7px!important;
   top:0!important;
   bottom:0!important;
   z-index:4!important;
   display:flex!important;
   flex-direction:row!important;
   align-items:center!important;
-  justify-content:flex-start!important;
+  justify-content:center!important;
   gap:3px!important;
   min-width:0!important;
   overflow:hidden!important;
@@ -14093,7 +14109,7 @@ html body #app#app .hka-page .hka-back-zoom .hka-zoom-controls button.hka-compac
   font-size:10px!important;
   font-weight:600!important;
   line-height:1!important;
-  text-align:start!important;
+  text-align:center!important;
   direction:inherit!important;
 }
 #app .novaro-communication-date-display .novaro-communication-date-day,
@@ -14101,7 +14117,6 @@ html body #app#app .hka-page .hka-back-zoom .hka-zoom-controls button.hka-compac
 #app .novaro-communication-date-display .novaro-communication-date-year{
   display:inline!important;
   flex:0 0 auto!important;
-  justify-self:auto!important;
   margin:0!important;
   padding:0!important;
   border:0!important;
@@ -14127,16 +14142,17 @@ html body #app#app .hka-page .hka-back-zoom .hka-zoom-controls button.hka-compac
 }
 @media(max-width:480px){
   #app .novaro-communication-date-fields{
-    grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)!important;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
   }
   #app .novaro-communication-date-field > span{
-    flex-basis:36px!important;
-    width:36px!important;
-    min-width:36px!important;
+    flex-basis:40px!important;
+    width:40px!important;
+    min-width:40px!important;
+    font-size:9px!important;
   }
   #app .novaro-communication-date-field .novaro-communication-date-display{
-    inset-inline-start:44px!important;
-    inset-inline-end:4px!important;
+    inset-inline-start:55px!important;
+    inset-inline-end:5px!important;
     gap:2px!important;
     font-size:9px!important;
   }
