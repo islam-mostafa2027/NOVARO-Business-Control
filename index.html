@@ -5534,7 +5534,7 @@ async function dailyTipLoad(){
 async function dailyTipSaveActive(){
  const card=document.querySelector("#dailyTipCard"),monthCard=document.querySelector(".sales-month-card"),status=card?.querySelector("#dailyTipStatus"),active=dailyTipSheetCache.find(x=>x.sheet_key===dailyTipActiveSheetKey);
  if(!card||!monthCard||!active)return;
- const savedRows=(Array.isArray(active.rows)?active.rows:[]).filter(row=>row.custom_row===true);
+ const savedRows=[];
  const rowMap=new Map((Array.isArray(active.rows)?active.rows:[]).filter(row=>row.day!==undefined&&row.day!==null).map(row=>[Number(row.day),row]));
  card.querySelectorAll("#dailyTipRows tr[data-daily-tip-day]").forEach(tr=>{
   const day=Number(tr.dataset.dailyTipDay),tip=String(tr.querySelector("[data-tip-amount]")?.value??"").trim(),sales=String(tr.querySelector("[data-dinein-sales]")?.value??"").trim();
