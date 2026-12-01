@@ -7077,8 +7077,8 @@ function novaroRenderDiscountsPage(){
 }
 async function novaroDiscountLoadSheet(date){
  const branch=salesReportBranches().find(b=>b.id===salesReportBranchId);if(!branch)throw Error(language==="en"?"Branch access is unavailable.":"الفرع غير متاح لحسابك.");
- discountSheetDate=date;const {data,error}=await db.from("sales_report_discount_sheets").select("report_date,rows").eq("branch_id",branch.id).eq("report_date",date).maybeSingle();if(error)throw error;
- discountSheetRows=Array.isArray(data?.rows)?data.rows:[];if(!discountSheetDates.includes(date))discountSheetDates.push(date);discountSheetDates.sort();novaroRenderDiscountsPage();
+ discountSheetDate=date;const [listResult,sheetResult]=await Promise.all([db.from("sales_report_discount_sheets").select("report_date").eq("branch_id",branch.id).order("report_date",{ascending:true}),db.from("sales_report_discount_sheets").select("report_date,rows").eq("branch_id",branch.id).eq("report_date",date).maybeSingle()]);if(listResult.error)throw listResult.error;if(sheetResult.error)throw sheetResult.error;
+ discountSheetDates=(listResult.data||[]).map(row=>String(row.report_date));if(!discountSheetDates.includes(date))discountSheetDates.push(date);discountSheetDates.sort();discountSheetRows=Array.isArray(sheetResult.data?.rows)?sheetResult.data.rows:[];novaroRenderDiscountsPage();
 }
 async function novaroDiscountSaveSheet(){
  const branch=salesReportBranches().find(b=>b.id===salesReportBranchId);if(!branch)throw Error(language==="en"?"Branch access is unavailable.":"الفرع غير متاح لحسابك.");
