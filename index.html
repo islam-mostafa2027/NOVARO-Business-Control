@@ -3439,6 +3439,22 @@ html[data-novaro-mode="light"] body #app#app #main .novaro-branch-reports-rebuil
 #login.auth-shell #loginView #loginBtn,#login.auth-shell #loginView #passkeyLoginBtn,#login.auth-shell #loginView #forgotPasswordLink{background:linear-gradient(145deg,#f2fff8 0%,#dff5e9 100%)!important;background-color:#dff5e9!important;background-image:linear-gradient(145deg,#f2fff8 0%,#dff5e9 100%)!important;border:1px solid #b9dfcf!important;color:#216b55!important;-webkit-text-fill-color:#216b55!important;box-shadow:0 4px 14px rgba(34,112,83,.09)!important}
 #login.auth-shell #loginView #loginBtn:hover,#login.auth-shell #loginView #passkeyLoginBtn:hover,#login.auth-shell #loginView #forgotPasswordLink:hover{background:linear-gradient(145deg,#e5fbef 0%,#cceedd 100%)!important;background-color:#cceedd!important;background-image:linear-gradient(145deg,#e5fbef 0%,#cceedd 100%)!important;border-color:#91cdb3!important;color:#216b55!important;-webkit-text-fill-color:#216b55!important;box-shadow:0 6px 18px rgba(34,112,83,.14)!important}
 </style>
+<style id="novaro-daily-tip-range-dialog-v1">
+#app .sales-report-page #dailyTipCard .daily-tip-range-overlay{position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;box-sizing:border-box!important;background:rgba(8,20,14,.58)!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-dialog{width:min(340px,100%)!important;box-sizing:border-box!important;padding:17px!important;border:1px solid var(--line)!important;border-radius:15px!important;background:var(--surface,#fff)!important;color:var(--text,var(--ink))!important;box-shadow:0 14px 42px rgba(0,0,0,.24)!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-dialog h3{margin:0!important;text-align:center!important;font-size:14px!important;font-weight:800!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-month{margin:5px 0 14px!important;text-align:center!important;font-size:11px!important;color:var(--muted)!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-fields{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-fields label{display:flex!important;flex-direction:column!important;gap:5px!important;font-size:11px!important;font-weight:700!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-fields input{width:100%!important;min-width:0!important;height:40px!important;box-sizing:border-box!important;border:1px solid var(--line)!important;border-radius:9px!important;background:var(--surface-2,var(--surface))!important;color:var(--text,var(--ink))!important;text-align:center!important;font-size:16px!important;outline:none!important;box-shadow:none!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-fields input:focus{border-color:#23845f!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-hint{margin-top:9px!important;text-align:center!important;font-size:10px!important;color:var(--muted)!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-actions{display:flex!important;gap:8px!important;margin-top:15px!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-actions button{flex:1 1 0!important;min-height:36px!important;border:1px solid #23845f!important;border-radius:9px!important;font-size:11px!important;font-weight:800!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-cancel{background:transparent!important;color:var(--text,var(--ink))!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-save{background:#23845f!important;color:#fff!important}
+#app .sales-report-page #dailyTipCard .daily-tip-range-actions button:disabled{opacity:.55!important}
+</style>
 </head><body><script>
 /* NOVARO error capture: no permanent UI; show details only when an error occurs. */
 (function(){
@@ -5498,31 +5514,57 @@ function dailyTipUpdateTotals(){
  foot.innerHTML='<tr class="daily-tip-total-row"><td>'+(language==="en"?"Total":"الإجمالي")+'</td><td>'+fmt(tipTotal)+'</td><td>'+fmt(salesTotal)+'</td><td>'+(pct===null?"—":fmt(pct)+"%")+'</td></tr>';
  /* Daily Tip totals remain local to this card. */
 }
+function dailyTipCloseRangeEditor(){
+ const editor=document.querySelector("#dailyTipSheetEditor");
+ if(editor)editor.replaceChildren();
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+}
+function dailyTipNormalizeDigits(value){
+ return String(value??"").trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+}
 async function dailyTipBeginEditRange(tab){
  const selected=dailyTipSheetCache.find(x=>x.sheet_key===tab?.dataset.dailyTipSheet);
  const info=dailyTipMonthParts();if(!selected||!info||dailyTipBusy)return;
- const status=document.querySelector("#dailyTipStatus");
+ const editor=document.querySelector("#dailyTipSheetEditor");
  const currentStart=Number(selected.start_day)||1,currentEnd=Number(selected.end_day)||info.days;
- const entered=window.prompt(language==="en"?"Enter the date range as start-end (example: 1-15):":"اكتب الفترة من يوم إلى يوم (مثال: 1-15):",currentStart+"-"+currentEnd);
- if(entered===null)return;
- const normalized=String(entered).trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
- const match=normalized.match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2})$/);
- if(!match){if(status)status.textContent=language==="en"?"Enter a valid range, for example 1-15.":"اكتب الفترة بالشكل الصحيح، مثال 1-15.";return;}
- const start=Number(match[1]),end=Number(match[2]);
- if(start<1||end>info.days||start>end){if(status)status.textContent=language==="en"?"The range must be within this month and start before it ends.":"الفترة لازم تكون داخل الشهر، وتاريخ البداية يسبق النهاية.";return;}
- const overlaps=dailyTipSheetCache.some(sheet=>sheet.id!==selected.id&&start<=Number(sheet.end_day)&&end>=Number(sheet.start_day));
- if(overlaps){if(status)status.textContent=language==="en"?"This range overlaps another sheet. Choose dates not used by another sheet.":"الفترة دي متداخلة مع شيت تاني. اختار أيام مش موجودة في شيت آخر.";return;}
- dailyTipBusy=true;
- try{
-  if(selected.sheet_key===dailyTipActiveSheetKey)await dailyTipSaveActive();
-  const sheetName=dailyTipSheetName(start,end);
-  const result=await db.from("sales_report_tip_sheets").update({start_day:start,end_day:end,sheet_name:sheetName,updated_by:user.id,updated_at:new Date().toISOString()}).eq("id",selected.id).select("*").single();
-  if(result.error)throw result.error;
-  dailyTipSheetCache=dailyTipSheetCache.map(x=>x.id===selected.id?result.data:x).sort((a,b)=>Number(a.start_day||0)-Number(b.start_day||0));
-  dailyTipRender();
-  if(status)status.textContent=language==="en"?"Date range updated.":"تم تعديل فترة التاريخ.";
- }catch(error){if(status)status.textContent=(language==="en"?"Could not update date range: ":"تعذر تعديل فترة التاريخ: ")+(error.message||String(error));}
- finally{dailyTipBusy=false;}
+ const en=language==="en";
+ editor.innerHTML='<div class="daily-tip-range-overlay" id="dailyTipRangeOverlay" role="presentation"><form class="daily-tip-range-dialog" id="dailyTipRangeForm" role="dialog" aria-modal="true" aria-labelledby="dailyTipRangeTitle" dir="'+(en?"ltr":"rtl")+'"><h3 id="dailyTipRangeTitle">'+(en?"Edit sheet date range":"تعديل فترة الشيت")+'</h3><p class="daily-tip-range-month">'+new Intl.DateTimeFormat(en?"en-GB":"ar-EG",{month:"long",year:"numeric"}).format(new Date(info.year,info.monthIndex,1))+'</p><div class="daily-tip-range-fields"><label><span>'+(en?"From day":"من يوم")+'</span><input id="dailyTipRangeStart" type="text" inputmode="numeric" pattern="[0-9٠-٩۰-۹]*" maxlength="2" autocomplete="off" value="'+currentStart+'" aria-label="'+(en?"Start day":"يوم البداية")+'"></label><label><span>'+(en?"To day":"إلى يوم")+'</span><input id="dailyTipRangeEnd" type="text" inputmode="numeric" pattern="[0-9٠-٩۰-۹]*" maxlength="2" autocomplete="off" value="'+currentEnd+'" aria-label="'+(en?"End day":"يوم النهاية")+'"></label></div><div class="daily-tip-range-hint">'+(en?"Choose days from 1 to "+info.days+".":"اختار الأيام من 1 إلى "+info.days+".")+'</div><div class="daily-tip-range-actions"><button type="button" class="daily-tip-range-cancel" id="dailyTipRangeCancel">'+(en?"Cancel":"إلغاء")+'</button><button type="submit" class="daily-tip-range-save" id="dailyTipRangeSave">'+(en?"Save range":"حفظ الفترة")+'</button></div></form></div>';
+ const form=editor.querySelector("#dailyTipRangeForm");
+ const close=()=>dailyTipCloseRangeEditor();
+ editor.querySelector("#dailyTipRangeCancel").addEventListener("click",close);
+ editor.querySelector("#dailyTipRangeOverlay").addEventListener("click",e=>{if(e.target.id==="dailyTipRangeOverlay")close();});
+ form.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close();}});
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const start=Number(dailyTipNormalizeDigits(editor.querySelector("#dailyTipRangeStart").value));
+  const end=Number(dailyTipNormalizeDigits(editor.querySelector("#dailyTipRangeEnd").value));
+  const status=document.querySelector("#dailyTipStatus");
+  if(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end>info.days||start>end){
+   if(status)status.textContent=en?"Enter a valid range within this month.":"اكتب فترة صحيحة داخل الشهر المختار.";
+   return;
+  }
+  const overlaps=dailyTipSheetCache.some(sheet=>sheet.id!==selected.id&&start<=Number(sheet.end_day)&&end>=Number(sheet.start_day));
+  if(overlaps){
+   if(status)status.textContent=en?"This range overlaps another sheet.":"الفترة دي متداخلة مع شيت تاني.";
+   return;
+  }
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  const saveButton=editor.querySelector("#dailyTipRangeSave");
+  if(dailyTipBusy)return;
+  dailyTipBusy=true;if(saveButton)saveButton.disabled=true;
+  try{
+   if(selected.sheet_key===dailyTipActiveSheetKey)await dailyTipSaveActive();
+   const sheetName=dailyTipSheetName(start,end);
+   const result=await db.from("sales_report_tip_sheets").update({start_day:start,end_day:end,sheet_name:sheetName,updated_by:user.id,updated_at:new Date().toISOString()}).eq("id",selected.id).select("*").single();
+   if(result.error)throw result.error;
+   dailyTipSheetCache=dailyTipSheetCache.map(x=>x.id===selected.id?result.data:x).sort((a,b)=>Number(a.start_day||0)-Number(b.start_day||0));
+   dailyTipRender();
+   if(status)status.textContent=en?"Date range updated.":"تم تعديل فترة التاريخ.";
+  }catch(error){
+   if(status)status.textContent=(en?"Could not update date range: ":"تعذر تعديل فترة التاريخ: ")+(error.message||String(error));
+   if(saveButton)saveButton.disabled=false;
+  }finally{dailyTipBusy=false;}
+ });
 }
 document.addEventListener("dblclick",e=>{
  const tab=e.target.closest("#dailyTipSheetTabs [data-daily-tip-sheet]");if(tab){e.preventDefault();dailyTipBeginEditRange(tab);}
