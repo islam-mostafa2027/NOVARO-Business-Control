@@ -5455,7 +5455,7 @@ function dailyTipRender(){
  const rows=Array.isArray(active.rows)?active.rows:[];
  const byDay=new Map(rows.filter(x=>x.day!==undefined&&x.day!==null).map(x=>[Number(x.day),x]));
  /* Migrate valid legacy extra-date rows into their calendar day without discarding saved values. */
- rows.filter(x=>x.custom_row===true&&/^\\d{4}-\\d{2}-\\d{2}$/.test(String(x.custom_date||""))).forEach(legacy=>{
+ rows.filter(x=>x.custom_row===true&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.custom_date||""))).forEach(legacy=>{
   const d=new Date(legacy.custom_date+"T00:00:00"),day=d.getDate();
   if(d.getFullYear()!==info.year||d.getMonth()!==info.monthIndex||day<1||day>info.days)return;
   const existing=byDay.get(day)||{day,tip_amount:null,dinein_sales:null};
@@ -5467,7 +5467,7 @@ function dailyTipRender(){
  const days=Array.from({length:Math.max(0,last-first+1)},(_,i)=>first+i);
  tbody.innerHTML=days.map(day=>{
   const row=byDay.get(day)||{},tip=row.tip_amount??"",sales=row.dinein_sales??"",pct=Number(sales)>0&&tip!==""?(Number(tip)/Number(sales)*100):null;
-  return '<tr data-daily-tip-day="'+day+'"><td class="daily-tip-date">'+dailyTipDate(day)+'</td><td><input class="sales-stat-cell-input daily-tip-input" type="text" inputmode="decimal" autocomplete="off" data-tip-amount value="'+dailyTipEscape(tip)+'" aria-label="Tip Amount '+day+'"></td><td><input class="sales-stat-cell-input daily-tip-input" type="text" inputmode="decimal" autocomplete="off" data-dinein-sales value="'+dailyTipEscape(sales)+'" aria-label="Dine-in Sales '+day+'"></td><td class="daily-tip-percent">'+(pct===null?'—':pct.toFixed(2).replace(/\\.?0+$/,"")+'%')+'</td></tr>';
+  return '<tr data-daily-tip-day="'+day+'"><td class="daily-tip-date">'+dailyTipDate(day)+'</td><td><input class="sales-stat-cell-input daily-tip-input" type="text" inputmode="decimal" autocomplete="off" data-tip-amount value="'+dailyTipEscape(tip)+'" aria-label="Tip Amount '+day+'"></td><td><input class="sales-stat-cell-input daily-tip-input" type="text" inputmode="decimal" autocomplete="off" data-dinein-sales value="'+dailyTipEscape(sales)+'" aria-label="Dine-in Sales '+day+'"></td><td class="daily-tip-percent">'+(pct===null?'—':pct.toFixed(2).replace(/\.?0+$/,"")+'%')+'</td></tr>';
  }).join("")||'<tr><td colspan="4">No dates in this sheet</td></tr>';
  let totalFoot=card.querySelector(".daily-tip-table tfoot");
  if(!totalFoot){totalFoot=document.createElement("tfoot");card.querySelector(".daily-tip-table").appendChild(totalFoot);}
@@ -5506,7 +5506,7 @@ async function dailyTipBeginEditRange(tab){
  const entered=window.prompt(language==="en"?"Enter the date range as start-end (example: 1-15):":"اكتب الفترة من يوم إلى يوم (مثال: 1-15):",currentStart+"-"+currentEnd);
  if(entered===null)return;
  const normalized=String(entered).trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
- const match=normalized.match(/^(\\d{1,2})\\s*[-–—]\\s*(\\d{1,2})$/);
+ const match=normalized.match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2})$/);
  if(!match){if(status)status.textContent=language==="en"?"Enter a valid range, for example 1-15.":"اكتب الفترة بالشكل الصحيح، مثال 1-15.";return;}
  const start=Number(match[1]),end=Number(match[2]);
  if(start<1||end>info.days||start>end){if(status)status.textContent=language==="en"?"The range must be within this month and start before it ends.":"الفترة لازم تكون داخل الشهر، وتاريخ البداية يسبق النهاية.";return;}
@@ -5557,7 +5557,7 @@ async function dailyTipSaveActive(){
  const info=dailyTipMonthParts();
  legacyRows.forEach(legacy=>{
   const raw=String(legacy.custom_date||"");
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)||!info)return;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(raw)||!info)return;
   const date=new Date(raw+"T00:00:00"),day=date.getDate();
   if(date.getFullYear()!==info.year||date.getMonth()!==info.monthIndex)return;
   const existing=rowMap.get(day)||{day,tip_amount:null,dinein_sales:null};
@@ -5965,10 +5965,6 @@ document.addEventListener("click",async e=>{
     if(status)status.textContent=(language==="en"?"Could not save the current sheet: ":"تعذر حفظ الشيت الحالي: ")+(error.message||String(error));
     return;
    }
-  }
-  if(e.detail===2){
-   const currentTab=Array.from(document.querySelectorAll("#dailyTipSheetTabs [data-daily-tip-sheet]")).find(tab=>tab.dataset.dailyTipSheet===nextSheetKey);
-   if(currentTab)dailyTipBeginEditRange(currentTab);
   }
   return;
  }
