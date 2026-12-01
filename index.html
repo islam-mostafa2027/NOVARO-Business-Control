@@ -5825,9 +5825,24 @@ document.addEventListener("click",async e=>{
  if(e.target.closest("#discountAddDay")){
   try{
    await novaroDiscountSaveSheet();
+   const carryFields=["employee_id","name","company","amount"];
+   const carryRows=(discountSheetRows||[]).map(row=>{
+    const colors={...(row?.cellColors||{})};
+    const next={employee_id:"",name:"",company:"",amount:"",cellColors:{}};
+    carryFields.forEach(field=>{if(colors[field]){next[field]=row?.[field]??"";next.cellColors[field]=colors[field];}});
+    if(!Object.keys(next.cellColors).length)delete next.cellColors;
+    return next;
+   });
    const d=new Date(discountSheetDate+"T12:00:00");d.setDate(d.getDate()+1);
-   await novaroDiscountLoadSheet(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"));
-  }catch(error){const status=root.querySelector("#discountStatus");if(status)status.textContent=(language==="en"?"Could not create day: ":"تعذر إنشاء اليوم: ")+(error.message||String(error));}
+   const nextDate=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+   const alreadyExists=discountSheetDates.includes(nextDate);
+   await novaroDiscountLoadSheet(nextDate);
+   if(!alreadyExists){
+    discountSheetRows=carryRows;
+    await novaroDiscountSaveSheet();
+    novaroRenderDiscountsPage();
+   }
+  }catch(error){const status=document.querySelector("#discountStatus")||root.querySelector("#discountStatus");if(status)status.textContent=(language==="en"?"Could not create day: ":"تعذر إنشاء اليوم: ")+(error.message||String(error));}
   return;
  }
  if(e.target.closest("#discountSave")){
