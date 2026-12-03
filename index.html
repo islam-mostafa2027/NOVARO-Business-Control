@@ -5926,7 +5926,7 @@ document.addEventListener("click",async e=>{
    if(salesArchivePendingKeys.includes("shift")){
     const local=novaroShiftReportStore(),monthKey=year+"-"+String(monthIndex+1).padStart(2,"0");
     Object.keys(local).forEach(date=>{if(date.slice(0,7)===monthKey)delete local[date];});
-    localStorage.setItem("novaro-shift-report:"+salesReportBranchId,JSON.stringify(local));
+
     await novaroShiftReportLoadFromDatabase();
    }
    salesArchivePendingKeys=[];salesArchiveSelectedKeys=[];salesHistoryMonthPickerOpen=true;await novaroShiftReportLoadArchives();render();alert(language==="en"?"Selected reports were archived successfully.":"تمت أرشفة التقارير المحددة بنجاح.");
@@ -6409,10 +6409,10 @@ document.addEventListener("click",async e=>{
  if(employeeZoomButton){const step=Number(employeeZoomButton.dataset.headcountEmployeeZoom);novaroHeadcountEmployeeTableZoom=Math.max(.65,Math.min(1.6,Number((novaroHeadcountEmployeeTableZoom+step*.1).toFixed(2))));const table=employeeZoomButton.closest(".hc-section")?.querySelector(".hc-table-wrap");if(table)table.style.zoom=String(novaroHeadcountEmployeeTableZoom);return;}
   if(e.target.closest("[data-shift-date-edit]"))return;
  const deleteShiftDate=e.target.closest("[data-shift-delete-date]");
- if(deleteShiftDate){if(shiftReportArchiveView)return;const date=deleteShiftDate.dataset.shiftDeleteDate,store=novaroShiftReportCapture(e.target.closest(".shift-report-page"));if(!confirm(language==="en"?"Delete this date sheet?":"هل تريد حذف ورقة هذا التاريخ؟"))return;delete store[date];await novaroShiftReportSaveToDatabase();if(shiftReportDate===date)shiftReportDate=Object.keys(store).sort().pop()||"";render();return;}
+ if(deleteShiftDate){if(shiftReportArchiveView)return;const date=deleteShiftDate.dataset.shiftDeleteDate,store=novaroShiftReportCapture(e.target.closest(".shift-report-page"));if(!confirm(language==="en"?"Delete this date sheet?":"هل تريد حذف ورقة هذا التاريخ؟"))return;const deletion=await db.from("branch_shift_report_entries").delete().eq("branch_id",salesReportBranchId).eq("report_date",date);if(deletion.error)throw deletion.error;delete store[date];if(shiftReportDate===date)shiftReportDate=Object.keys(store).sort().pop()||"";render();return;}
  if(e.target.closest("[data-shift-date]")){if(!shiftReportArchiveView)novaroShiftReportCapture(e.target.closest(".shift-report-page"));shiftReportDate=e.target.closest("[data-shift-date]").dataset.shiftDate;render();return;}
  if(e.target.closest("#shiftReportAddSheet")){if(shiftReportArchiveView)return;const store=novaroShiftReportCapture(e.target.closest(".shift-report-page")),d=new Date((shiftReportDate||new Date().toISOString().slice(0,10))+"T12:00:00");d.setDate(d.getDate()+1);let next=d.toISOString().slice(0,10);while(store[next]){d.setDate(d.getDate()+1);next=d.toISOString().slice(0,10);}store[next]={};await novaroShiftReportSaveToDatabase();shiftReportDate=next;render();return;}
- if(e.target.closest("#shiftReportDeleteSheet")){const store=novaroShiftReportStore();if(!confirm(language==="en"?"Delete this date sheet?":"هل تريد حذف ورقة هذا التاريخ؟"))return;delete store[shiftReportDate];await novaroShiftReportSaveToDatabase();shiftReportDate=Object.keys(store).sort().pop()||"";render();return;}
+ if(e.target.closest("#shiftReportDeleteSheet")){const store=novaroShiftReportStore();if(!confirm(language==="en"?"Delete this date sheet?":"هل تريد حذف ورقة هذا التاريخ؟"))return;const deletion=await db.from("branch_shift_report_entries").delete().eq("branch_id",salesReportBranchId).eq("report_date",shiftReportDate);if(deletion.error)throw deletion.error;delete store[shiftReportDate];shiftReportDate=Object.keys(store).sort().pop()||"";render();return;}
  if(e.target.closest("#shiftReportSave")){const root=e.target.closest(".shift-report-page"),button=e.target.closest("#shiftReportSave");try{novaroShiftReportCapture(root);if(button)button.disabled=true;const result=await novaroShiftReportSaveToDatabase();const status=root?.querySelector("#shiftReportStatus");if(status){status.textContent=language==="en"?"Saved securely to the database ("+result.count+" date sheets).":"تم حفظ التقرير في قاعدة البيانات بنجاح ("+result.count+" ورقة بتاريخ).";status.classList.add("is-visible");if(status._novaroHideTimer)clearTimeout(status._novaroHideTimer);status._novaroHideTimer=setTimeout(()=>{status.textContent="";status.classList.remove("is-visible");status._novaroHideTimer=null;},3000);}}catch(error){console.error("NOVARO shift report save failed:",error);const status=root?.querySelector("#shiftReportStatus");if(status)status.textContent=language==="en"?"Database save failed. The local copy is still preserved.":"فشل الحفظ في قاعدة البيانات. النسخة المحلية ما زالت محفوظة.";alert(language==="en"?"Database save failed. Your local copy was preserved.":"فشل الحفظ في قاعدة البيانات. تم الحفاظ على النسخة المحلية.");}finally{if(button)button.disabled=false;}return;}
  const branchReportMenuToggle=e.target.closest("[data-toggle-branch-report-menu]");if(branchReportMenuToggle){const next=branchReportMenuToggle.dataset.toggleBranchReportMenu;branchReportMenuOpen=branchReportMenuOpen===next?"":next;if(next==="comparison"){branchReportsComparisonPage=false;branchReportsDailyTipOpen=false;branchReportsEmptyCategory="";}branchDsrMenuOpen=false;branchDsrActiveSheet="";render();return;}if(e.target.closest("[data-toggle-branch-attendance-menu]")){branchAttendanceMenuOpen=!branchAttendanceMenuOpen;render();return;}
  if(e.target.closest("[data-open-branch-report-categories]")){branchReportMenuOpen="";branchReportsComparisonPage=false;branchReportsDailyTipOpen=false;branchReportsEmptyCategory="";branchReportsCommunicationPage=false;branchReportsLogbookPage=true;branchReportsStatisticsOpen=false;branchDailyLogbookOpen=false;render();return;}
@@ -7013,6 +7013,10 @@ async function novaroShiftReportSaveToDatabase(){
  if(!rows.length)return {count:0};
  const {error}=await db.from("branch_shift_report_entries").upsert(rows,{onConflict:"branch_id,report_date"});
  if(error)throw error;
+ const verify=await db.from("branch_shift_report_entries").select("report_date").eq("branch_id",salesReportBranchId).in("report_date",rows.map(row=>row.report_date));
+ if(verify.error)throw verify.error;
+ const savedDates=new Set((verify.data||[]).map(row=>String(row.report_date)));
+ if(rows.some(row=>!savedDates.has(row.report_date)))throw Error("Shift report save could not be verified in the database.");
  return {count:rows.length};
 }
 async function novaroShiftReportSaveMonthToDatabase(month){
@@ -7159,7 +7163,7 @@ document.addEventListener("change",event=>{
   const store=novaroShiftReportStore();
   if(newDate!==oldDate&&store[newDate]){alert(language==="en"?"A sheet already exists for this date.":"توجد ورقة بالفعل بهذا التاريخ.");render();return;}
   const root=input.closest(".shift-report-page");novaroShiftReportCapture(root);
-  if(newDate!==oldDate){store[newDate]=store[oldDate]||{};delete store[oldDate];await novaroShiftReportSaveToDatabase();if(shiftReportDate===oldDate)shiftReportDate=newDate;}
+  if(newDate!==oldDate){store[newDate]=store[oldDate]||{};await novaroShiftReportSaveToDatabase();const deletion=await db.from("branch_shift_report_entries").delete().eq("branch_id",salesReportBranchId).eq("report_date",oldDate);if(deletion.error)throw deletion.error;delete store[oldDate];if(shiftReportDate===oldDate)shiftReportDate=newDate;}
   render();return;
  }
 
