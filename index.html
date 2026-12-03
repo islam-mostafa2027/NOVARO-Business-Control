@@ -14925,25 +14925,25 @@ html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logb
 
 /* Daily Logbook: size the first two columns to their widest cell content */
 html body #app#app .novaro-daily-logbook-page .novaro-logbook-table col:first-child,
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table col:nth-child(2){
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table col:nth-child(2):not([colspan]){
   width:max-content!important;min-width:0!important;
 }
 html body #app#app .novaro-daily-logbook-page .novaro-logbook-table tr > :first-child,
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table tr > :nth-child(2){
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table tr > :nth-child(2):not([colspan]){
   width:1%!important;min-width:0!important;max-width:none!important;
   white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;
   padding-left:6px!important;padding-right:6px!important;
 }
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table tr > :nth-child(2) .novaro-logbook-input{
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table tr > :nth-child(2):not([colspan]) .novaro-logbook-input{
   width:max-content!important;min-width:0!important;max-width:none!important;
   field-sizing:content!important;white-space:nowrap!important;
 }
 @media(max-width:600px){
   html body #app#app .novaro-daily-logbook-page .novaro-logbook-table tr > :first-child,
-  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table tr > :nth-child(2){
+  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table tr > :nth-child(2):not([colspan]){
     min-width:0!important;padding-left:5px!important;padding-right:5px!important;
   }
-  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table tr > :nth-child(2) .novaro-logbook-input{
+  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table tr > :nth-child(2):not([colspan]) .novaro-logbook-input{
     min-width:0!important;
   }
 }
