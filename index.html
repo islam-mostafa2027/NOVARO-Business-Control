@@ -12377,6 +12377,41 @@ html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-zoom-controls 
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
+
+<script id="novaro-daily-logbook-money-number-format-v1">
+(function(){
+ if(document.documentElement.dataset.novaroLogbookMoneyNumberFormat==="1")return;
+ document.documentElement.dataset.novaroLogbookMoneyNumberFormat="1";
+ const selector='.novaro-daily-logbook-page [data-logbook-field="voids"],.novaro-daily-logbook-page [data-logbook-field="net_sales"],.novaro-daily-logbook-page [data-logbook-field="discount"],.novaro-daily-logbook-page [data-logbook-field="dine_in"],.novaro-daily-logbook-page [data-logbook-field="takeaway"],.novaro-daily-logbook-page [data-logbook-field="delivery"],.novaro-daily-logbook-page [data-logbook-field="catering"]';
+ function parse(value){
+  let v=String(value??"").trim();
+  if(!v)return null;
+  v=v.replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٬،]/g,",").replace(/[٫]/g,".");
+  const m=v.match(/-?\d[\d.,]*/);if(!m)return null;
+  v=m[0];
+  if(v.includes(".")&&v.includes(","))v=v.replace(/,/g,"");
+  else if(v.includes(","))v=/,\d{1,2}$/.test(v)?v.replace(",","."):v.replace(/,/g,"");
+  const n=Number(v);return Number.isFinite(n)?n:null;
+ }
+ function format(el){
+  const n=parse(el.value);
+  if(n===null){if(!String(el.value??"").trim())el.value="";return;}
+  try{el.value=new Intl.NumberFormat(language==="en"?"en-US":"ar-EG",{useGrouping:true,minimumFractionDigits:2,maximumFractionDigits:2}).format(n);}
+  catch(_){el.value=n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+ }
+ document.addEventListener("focusin",e=>{
+  const el=e.target?.closest?.(selector);if(!el)return;
+  el.value=String(el.value??"").replace(/[٬,]/g,"").replace(/[٫]/g,".").replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
+ },true);
+ document.addEventListener("focusout",e=>{
+  const el=e.target?.closest?.(selector);if(el)format(el);
+ },true);
+ document.addEventListener("click",e=>{
+  if(!e.target?.closest?.("[data-logbook-save]"))return;
+  document.querySelectorAll(selector).forEach(format);
+ },true);
+})();
+</script>
 </body>
 
 
