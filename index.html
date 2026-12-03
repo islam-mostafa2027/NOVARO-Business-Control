@@ -4375,7 +4375,7 @@ function startNotificationStream(){
  .subscribe();
 }
 
-let user,profile,branches=[],allBranches=[],archivedBranches=[],items=[],cats=[],categoryGroups=[],balances={},branchId,page="home",headcountBranchId="",housekeepingSheets=[],housekeepingActiveSheetId="",housekeepingLoadedBranchId="",employeeAttendanceSheets=[],employeeAttendanceActiveSheetId="",employeeAttendanceLoadedBranchId="",employeeVacationPanelOpen=false,employeeVacationTableZoom=.85,housekeepingTableZoom=.85,salesReportBranchId="",salesReportSelectedMonth="",salesReportSelectedDay=0,shiftReportsPage=false,branchReportMenuOpen="",branchAttendanceMenuOpen=false,branchLeaveMenuOpen=false,branchDsrMenuOpen=false,branchDsrActiveSheet="",branchDiscountsPage=false,discountSheetDate="",discountSheetRows=[],discountSheetDates=[],discountsDeleteMode=false,discountsSelectedRows=[],branchReportsLogbookPage=false,branchReportsStatisticsOpen=false,branchDailyLogbookOpen=false,branchDailyLogbookZoom=.85,branchDailyLogbookSheets=[{}],branchDailyLogbookActiveSheet=0,branchDailyLogbookCloudReady=false,branchReportsComparisonPage=false,branchReportsDailyTipOpen=false,branchReportsEmptyCategory="",branchReportsCommunicationPage=false,branchCommunicationInlineOpen=false,branchCommunicationReturnToHeadcount=false,branchCommunicationPages=[],branchCommunicationActivePage=0,salesSavedReportsOpen=false,salesHistoryMonthPickerOpen=false,salesArchiveSelectionOpen=false,salesArchiveSelectedKeys=[],salesArchivePendingKeys=[],salesSavedReportsDay=1,salesSavedReportsDaySelected=false,salesArchivedReportsOpen=false,shiftReportTableOpen=false,shiftReportDate="",shiftReportArchiveView=null,shiftReportArchives=[],novaroHeadcountEmployeeTableZoom=.85,novaroSalesStatisticsTableZoom=.85,salesStatisticsSelectedMonth="",statisticsSheetCache=[],statisticsSheetBusy=false,headcountRoles=[],headcountEmployees=[];
+let user,profile,branches=[],allBranches=[],archivedBranches=[],items=[],cats=[],categoryGroups=[],balances={},branchId,page="home",headcountBranchId="",housekeepingSheets=[],housekeepingActiveSheetId="",housekeepingLoadedBranchId="",employeeAttendanceSheets=[],employeeAttendanceActiveSheetId="",employeeAttendanceLoadedBranchId="",employeeVacationPanelOpen=false,employeeVacationTableZoom=1,housekeepingTableZoom=1,salesReportBranchId="",salesReportSelectedMonth="",salesReportSelectedDay=0,shiftReportsPage=false,branchReportMenuOpen="",branchAttendanceMenuOpen=false,branchLeaveMenuOpen=false,branchDsrMenuOpen=false,branchDsrActiveSheet="",branchDiscountsPage=false,discountSheetDate="",discountSheetRows=[],discountSheetDates=[],discountsDeleteMode=false,discountsSelectedRows=[],branchReportsLogbookPage=false,branchReportsStatisticsOpen=false,branchDailyLogbookOpen=false,branchDailyLogbookZoom=1,branchDailyLogbookSheets=[{}],branchDailyLogbookActiveSheet=0,branchDailyLogbookCloudReady=false,branchReportsComparisonPage=false,branchReportsDailyTipOpen=false,branchReportsEmptyCategory="",branchReportsCommunicationPage=false,branchCommunicationInlineOpen=false,branchCommunicationReturnToHeadcount=false,branchCommunicationPages=[],branchCommunicationActivePage=0,salesSavedReportsOpen=false,salesHistoryMonthPickerOpen=false,salesArchiveSelectionOpen=false,salesArchiveSelectedKeys=[],salesArchivePendingKeys=[],salesSavedReportsDay=1,salesSavedReportsDaySelected=false,salesArchivedReportsOpen=false,shiftReportTableOpen=false,shiftReportDate="",shiftReportArchiveView=null,shiftReportArchives=[],novaroHeadcountEmployeeTableZoom=1,novaroSalesStatisticsTableZoom=1,salesStatisticsSelectedMonth="",statisticsSheetCache=[],statisticsSheetBusy=false,headcountRoles=[],headcountEmployees=[];
 // Capture the archive button before other delegated click handlers can swallow the event.
 document.addEventListener("click",e=>{const button=e.target.closest?.(".novaro-sales-report-archive-placeholder");if(!button)return;e.preventDefault();e.stopImmediatePropagation();salesArchiveSelectionOpen=!salesArchiveSelectionOpen;salesArchiveSelectedKeys=[];render();},true);
 function novaroDailyLogbookStorageKey(){const branchId=salesReportBranchId||"unknown";return "novaro-daily-logbook:"+String(branchId);}
@@ -4670,7 +4670,7 @@ function employeeAttendanceViewMarkup(branch,title,view){
  }
  return html;
 }
-let employeeLeaveReportYear="",employeeLeaveReportEmployeeId="",employeeLeaveReportZoom=.85;
+let employeeLeaveReportYear="",employeeLeaveReportEmployeeId="",employeeLeaveReportZoom=1;
 function employeeLeaveReportData(year){
  const employees=new Map();
  for(const sheet of employeeAttendanceSheets){if(!sheet?.sheetDataLoaded)continue;for(const row of employeeAttendanceRows(sheet)){if(row.isActive===false)continue;
@@ -4694,7 +4694,7 @@ function employeeLeaveReportMarkup(branch){
 
 
 document.addEventListener("click",e=>{
- const zoom=e.target.closest?.("[data-elr-zoom]");if(zoom){employeeLeaveReportZoom=Math.max(.6,Math.min(1.6,Number((employeeLeaveReportZoom+Number(zoom.dataset.elrZoom)*.1).toFixed(2))));const table=zoom.closest(".elr-leave-report")?.querySelector(".elr-table");if(table)table.style.zoom=String(employeeLeaveReportZoom);return;}
+ const zoom=e.target.closest?.("[data-elr-zoom]");if(zoom){employeeLeaveReportZoom=Math.max(.6,Math.min(1.6,Number((employeeLeaveReportZoom+Number(zoom.dataset.elrZoom)*.1).toFixed(2))));const table=zoom.closest(".elr-leave-report")?.querySelector(".elr-table");if(table){table.dataset.novaroManualZoom="1";table.style.zoom=String(employeeLeaveReportZoom);}return;}
  const employee=e.target.closest?.("[data-leave-report-employee]");if(employee){employeeLeaveReportEmployeeId=String(employee.dataset.leaveReportEmployee||"");render();return;}
  if(e.target.closest?.("[data-leave-report-back]")){employeeLeaveReportEmployeeId="";render();return;}
 });
@@ -4733,8 +4733,8 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("change",e=>{if(e.target.matches("#ehaStart,#ehaEnd")){const sh=employeeAttendanceActive();if(sh){sh.start_date=$("ehaStart")?.value||sh.start_date;sh.end_date=$("ehaEnd")?.value||sh.end_date;render();}}});
 document.addEventListener("click",async e=>{
- const vacationZoom=e.target.closest?.("[data-eha-vacation-zoom]");if(vacationZoom){employeeVacationTableZoom=Math.max(.65,Math.min(1.5,Number((employeeVacationTableZoom+Number(vacationZoom.dataset.ehaVacationZoom)*.1).toFixed(2))));const table=vacationZoom.closest(".eha-vacation-card")?.querySelector(".eha-leave-table");if(table)table.style.zoom=String(employeeVacationTableZoom);if(e.detail!==0)vacationZoom.blur();return;}
- const z=e.target.closest?.("[data-eha-zoom]");if(z){housekeepingTableZoom=Math.max(.65,Math.min(1.5,housekeepingTableZoom+Number(z.dataset.ehaZoom)*.1));const t=z.closest(".hka-page")?.querySelector("table");if(t)t.style.zoom=housekeepingTableZoom;if(e.detail!==0)z.blur();return;}
+ const vacationZoom=e.target.closest?.("[data-eha-vacation-zoom]");if(vacationZoom){employeeVacationTableZoom=Math.max(.65,Math.min(1.5,Number((employeeVacationTableZoom+Number(vacationZoom.dataset.ehaVacationZoom)*.1).toFixed(2))));const table=vacationZoom.closest(".eha-vacation-card")?.querySelector(".eha-leave-table");if(table){table.dataset.novaroManualZoom="1";table.style.zoom=String(employeeVacationTableZoom);}if(e.detail!==0)vacationZoom.blur();return;}
+ const z=e.target.closest?.("[data-eha-zoom]");if(z){housekeepingTableZoom=Math.max(.65,Math.min(1.5,housekeepingTableZoom+Number(z.dataset.ehaZoom)*.1));const t=z.closest(".hka-page")?.querySelector("table");if(t){t.dataset.novaroManualZoom="1";t.style.zoom=housekeepingTableZoom;}if(e.detail!==0)z.blur();return;}
  const del=e.target.closest?.("[data-eha-delete]");if(del&&canManageHeadcount()){const sh=employeeAttendanceSheets.find(x=>String(x.id)===String(del.dataset.ehaDelete));if(!sh)return;if(!confirm(language==="en"?"Delete this attendance period?":"هل تريد حذف فترة الحضور؟"))return;if(!String(sh.id).startsWith("local-")){const q=await db.from("branch_attendance_sheets").delete().eq("id",sh.id).eq("branch_id",headcountBranchId).eq("title","Employee Attendance");if(q.error){alert(q.error.message);return;}}employeeAttendanceSheets=employeeAttendanceSheets.filter(x=>x!==sh);if(!employeeAttendanceSheets.length)employeeAttendanceSheets=[employeeAttendanceMakeSheet()];employeeAttendanceActiveSheetId=employeeAttendanceSheets[0].id;try{await employeeAttendanceLoadSheetData(employeeAttendanceSheets[0]);}catch(error){alert((language==="en"?"Could not load attendance period: ":"تعذر تحميل فترة الحضور: ")+(error.message||String(error)));return;}render();return;}
  const sel=e.target.closest?.("[data-eha-select]");if(sel){const selected=employeeAttendanceSheets.find(x=>String(x.id)===String(sel.dataset.ehaSelect));if(!selected)return;try{await employeeAttendanceLoadSheetData(selected);}catch(error){console.error("Employee attendance period load:",error);alert((language==="en"?"Could not load attendance period: ":"تعذر تحميل فترة الحضور: ")+(error.message||String(error)));return;}employeeAttendanceActiveSheetId=selected.id;render();return;}
  if(e.target.closest("#ehaAddRow")&&canManageHeadcount()){employeeAttendanceRows(employeeAttendanceActive()).push({id:"emp"+Date.now(),code:"",name:"",jobTitle:"",days:{},h:"",v:"",tickH:"",tickV:""});render();return;}
@@ -6404,9 +6404,9 @@ document.addEventListener("click",async e=>{
  if(e.target.closest("[data-open-shift-report-table]")){shiftReportArchiveView=null;shiftReportTableOpen=!shiftReportTableOpen;render();return;}
  if(e.target.closest("#shiftReportTableBack")){shiftReportTableOpen=false;render();return;}
  const statisticsZoomButton=e.target.closest("[data-sales-statistics-zoom]");
- if(statisticsZoomButton){const step=Number(statisticsZoomButton.dataset.salesStatisticsZoom);novaroSalesStatisticsTableZoom=Math.max(.65,Math.min(1.6,Number((novaroSalesStatisticsTableZoom+step*.1).toFixed(2))));const table=statisticsZoomButton.closest(".sales-statistics-card")?.querySelector(".sales-statistics-table-wrap");if(table)table.style.zoom=String(novaroSalesStatisticsTableZoom);return;}
+ if(statisticsZoomButton){const step=Number(statisticsZoomButton.dataset.salesStatisticsZoom);novaroSalesStatisticsTableZoom=Math.max(.65,Math.min(1.6,Number((novaroSalesStatisticsTableZoom+step*.1).toFixed(2))));const table=statisticsZoomButton.closest(".sales-statistics-card")?.querySelector(".sales-statistics-table-wrap");if(table){const t=table.querySelector("table");if(t){t.dataset.novaroManualZoom="1";t.style.zoom=String(novaroSalesStatisticsTableZoom);}}return;}
  const employeeZoomButton=e.target.closest("[data-headcount-employee-zoom]");
- if(employeeZoomButton){const step=Number(employeeZoomButton.dataset.headcountEmployeeZoom);novaroHeadcountEmployeeTableZoom=Math.max(.65,Math.min(1.6,Number((novaroHeadcountEmployeeTableZoom+step*.1).toFixed(2))));const table=employeeZoomButton.closest(".hc-section")?.querySelector(".hc-table-wrap");if(table)table.style.zoom=String(novaroHeadcountEmployeeTableZoom);return;}
+ if(employeeZoomButton){const step=Number(employeeZoomButton.dataset.headcountEmployeeZoom);novaroHeadcountEmployeeTableZoom=Math.max(.65,Math.min(1.6,Number((novaroHeadcountEmployeeTableZoom+step*.1).toFixed(2))));const table=employeeZoomButton.closest(".hc-section")?.querySelector(".hc-table-wrap");if(table){const t=table.querySelector("table");if(t){t.dataset.novaroManualZoom="1";t.style.zoom=String(novaroHeadcountEmployeeTableZoom);}}return;}
   if(e.target.closest("[data-shift-date-edit]"))return;
  const deleteShiftDate=e.target.closest("[data-shift-delete-date]");
   if(deleteShiftDate){if(shiftReportArchiveView)return;const date=deleteShiftDate.dataset.shiftDeleteDate,store=novaroShiftReportCapture(e.target.closest(".shift-report-page"));if(!confirm(language==="en"?"Delete this date sheet?":"هل تريد حذف ورقة هذا التاريخ؟"))return;try{const deletion=await db.from("branch_shift_report_entries").delete().eq("branch_id",salesReportBranchId).eq("report_date",date);if(deletion.error)throw deletion.error;delete store[date];if(shiftReportDate===date)shiftReportDate=Object.keys(store).sort().pop()||"";render();}catch(error){alert((language==="en"?"Could not delete this date sheet: ":"تعذر حذف ورقة التاريخ: ")+(error.message||String(error)));}return;}
@@ -6441,7 +6441,7 @@ document.addEventListener("click",async e=>{
  if(e.target.closest("[data-open-daily-logbook]")){branchReportsComparisonPage=false;branchReportsDailyTipOpen=false;branchReportsEmptyCategory="";branchReportsCommunicationPage=false;branchReportsLogbookPage=true;branchReportsStatisticsOpen=false;branchDailyLogbookOpen=true;branchDailyLogbookSheets=branchDailyLogbookSheets?.length?branchDailyLogbookSheets:[{}];branchDailyLogbookActiveSheet=Math.max(0,Math.min(branchDailyLogbookActiveSheet,branchDailyLogbookSheets.length-1));branchDailyLogbookZoom=1;render();return;}
  if(e.target.closest("[data-logbook-save]")){try{await novaroDailyLogbookSave();alert(language==="en"?"Daily Logbook saved to the database successfully.":"تم حفظ سجل اليومية في قاعدة البيانات بنجاح.");}catch(error){console.error("NOVARO Daily Logbook database save failed:",error);const detail=String(error?.name||"Error")+": "+String(error?.message||error);alert(language==="en"?"Could not save Daily Logbook to the database. Reason: "+detail:"تعذر حفظ سجل اليومية في قاعدة البيانات. سبب المشكلة: "+detail);}return;}
  if(e.target.closest("#branchDailyLogbookBack")){branchDailyLogbookOpen=false;render();return;}
- const lbz=e.target.closest("[data-logbook-zoom]");if(lbz){branchDailyLogbookZoom=Math.max(.65,Math.min(1.6,Number((branchDailyLogbookZoom+Number(lbz.dataset.logbookZoom)*.1).toFixed(2))));const w=document.querySelector(".novaro-logbook-table-wrap");if(w)w.style.zoom=String(branchDailyLogbookZoom);return;}
+ const lbz=e.target.closest("[data-logbook-zoom]");if(lbz){branchDailyLogbookZoom=Math.max(.65,Math.min(1.6,Number((branchDailyLogbookZoom+Number(lbz.dataset.logbookZoom)*.1).toFixed(2))));const w=document.querySelector(".novaro-logbook-table-wrap");if(w){const t=w.querySelector("table");if(t){t.dataset.novaroManualZoom="1";t.style.zoom=String(branchDailyLogbookZoom);}}return;}
  const labelTab=e.target.closest("[data-logbook-sheet-label]");if(labelTab&&Number(labelTab.dataset.logbookSheetLabel)!==branchDailyLogbookActiveSheet){const cur=branchDailyLogbookSheets[branchDailyLogbookActiveSheet]||{};document.querySelectorAll("[data-logbook-field]").forEach(el=>cur[el.dataset.logbookField]=el.value);branchDailyLogbookSheets[branchDailyLogbookActiveSheet]=cur;branchDailyLogbookActiveSheet=Number(labelTab.dataset.logbookSheetLabel);render();requestAnimationFrame(()=>document.querySelector('[data-logbook-sheet-label="'+branchDailyLogbookActiveSheet+'"]')?.focus());return;}
  const deleteTab=e.target.closest("[data-logbook-delete]");if(deleteTab){const index=Number(deleteTab.dataset.logbookDelete);const cur=branchDailyLogbookSheets[branchDailyLogbookActiveSheet]||{};document.querySelectorAll("[data-logbook-field]").forEach(el=>cur[el.dataset.logbookField]=el.value);branchDailyLogbookSheets[branchDailyLogbookActiveSheet]=cur;if(!confirm(language==="en"?"Delete this page?":"هل تريد حذف هذه الصفحة؟"))return;branchDailyLogbookSheets.splice(index,1);if(!branchDailyLogbookSheets.length)branchDailyLogbookSheets=[{}];if(branchDailyLogbookActiveSheet>index)branchDailyLogbookActiveSheet--;else if(branchDailyLogbookActiveSheet===index)branchDailyLogbookActiveSheet=Math.min(index,branchDailyLogbookSheets.length-1);render();return;}
  if(e.target.closest("[data-logbook-add]")){const cur=branchDailyLogbookSheets[branchDailyLogbookActiveSheet]||{};document.querySelectorAll("[data-logbook-field]").forEach(el=>cur[el.dataset.logbookField]=el.value);branchDailyLogbookSheets[branchDailyLogbookActiveSheet]=cur;const lastPage=branchDailyLogbookSheets[branchDailyLogbookSheets.length-1]||cur;const nextLabel=novaroDailyLogbookNextPageLabel(lastPage.label);const nextSheet={label:nextLabel};["maintenance_1","delivery-breakdown_1","delivery-breakdown_2","delivery-breakdown_3","delivery-breakdown_4","note_0"].forEach(key=>{if(typeof lastPage[key]==="string"&&lastPage[key].trim())nextSheet[key]=lastPage[key];});branchDailyLogbookSheets.push(nextSheet);branchDailyLogbookActiveSheet=branchDailyLogbookSheets.length-1;render();return;}
@@ -6484,7 +6484,7 @@ document.addEventListener("click",async e=>{
   return;
  }
  const hkaZoomButton=e.target.closest("[data-hka-zoom]");
- if(hkaZoomButton){const step=Number(hkaZoomButton.dataset.hkaZoom);housekeepingTableZoom=Math.max(.65,Math.min(1.5,Number((housekeepingTableZoom+step*.1).toFixed(2))));const table=hkaZoomButton.closest(".hka-page")?.querySelector(".hka-table");if(table)table.style.zoom=String(housekeepingTableZoom);return;}
+ if(hkaZoomButton){const step=Number(hkaZoomButton.dataset.hkaZoom);housekeepingTableZoom=Math.max(.65,Math.min(1.5,Number((housekeepingTableZoom+step*.1).toFixed(2))));const table=hkaZoomButton.closest(".hka-page")?.querySelector(".hka-table");if(table){table.dataset.novaroManualZoom="1";table.style.zoom=String(housekeepingTableZoom);}return;}
  const hkaDelete=e.target.closest("[data-hka-delete]");
  if(hkaDelete&&canManageHeadcount()){const target=housekeepingSheets.find(x=>String(x.id)===String(hkaDelete.dataset.hkaDelete));if(!target)return;if(!confirm(language==="en"?"Delete this entire attendance period and all its data?":"هل تريد حذف فترة الحضور بالكامل بكل بياناتها؟"))return;try{if(!String(target.id).startsWith("local-")){const result=await db.from("branch_attendance_sheets").delete().eq("id",target.id).eq("branch_id",headcountBranchId);if(result.error)throw result.error;}housekeepingSheets=housekeepingSheets.filter(x=>x!==target);if(!housekeepingSheets.length)housekeepingSheets=[housekeepingMakeSheet()];housekeepingActiveSheetId=housekeepingSheets[0].id;render();}catch(error){alert((language==="en"?"Could not delete this period: ":"تعذر حذف الفترة: ")+(error.message||String(error)));}return;}
  const hkaSelect=e.target.closest("[data-hka-select]");
@@ -12314,16 +12314,25 @@ html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-zoom-controls 
 html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-zoom-controls button.hka-compact-icon-button[data-logbook-zoom]:hover,html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-zoom-controls button.hka-compact-icon-button[data-logbook-zoom]:active{background:linear-gradient(145deg,#e5fbef 0%,#cceedd 100%)!important;border-color:#91cdb3!important;color:#216b55!important;-webkit-text-fill-color:#216b55!important}
 </style>
 
-<style id="novaro-all-tables-default-zoom-out-v1">
-/* Open every NOVARO data table slightly zoomed out. Tables with wrapper-based zoom controls use the wrapper instead, avoiding double scaling. */
-#app table{zoom:.85;}
-#app .sales-statistics-table-wrap table,
-#app .hc-table-wrap table,
-#app .novaro-logbook-table-wrap table{zoom:1;}
-#app .sales-statistics-table-wrap,
-#app .hc-table-wrap,
-#app .novaro-logbook-table-wrap{zoom:.85;}
-</style>
+<style id="novaro-all-tables-default-zoom-out-v2">#app table{zoom:1!important}</style>
+<script id="novaro-responsive-table-fit-v2">
+(function(){
+ if(window.__novaroResponsiveTableFitV2)return;
+ window.__novaroResponsiveTableFitV2=true;
+ const fit=()=>document.querySelectorAll('#app table').forEach(table=>{
+  if(table.dataset.novaroManualZoom==="1")return;
+  const wrap=table.closest('.sales-statistics-table-wrap,.hc-table-wrap,.novaro-logbook-table-wrap,.hka-table-wrap,.elr-table-wrap,.elr-report-detail-wrap,.daily-tip-table-wrap,[style*="overflow"]')||table.parentElement;
+  if(!wrap)return;const available=wrap.clientWidth,natural=Math.max(table.scrollWidth,table.getBoundingClientRect().width);
+  if(!available||!natural)return;const ratio=Math.min(1,Math.max(.55,available/natural));
+  table.style.setProperty('zoom',String(Number(ratio.toFixed(3))),'important');
+  table.dataset.novaroAutoZoom=String(Number(ratio.toFixed(3)));
+ });
+ let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;fit();});};
+ window.addEventListener('resize',schedule,{passive:true});
+ const start=()=>{fit();new MutationObserver(schedule).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 </body>
 
 
