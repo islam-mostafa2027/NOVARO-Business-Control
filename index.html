@@ -7130,7 +7130,7 @@ function novaroShiftReportRecalc(root){
  ["net_sales","dine_in","take_away","catering","tips","total_guests","total_chk","avg_chk","pastry","bakery"].forEach(k=>set(k,"pm",get(k,"all_day")-get(k,"am")));
  ["am","all_day","pm"].forEach(p=>{set("delivery",p,get("net_sales",p)-get("dine_in",p)-get("take_away",p)-get("catering",p));set("guest_avg",p,get("total_guests",p)?get("dine_in",p)/get("total_guests",p):0);});
 }
-document.addEventListener("input",event=>{const root=event.target.closest?.(".shift-report-page");if(root&&event.target.matches("[data-shift-field]"))novaroShiftReportRecalc(root);});
+document.addEventListener("input",event=>{const root=event.target.closest?.(".shift-report-page");if(root&&event.target.matches("[data-shift-field]")){novaroShiftReportRecalc(root);novaroScheduleShiftReportSave(root);}});
 let novaroShiftTabHoldTimer=null,novaroShiftTabHoldTarget=null,novaroShiftTabHoldTriggered=false;
 document.addEventListener("pointerdown",event=>{
  if(shiftReportArchiveView||event.target.closest?.("[data-shift-delete-date]"))return;
