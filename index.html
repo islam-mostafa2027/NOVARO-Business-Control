@@ -7156,7 +7156,7 @@ document.addEventListener("keydown",event=>{
  if(event.key==="Enter"){event.preventDefault();input.blur();}
  if(event.key==="Escape"){event.preventDefault();render();}
 });
-document.addEventListener("change",event=>{
+document.addEventListener("change",async event=>{
  if(event.target?.matches?.("[data-shift-date-edit]")){
   const input=event.target,tab=input.closest(".shift-report-tab"),oldDate=tab?.dataset.shiftDate,newDate=input.value;
   if(!tab||!newDate){render();return;}
