@@ -14738,7 +14738,7 @@ html body #app#app#app .elr-leave-report .elr-table thead th.elr-view{
  function show(cell,x,y){
   close();picker=Number(cell.dataset.logbookComplaintColor);
   const el=document.createElement("div");el.id="novaro-logbook-complaint-color-picker";
-  el.innerHTML='<div class="nlcc-title">'+(en()?"Cell color":"لون الخانة")+'</div><div class="nlcc-swatches">'+COLORS.map(c=>'<button type="button" data-nlcc-color="'+c.value+'" aria-label="'+(en()?c.en:c.ar)+'" title="'+(en()?c.en:c.ar)+'" style="background:'+c.value+'"></button>').join("")+'</div><button type="button" class="nlcc-clear" data-nlcc-clear="1">'+(en()?"Remove color":"إزالة اللون")+'</button>';
+  el.innerHTML='<div class="nlcc-title">'+(en()?"Cell color":"لون الخانة")+'</div><div class="nlcc-swatches">'+COLORS.map(c=>'<button type="button" data-nlcc-color="'+c.value+'" aria-label="'+(en()?c.en:c.ar)+'" title="'+(en()?c.en:c.ar)+'" style="appearance:none!important;-webkit-appearance:none!important;background:'+c.value+'!important;background-color:'+c.value+'!important;background-image:none!important;border:2px solid rgba(0,0,0,.28)!important;box-shadow:none!important"></button>').join("")+'</div><button type="button" class="nlcc-clear" data-nlcc-clear="1">'+(en()?"Remove color":"إزالة اللون")+'</button>';
   document.body.appendChild(el);
   const w=el.offsetWidth||220,h=el.offsetHeight||120;
   el.style.left=Math.max(8,Math.min((x||innerWidth/2)-w/2,innerWidth-w-8))+"px";
