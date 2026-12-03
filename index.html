@@ -14834,7 +14834,30 @@ html body #app#app#app .elr-leave-report .elr-table thead th.elr-view{
  style.textContent='#novaro-logbook-complaint-color-picker{position:fixed;z-index:100200;width:220px;max-width:calc(100vw - 16px);padding:10px;border:1px solid var(--line,#cbd5cf);border-radius:12px;background:var(--card,#fff);color:var(--text,#24352d);box-shadow:0 10px 28px rgba(0,0,0,.24);box-sizing:border-box;font:inherit}#novaro-logbook-complaint-color-picker .nlcc-title{font-size:12px;font-weight:800;text-align:center;margin-bottom:9px}#novaro-logbook-complaint-color-picker .nlcc-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;justify-items:center}#novaro-logbook-complaint-color-picker .nlcc-swatches button{width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border:2px solid rgba(0,0,0,.25);border-radius:50%;cursor:pointer}#novaro-logbook-complaint-color-picker .nlcc-clear{width:100%;min-height:30px;margin-top:9px;border:1px solid var(--line);border-radius:7px;background:var(--bg,#f5f7f5);color:inherit;font:inherit;font-size:11px;font-weight:700}';
  document.head.appendChild(style);
 })();
-/* Removed the previous capture-phase Qty handler: it blocked native input focus. */
+/* Daily Logbook: restore native focus for Qty and Manager without stopping event propagation. */
+(function(){
+ if(document.documentElement.dataset.novaroLogbookNativeFocus==="1")return;
+ document.documentElement.dataset.novaroLogbookNativeFocus="1";
+ const selector="#app .novaro-daily-logbook-page .novaro-logbook-table input.novaro-logbook-second-col-input";
+ const focusField=event=>{
+  const field=event.target?.closest?.(selector);
+  if(!field)return;
+  field.disabled=false;
+  field.readOnly=false;
+  field.removeAttribute("disabled");
+  field.removeAttribute("readonly");
+  field.tabIndex=0;
+  if(document.activeElement!==field){
+   try{field.focus({preventScroll:true});}catch(_){field.focus();}
+  }
+ };
+ document.addEventListener("pointerdown",focusField,true);
+ document.addEventListener("touchstart",focusField,{capture:true,passive:true});
+ document.addEventListener("focusin",event=>{
+  const field=event.target?.closest?.(selector);
+  if(field){field.disabled=false;field.readOnly=false;}
+ },true);
+})();
 </script>
 
 <style id="novaro-daily-logbook-sheet-chip-compact-language-v2">
