@@ -14992,4 +14992,27 @@ html body #app#app .novaro-daily-logbook-page .novaro-logbook-manager td{
 html body #app#app .novaro-daily-logbook-page .novaro-logbook-manager td .novaro-logbook-input{
   min-width:0!important;width:100%!important;max-width:none!important;
 }
+
+/* Daily Logbook: keep empty Qty and Manager inputs tappable; override content-sized zero-width inputs. */
+html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-table td.novaro-logbook-qty-cell,
+html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-table td.novaro-logbook-manager-cell{
+  width:150px!important;min-width:150px!important;max-width:none!important;
+  overflow:visible!important;pointer-events:auto!important;
+}
+html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-table td.novaro-logbook-qty-cell > input.novaro-logbook-second-col-input,
+html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-table td.novaro-logbook-manager-cell > input.novaro-logbook-second-col-input{
+  display:block!important;position:relative!important;z-index:30!important;
+  box-sizing:border-box!important;width:100%!important;min-width:130px!important;
+  max-width:none!important;height:30px!important;min-height:30px!important;
+  padding:4px 7px!important;field-sizing:fixed!important;
+  pointer-events:auto!important;visibility:visible!important;opacity:1!important;
+  user-select:text!important;-webkit-user-select:text!important;
+  touch-action:manipulation!important;cursor:text!important;
+}
+@media(max-width:600px){
+ html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-table td.novaro-logbook-qty-cell,
+ html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-table td.novaro-logbook-manager-cell{
+  width:150px!important;min-width:150px!important;
+ }
+}
 </style>
