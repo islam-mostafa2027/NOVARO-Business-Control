@@ -7165,7 +7165,6 @@ document.addEventListener("change",async event=>{
   const root=input.closest(".shift-report-page");novaroShiftReportCapture(root);
    try{if(newDate!==oldDate){store[newDate]=store[oldDate]||{};await novaroShiftReportSaveToDatabase();const deletion=await db.from("branch_shift_report_entries").delete().eq("branch_id",salesReportBranchId).eq("report_date",oldDate);if(deletion.error)throw deletion.error;delete store[oldDate];if(shiftReportDate===oldDate)shiftReportDate=newDate;}render();}catch(error){alert((language==="en"?"Could not rename this date sheet: ":"تعذر تغيير تاريخ الورقة: ")+(error.message||String(error)));render();}return;
   }
- }
 
 });
 
