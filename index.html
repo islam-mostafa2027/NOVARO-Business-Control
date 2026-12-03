@@ -4375,7 +4375,7 @@ function startNotificationStream(){
  .subscribe();
 }
 
-let user,profile,branches=[],allBranches=[],archivedBranches=[],items=[],cats=[],categoryGroups=[],balances={},branchId,page="home",headcountBranchId="",housekeepingSheets=[],housekeepingActiveSheetId="",housekeepingLoadedBranchId="",employeeAttendanceSheets=[],employeeAttendanceActiveSheetId="",employeeAttendanceLoadedBranchId="",employeeVacationPanelOpen=false,employeeVacationTableZoom=1,housekeepingTableZoom=1,salesReportBranchId="",salesReportSelectedMonth="",salesReportSelectedDay=0,shiftReportsPage=false,branchReportMenuOpen="",branchAttendanceMenuOpen=false,branchLeaveMenuOpen=false,branchDsrMenuOpen=false,branchDsrActiveSheet="",branchDiscountsPage=false,discountSheetDate="",discountSheetRows=[],discountSheetDates=[],discountsDeleteMode=false,discountsSelectedRows=[],branchReportsLogbookPage=false,branchReportsStatisticsOpen=false,branchDailyLogbookOpen=false,branchDailyLogbookZoom=1,branchDailyLogbookSheets=[{}],branchDailyLogbookActiveSheet=0,branchDailyLogbookCloudReady=false,branchReportsComparisonPage=false,branchReportsDailyTipOpen=false,branchReportsEmptyCategory="",branchReportsCommunicationPage=false,branchCommunicationInlineOpen=false,branchCommunicationReturnToHeadcount=false,branchCommunicationPages=[],branchCommunicationActivePage=0,salesSavedReportsOpen=false,salesHistoryMonthPickerOpen=false,salesArchiveSelectionOpen=false,salesArchiveSelectedKeys=[],salesArchivePendingKeys=[],salesSavedReportsDay=1,salesSavedReportsDaySelected=false,salesArchivedReportsOpen=false,shiftReportTableOpen=false,shiftReportDate="",shiftReportArchiveView=null,shiftReportArchives=[],novaroHeadcountEmployeeTableZoom=1,novaroSalesStatisticsTableZoom=1,salesStatisticsSelectedMonth="",statisticsSheetCache=[],statisticsSheetBusy=false,headcountRoles=[],headcountEmployees=[];
+let user,profile,branches=[],allBranches=[],archivedBranches=[],items=[],cats=[],categoryGroups=[],balances={},branchId,page="home",headcountBranchId="",housekeepingSheets=[],housekeepingActiveSheetId="",housekeepingLoadedBranchId="",employeeAttendanceSheets=[],employeeAttendanceActiveSheetId="",employeeAttendanceLoadedBranchId="",employeeVacationPanelOpen=false,employeeVacationTableZoom=.85,housekeepingTableZoom=.85,salesReportBranchId="",salesReportSelectedMonth="",salesReportSelectedDay=0,shiftReportsPage=false,branchReportMenuOpen="",branchAttendanceMenuOpen=false,branchLeaveMenuOpen=false,branchDsrMenuOpen=false,branchDsrActiveSheet="",branchDiscountsPage=false,discountSheetDate="",discountSheetRows=[],discountSheetDates=[],discountsDeleteMode=false,discountsSelectedRows=[],branchReportsLogbookPage=false,branchReportsStatisticsOpen=false,branchDailyLogbookOpen=false,branchDailyLogbookZoom=.85,branchDailyLogbookSheets=[{}],branchDailyLogbookActiveSheet=0,branchDailyLogbookCloudReady=false,branchReportsComparisonPage=false,branchReportsDailyTipOpen=false,branchReportsEmptyCategory="",branchReportsCommunicationPage=false,branchCommunicationInlineOpen=false,branchCommunicationReturnToHeadcount=false,branchCommunicationPages=[],branchCommunicationActivePage=0,salesSavedReportsOpen=false,salesHistoryMonthPickerOpen=false,salesArchiveSelectionOpen=false,salesArchiveSelectedKeys=[],salesArchivePendingKeys=[],salesSavedReportsDay=1,salesSavedReportsDaySelected=false,salesArchivedReportsOpen=false,shiftReportTableOpen=false,shiftReportDate="",shiftReportArchiveView=null,shiftReportArchives=[],novaroHeadcountEmployeeTableZoom=.85,novaroSalesStatisticsTableZoom=.85,salesStatisticsSelectedMonth="",statisticsSheetCache=[],statisticsSheetBusy=false,headcountRoles=[],headcountEmployees=[];
 // Capture the archive button before other delegated click handlers can swallow the event.
 document.addEventListener("click",e=>{const button=e.target.closest?.(".novaro-sales-report-archive-placeholder");if(!button)return;e.preventDefault();e.stopImmediatePropagation();salesArchiveSelectionOpen=!salesArchiveSelectionOpen;salesArchiveSelectedKeys=[];render();},true);
 function novaroDailyLogbookStorageKey(){const branchId=salesReportBranchId||"unknown";return "novaro-daily-logbook:"+String(branchId);}
@@ -4670,7 +4670,7 @@ function employeeAttendanceViewMarkup(branch,title,view){
  }
  return html;
 }
-let employeeLeaveReportYear="",employeeLeaveReportEmployeeId="",employeeLeaveReportZoom=1;
+let employeeLeaveReportYear="",employeeLeaveReportEmployeeId="",employeeLeaveReportZoom=.85;
 function employeeLeaveReportData(year){
  const employees=new Map();
  for(const sheet of employeeAttendanceSheets){if(!sheet?.sheetDataLoaded)continue;for(const row of employeeAttendanceRows(sheet)){if(row.isActive===false)continue;
@@ -12312,6 +12312,17 @@ html body #app#app#app .novaro-daily-logbook-page #novaroLogbookSheetTabs .novar
 html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-zoom-controls{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:flex-end!important;gap:2px!important;width:max-content!important;min-width:0!important;direction:ltr!important}
 html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-zoom-controls button.hka-compact-icon-button[data-logbook-zoom]{-webkit-appearance:none!important;appearance:none!important;display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:15px!important;height:15px!important;min-width:15px!important;min-height:15px!important;max-width:15px!important;max-height:15px!important;flex:0 0 15px!important;aspect-ratio:1/1!important;padding:0!important;margin:0!important;border:1px solid #b9dfcf!important;border-radius:50%!important;background:linear-gradient(145deg,#f2fff8 0%,#dff5e9 100%)!important;background-color:#dff5e9!important;color:#216b55!important;-webkit-text-fill-color:#216b55!important;font-size:9px!important;font-weight:800!important;line-height:13px!important;box-shadow:0 3px 9px rgba(34,112,83,.09)!important;transform:none!important}
 html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-zoom-controls button.hka-compact-icon-button[data-logbook-zoom]:hover,html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-zoom-controls button.hka-compact-icon-button[data-logbook-zoom]:active{background:linear-gradient(145deg,#e5fbef 0%,#cceedd 100%)!important;border-color:#91cdb3!important;color:#216b55!important;-webkit-text-fill-color:#216b55!important}
+</style>
+
+<style id="novaro-all-tables-default-zoom-out-v1">
+/* Open every NOVARO data table slightly zoomed out. Tables with wrapper-based zoom controls use the wrapper instead, avoiding double scaling. */
+#app table{zoom:.85;}
+#app .sales-statistics-table-wrap table,
+#app .hc-table-wrap table,
+#app .novaro-logbook-table-wrap table{zoom:1;}
+#app .sales-statistics-table-wrap,
+#app .hc-table-wrap,
+#app .novaro-logbook-table-wrap{zoom:.85;}
 </style>
 </body>
 
