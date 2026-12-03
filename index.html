@@ -1595,6 +1595,11 @@ a.auth-back-link:hover{background:#e3eee8!important}
 #app .sales-report-page .sales-metric-input-wrap{position:relative!important;width:100%!important;min-width:0!important;flex:0 0 auto!important;}
 #app .sales-report-page .sales-metric-input-wrap input{box-sizing:border-box!important;padding-inline-end:39px!important;}
 #app .sales-report-page .sales-metric-currency{position:absolute!important;inset-inline-end:9px!important;top:50%!important;transform:translateY(-50%)!important;z-index:1!important;pointer-events:none!important;white-space:nowrap!important;font-size:10px!important;font-weight:700!important;line-height:1!important;color:var(--muted,#718078)!important;opacity:.9!important;}
+/* Daily Logbook: keep currency labels in the cell flow so they remain visible beside the six money fields on every screen size and language. */
+#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap{display:flex!important;align-items:center!important;justify-content:stretch!important;gap:5px!important;position:relative!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important;}
+#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap>.novaro-logbook-input{display:block!important;flex:1 1 0!important;width:1px!important;min-width:0!important;padding-inline:4px!important;}
+#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap>.sales-metric-currency{position:static!important;display:inline-block!important;flex:0 0 auto!important;inset:auto!important;transform:none!important;z-index:1!important;white-space:nowrap!important;pointer-events:none!important;font-size:10px!important;font-weight:700!important;line-height:1!important;color:var(--muted,#718078)!important;opacity:1!important;}
+@media(max-width:600px){#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap{gap:3px!important}#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap>.sales-metric-currency{font-size:9px!important;}}
 @media(max-width:600px){#app .sales-report-page .sales-metric-input-wrap input{padding-inline-end:35px!important;}#app .sales-report-page .sales-metric-currency{inset-inline-end:7px!important;font-size:9px!important;}}
 </style>
 
