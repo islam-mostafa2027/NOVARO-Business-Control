@@ -7333,14 +7333,14 @@ if(page==="sales"){
    if(!raw)return "";
    const monthsEn=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
    const monthsAr=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-   let day=0,month=-1,year=0,match=raw.match(/^(\\d{1,2})[\\s/-]+([\\p{L}.]+)[\\s/-]+(\\d{4})$/u);
+   let day=0,month=-1,year=0,match=raw.match(/^(\d{1,2})[\s/-]+([\p{L}.]+)[\s/-]+(\d{4})$/u);
    if(match){
     day=Number(match[1]);year=Number(match[3]);
-    const m=match[2].replace(/\\.$/,"").toLocaleLowerCase();
+    const m=match[2].replace(/\.$/,"").toLocaleLowerCase();
     month=monthsEn.findIndex(x=>x===m.slice(0,3));
     if(month<0)month=monthsAr.findIndex(x=>x===m);
    }else{
-    match=raw.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/);
+    match=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
     if(match){year=Number(match[1]);month=Number(match[2])-1;day=Number(match[3]);}
    }
    if(month<0||month>11||day<1||day>31||year<1900)return "";
