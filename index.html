@@ -1601,6 +1601,25 @@ a.auth-back-link:hover{background:#e3eee8!important}
 #app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap>.sales-metric-currency{position:static!important;display:inline-block!important;flex:0 0 auto!important;inset:auto!important;transform:none!important;z-index:1!important;white-space:nowrap!important;pointer-events:none!important;font-size:10px!important;font-weight:700!important;line-height:1!important;color:var(--muted,#718078)!important;opacity:1!important;}
 @media(max-width:600px){#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap{gap:3px!important}#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap>.sales-metric-currency{font-size:9px!important;}}
 @media(max-width:600px){#app .sales-report-page .sales-metric-input-wrap input{padding-inline-end:35px!important;}#app .sales-report-page .sales-metric-currency{inset-inline-end:7px!important;font-size:9px!important;}}
+
+/* Daily Logbook currency: center the number and its currency mark as one compact group inside the cell. */
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:4px!important;width:100%!important;min-width:0!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap>.novaro-logbook-input{
+ display:block!important;flex:0 1 105px!important;width:105px!important;
+ min-width:0!important;max-width:calc(100% - 34px)!important;
+ text-align:end!important;padding-inline:3px!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap>.sales-metric-currency{
+ flex:0 0 auto!important;display:inline-block!important;position:static!important;
+ white-space:nowrap!important;margin:0!important;
+}
+@media(max-width:600px){
+ html body #app#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap{gap:3px!important;}
+ html body #app#app .novaro-daily-logbook-page .novaro-logbook-delivery-money-wrap>.novaro-logbook-input{flex-basis:88px!important;width:88px!important;}
+}
 </style>
 
 <style id="novaro-saved-sales-day-select-v1">
