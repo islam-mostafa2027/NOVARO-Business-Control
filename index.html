@@ -4711,58 +4711,7 @@ async function employeeAttendanceSave(){
 function employeeAttendanceExport(kind){
  const sh=employeeAttendanceActive();if(!sh)return;const en=language==="en",dates=housekeepingDates(sh),rows=employeeAttendanceRows(sh).filter(row=>row.isActive!==false),matrix=[[en?"No.":"م",en?"Employee Code":"الكود الوظيفي",en?"Employee Name":"اسم الموظف",en?"Job Title":"المسمى الوظيفي",...dates],...rows.map((r,i)=>[i+1,r.code,r.name,r.jobTitle,...dates.map(d=>r.days[d]||"")])];
  const html='<html><head><meta charset="UTF-8"></head><body><table border="1">'+matrix.map((r,i)=>'<tr>'+r.map(v=>'<'+(i?"td":"th")+'>'+esc(v)+'</'+(i?"td":"th")+'>').join("")+'</tr>').join("")+'</table>
-<style id="novaro-daily-logbook-wide-readable-table-v1">
-/* Daily Logbook: use a genuinely wide table with horizontal scrolling instead of squeezing columns. */
-html body #app#app .novaro-daily-logbook-page{
-  width:100%!important;max-width:none!important;min-width:0!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-statistics-card{
-  width:100%!important;max-width:none!important;min-width:0!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table-wrap{
-  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
-  overflow-x:auto!important;overflow-y:visible!important;overscroll-behavior-x:contain!important;
-  -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table{
-  width:max-content!important;min-width:1500px!important;max-width:none!important;
-  table-layout:auto!important;border-spacing:4px!important;font-size:13px!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table col{
-  width:auto!important;min-width:0!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table th{
-  min-width:150px!important;width:auto!important;padding:11px 10px!important;
-  font-size:13px!important;line-height:1.45!important;white-space:normal!important;
-  overflow-wrap:normal!important;word-break:normal!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table td{
-  min-width:150px!important;height:48px!important;min-height:48px!important;
-  padding:8px 9px!important;font-size:13px!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-input{
-  width:100%!important;min-width:125px!important;height:36px!important;min-height:36px!important;
-  padding:5px 7px!important;font-size:13px!important;line-height:1.4!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-complaint-detail{
-  min-width:260px!important;font-size:13px!important;line-height:1.5!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-complaint-type{
-  min-width:180px!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-complaint-detail-cell{
-  min-width:300px!important;
-}
-html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-manager td{
-  min-width:300px!important;
-}
-@media(max-width:600px){
-  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table{min-width:1450px!important;font-size:13px!important}
-  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table th{min-width:145px!important;padding:10px 9px!important;font-size:13px!important}
-  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table td{min-width:145px!important;height:48px!important;padding:8px!important}
-  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-input{min-width:120px!important;height:36px!important;font-size:13px!important}
-}
-</style>
+
 </body></html>';
  if(kind==="excel"){const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Employee-Attendance-"+sh.start_date+".xls";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return;}
  const w=window.open("","_blank");if(!w)return;w.document.write(html);w.document.close();w.focus();w.print();
@@ -14907,4 +14856,56 @@ html body #app#app#app .novaro-daily-logbook-page #novaroLogbookSheetTabs .novar
 html body #app#app#app .novaro-daily-logbook-page #novaroLogbookSheetTabs .novaro-logbook-date-input{height:20px!important;min-height:20px!important;font-size:10.5px!important;line-height:1.2!important;padding:0 2px!important;max-width:16ch!important;}
 html body #app#app#app .novaro-daily-logbook-page #novaroLogbookSheetTabs .novaro-page-chip-remove{width:16px!important;min-width:16px!important;flex-basis:16px!important;height:16px!important;min-height:16px!important;font-size:11px!important;}
 html body #app#app#app .novaro-daily-logbook-page #novaroLogbookSheetTabs .novaro-page-strip-add{width:25px!important;min-width:25px!important;height:25px!important;min-height:25px!important;flex-basis:25px!important;font-size:16px!important;}
+</style>
+<style id="novaro-daily-logbook-wide-readable-table-v1">
+/* Daily Logbook: use a genuinely wide table with horizontal scrolling instead of squeezing columns. */
+html body #app#app .novaro-daily-logbook-page{
+  width:100%!important;max-width:none!important;min-width:0!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-statistics-card{
+  width:100%!important;max-width:none!important;min-width:0!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table-wrap{
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  overflow-x:auto!important;overflow-y:visible!important;overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table{
+  width:max-content!important;min-width:1500px!important;max-width:none!important;
+  table-layout:auto!important;border-spacing:4px!important;font-size:13px!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table col{
+  width:auto!important;min-width:0!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table th{
+  min-width:150px!important;width:auto!important;padding:11px 10px!important;
+  font-size:13px!important;line-height:1.45!important;white-space:normal!important;
+  overflow-wrap:normal!important;word-break:normal!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table td{
+  min-width:150px!important;height:48px!important;min-height:48px!important;
+  padding:8px 9px!important;font-size:13px!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-input{
+  width:100%!important;min-width:125px!important;height:36px!important;min-height:36px!important;
+  padding:5px 7px!important;font-size:13px!important;line-height:1.4!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-complaint-detail{
+  min-width:260px!important;font-size:13px!important;line-height:1.5!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-complaint-type{
+  min-width:180px!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-complaint-detail-cell{
+  min-width:300px!important;
+}
+html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-manager td{
+  min-width:300px!important;
+}
+@media(max-width:600px){
+  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table{min-width:1450px!important;font-size:13px!important}
+  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table th{min-width:145px!important;padding:10px 9px!important;font-size:13px!important}
+  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table td{min-width:145px!important;height:48px!important;padding:8px!important}
+  html body #app#app .novaro-daily-logbook-page .novaro-logbook-table .novaro-logbook-input{min-width:120px!important;height:36px!important;font-size:13px!important}
+}
 </style>
