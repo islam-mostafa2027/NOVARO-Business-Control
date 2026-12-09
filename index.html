@@ -3835,6 +3835,13 @@ body[dir="ltr"] #app #appLayout #tabs{left:16px!important;right:auto!important}
   margin-inline-start:3px!important;
 }
 </style>
+<style id="novaro-brand-direction-language-fix">
+/* Let the brand identity follow the active interface language. */
+#app .app-header.novaro-header-column>.brand,
+#app .app-header.novaro-header-column .brand-identity{
+ direction:inherit!important;
+}
+</style>
 </head><body><script>
 /* NOVARO error capture: no permanent UI; show details only when an error occurs. */
 (function(){
