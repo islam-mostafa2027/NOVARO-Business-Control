@@ -3480,6 +3480,13 @@ html[data-novaro-mode="light"] body #app#app #main .novaro-branch-reports-rebuil
 #app .sales-report-page #dailyTipCard .daily-tip-range-save{background:#23845f!important;color:#fff!important}
 #app .sales-report-page #dailyTipCard .daily-tip-range-actions button:disabled{opacity:.55!important}
 </style>
+
+<style id="novaro-single-bottom-back-v1">
+/* One consistent Back control: keep the shared control at the end of the page and hide page-specific duplicates. */
+#main .novaro-back-unified:not(.novaro-back-button){display:none!important;}
+#main #novaroPageBackbar{display:flex!important;align-items:center!important;width:100%!important;margin:14px 0 4px!important;padding:12px 0 0!important;border-top:1px solid var(--line,#dce8e1)!important;}
+#main #novaroPageBackbar .novaro-back-button{min-width:88px!important;min-height:38px!important;padding:7px 18px!important;}
+</style>
 </head><body><script>
 /* NOVARO error capture: no permanent UI; show details only when an error occurs. */
 (function(){
@@ -4911,12 +4918,29 @@ function novaroGoBack(fromPopState=false,poppedState=null){
  if(fromPopState&&window.__novaroHistoryReady){try{history.pushState({novaroApp:true,kind:"root",page:"home"},"",location.href)}catch(error){console.warn("NOVARO root history restore failed:",error)}}
 }
 if(!window.__novaroPopstateInstalled){window.__novaroPopstateInstalled=true;window.addEventListener("popstate",event=>{if(!window.__novaroHistoryReady)return;novaroGoBack(true,event.state)})}
+function novaroHandleGlobalBack(){
+ const main=$("main");
+ if(main){
+  const localBack=[...main.querySelectorAll("button")].find(btn=>{
+   if(btn.closest("#novaroPageBackbar")||btn.disabled)return false;
+   const label=(btn.innerText||btn.textContent||"").replace(/[←→↶↷＋▣◎]/g,"").trim().toLowerCase();
+   return label==="رجوع"||label.startsWith("رجوع ")||label==="back"||label.startsWith("back ");
+  });
+  if(localBack){localBack.click();return;}
+ }
+ novaroGoBack();
+}
 function novaroBackButton(){
  const main=$("main");if(!main)return;
  let bar=document.getElementById("novaroPageBackbar");
- const canGoBack=!!(main.querySelector("#save")||window.__novaroStocktakeSubView||novaroPageHistory.length||page!=="home");
+ const hasLocalBack=[...main.querySelectorAll("button")].some(btn=>{
+  if(btn.closest("#novaroPageBackbar")||btn.disabled)return false;
+  const label=(btn.innerText||btn.textContent||"").replace(/[←→↶↷＋▣◎]/g,"").trim().toLowerCase();
+  return label==="رجوع"||label.startsWith("رجوع ")||label==="back"||label.startsWith("back ");
+ });
+ const canGoBack=!!(main.querySelector("#save")||window.__novaroStocktakeSubView||novaroPageHistory.length||page!=="home"||hasLocalBack);
  if(!canGoBack){if(bar)bar.remove();return;}
- if(page==="settings"){if(bar)bar.remove();return;}if(!bar){bar=document.createElement("div");bar.id="novaroPageBackbar";bar.className="novaro-page-backbar";bar.innerHTML='<button type="button" class="novaro-back-button" aria-label="رجوع" title="رجوع"><span data-back-label>رجوع</span></button>';bar.querySelector("button").addEventListener("click",novaroGoBack);}
+ if(!bar){bar=document.createElement("div");bar.id="novaroPageBackbar";bar.className="novaro-page-backbar";bar.innerHTML='<button type="button" class="novaro-back-button" aria-label="رجوع" title="رجوع"><span data-back-label>رجوع</span></button>';bar.querySelector("button").addEventListener("click",novaroHandleGlobalBack);}
  const btn=bar.querySelector("button");btn.title=language==="en"?"Back":"رجوع";btn.setAttribute("aria-label",btn.title);
  const label=bar.querySelector("[data-back-label]");if(label)label.textContent=language==="en"?"Back":"رجوع";
  main.appendChild(bar);
