@@ -4362,6 +4362,8 @@ function applyLanguage(){
   for(const c of [...n.childNodes])walk(c);
  };
  walk(document.body);
+ const homeNavLabel=document.querySelector('#tabs button[data-p="home"] > span:not(.nav-icon)');
+ if(homeNavLabel)homeNavLabel.textContent=language==="en"?"Home":"الرئيسية";
  document.title=translateText("NOVARO Business Control");
  const headerLabels=document.querySelectorAll(".header-icon-label");
  headerLabels.forEach(label=>{
