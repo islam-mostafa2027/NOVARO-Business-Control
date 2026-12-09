@@ -15598,3 +15598,63 @@ html body #app#app#app .novaro-daily-logbook-page .novaro-logbook-table td.novar
  }
 }
 </style>
+
+
+<style id="novaro-clock-four-actions-actual-fix-v1">
+/* Put the notification control in the same four-column action row. */
+#app .app-header.novaro-header-column .header-clock-panel .header-actions{
+  display:flex!important;width:100%!important;min-width:0!important;
+  margin:12px 0 0!important;padding:0!important;justify-content:stretch!important;
+}
+#app .app-header.novaro-header-column .header-clock-panel .header-tools-stack{
+  display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+}
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;gap:6px!important;width:100%!important;
+  min-width:0!important;max-width:none!important;align-items:stretch!important;
+}
+/* The old clock-corner positioning was keeping the bell outside the grid. */
+#app .app-header.novaro-header-column .header-clock-panel #novaroAuditBellWrap{
+  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;
+  bottom:auto!important;left:auto!important;transform:none!important;z-index:1!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:52px!important;min-height:52px!important;max-height:52px!important;
+  align-self:stretch!important;justify-self:stretch!important;margin:0!important;
+}
+/* Do not force display on the wrapper: renderNotifications controls its role-based visibility. */
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button,
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row>#novaroAuditBellWrap>#novaroAuditBell{
+  box-sizing:border-box!important;position:relative!important;width:100%!important;
+  min-width:0!important;max-width:none!important;height:52px!important;
+  min-height:52px!important;max-height:52px!important;margin:0!important;
+  padding:4px 2px!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:3px!important;
+}
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button svg,
+#app .app-header.novaro-header-column .header-clock-panel #novaroAuditBell svg{
+  width:18px!important;height:18px!important;flex:0 0 18px!important;
+}
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button .header-icon-label,
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button#logout span{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;text-align:center!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;font-size:10px!important;line-height:1.15!important;
+}
+#app .app-header.novaro-header-column .header-clock-panel #novaroAuditBell .notification-badge{
+  position:absolute!important;top:-4px!important;right:-4px!important;
+}
+@media(max-width:600px){
+  #app .app-header.novaro-header-column .header-clock-panel .header-actions{margin-top:10px!important}
+  #app .app-header.novaro-header-column .header-clock-panel .header-icon-row{gap:4px!important}
+  #app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button,
+  #app .app-header.novaro-header-column .header-clock-panel #novaroAuditBellWrap,
+  #app .app-header.novaro-header-column .header-clock-panel #novaroAuditBell{
+    height:50px!important;min-height:50px!important;max-height:50px!important;
+  }
+  #app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button .header-icon-label,
+  #app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button#logout span{
+    font-size:9px!important;
+  }
+}
+</style>
