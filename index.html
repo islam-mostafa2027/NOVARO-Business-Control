@@ -3736,6 +3736,9 @@ body[dir="ltr"] #app #appLayout #tabs{left:16px!important;right:auto!important}
   body[dir="ltr"] #app #appLayout #tabs{left:10px!important;right:auto!important}
 }
 /* Four equal shortcuts on one row, including the notification bell. */
+/* Preserve the app role/login visibility rule for the notification control. */
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row>.notification-wrap[style*="display: none"]{display:none!important}
+
 #app .app-header.novaro-header-column .header-clock-panel>.header-actions{
   display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
   margin:12px 0 0!important;
