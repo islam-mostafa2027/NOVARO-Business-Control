@@ -7778,7 +7778,7 @@ function applyWhiteActionText(){
  });
 }
 if(!window.__novaroActionTextObserver){
- window.__novaroActionTextObserver=new MutationObserver(()=>applyWhiteActionText());
+ window.__novaroActionTextObserver=new MutationObserver(()=>{applyWhiteActionText();if(document.querySelector("#app main")&&!document.getElementById("novaroPageBackbar"))novaroBackButton();});
  window.__novaroActionTextObserver.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 }
 applyWhiteActionText();
