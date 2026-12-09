@@ -4328,6 +4328,8 @@ function applyLanguage(){
  document.documentElement.lang=language;
  document.documentElement.dir=language==="ar"?"rtl":"ltr";
  document.body.dir=document.documentElement.dir;
+ const navCaption=document.querySelector("#tabs .nav-caption");
+ if(navCaption)navCaption.textContent=language==="en"?"Main Menu":"القائمة الرئيسية";
  const navAdminTitle=document.querySelector("#tabs .novaro-nav-section-title");
  if(navAdminTitle)navAdminTitle.textContent=language==="en"?"System Management":"إدارة النظام";
  const obs=window.__novaroObserver;
