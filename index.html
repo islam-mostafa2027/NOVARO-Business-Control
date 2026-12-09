@@ -3599,7 +3599,64 @@ body[dir="ltr"] #app .app-header.novaro-header-column .header-clock-panel #novar
  #app .app-header.novaro-header-column .header-tools-stack{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
  #app .app-header.novaro-header-column .header-tools-stack>button{height:40px!important;min-height:40px!important;max-height:40px!important;padding:4px 3px!important}
 }
-</style></head><body><script>
+</style>
+<style id="novaro-header-three-actions-and-full-nav-v3">
+/* Exactly three utilities: each receives one third of the entire clock card width. */
+#app .app-header.novaro-header-column .header-clock-panel .header-actions{
+  display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+  margin:12px 0 0!important;justify-content:stretch!important;align-self:stretch!important;
+}
+#app .app-header.novaro-header-column .header-clock-panel .header-tools-stack{
+  display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+}
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;width:100%!important;min-width:0!important;max-width:none!important;
+  gap:7px!important;align-items:stretch!important;
+}
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button{
+  box-sizing:border-box!important;display:flex!important;width:100%!important;
+  min-width:0!important;max-width:none!important;flex:initial!important;
+  height:58px!important;min-height:58px!important;max-height:58px!important;
+  margin:0!important;padding:5px 3px!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:4px!important;
+  white-space:normal!important;overflow:hidden!important;
+}
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button>svg{
+  display:block!important;width:19px!important;height:19px!important;flex:0 0 19px!important;
+}
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button .header-icon-label,
+#app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button#logout span{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;text-align:center!important;white-space:normal!important;
+  overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;font-size:11px!important;line-height:1.2!important;
+}
+/* The opened menu is a full-height drawer, not a clipped floating fragment. */
+#app #appLayout #tabs{
+  position:fixed!important;inset:10px 10px 10px auto!important;
+  width:min(330px,calc(100vw - 20px))!important;height:auto!important;
+  min-height:0!important;max-height:calc(100dvh - 20px)!important;
+  box-sizing:border-box!important;transform:none!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;scrollbar-gutter:stable!important;
+  padding:16px!important;
+}
+#app #appLayout.novaro-nav-open #tabs{display:flex!important}
+@media(max-width:600px){
+  #app .app-header.novaro-header-column .header-clock-panel .header-actions{margin-top:10px!important}
+  #app .app-header.novaro-header-column .header-clock-panel .header-icon-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+  #app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button{
+    height:56px!important;min-height:56px!important;max-height:56px!important;padding:4px 2px!important;
+  }
+  #app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button .header-icon-label,
+  #app .app-header.novaro-header-column .header-clock-panel .header-icon-row>button#logout span{font-size:10px!important}
+  #app #appLayout #tabs{inset:8px 8px 8px auto!important;width:min(330px,calc(100vw - 16px))!important;max-height:calc(100dvh - 16px)!important}
+}
+body[dir="ltr"] #app #appLayout #tabs{left:10px!important;right:auto!important}
+@media(max-width:600px){body[dir="ltr"] #app #appLayout #tabs{left:8px!important;right:auto!important}}
+</style>
+</head><body><script>
 /* NOVARO error capture: no permanent UI; show details only when an error occurs. */
 (function(){
  "use strict";
@@ -5223,7 +5280,7 @@ async function enter(u){user=u;let r=await db.from("profiles").select("*").eq("i
 profile=r.data;if(profile.is_active===false||profile.is_active===0||profile.is_active==="false"){throw Error("الحساب موقوف. لم يتم تسجيل خروجك؛ تواصل مع مالك النظام لمراجعة حالة الحساب.")} $("login").classList.add("hidden");$("app").classList.remove("hidden");novaroStartupDataReady=false;const headerUserName=$("headerUserName");if(headerUserName)headerUserName.textContent=profile.role==="owner_admin"?(language==="en"?"Islam Mostafa":"إسلام مصطفى"):((profile.display_name)||user.email||"");try{const cached=JSON.parse(localStorage.getItem(NOVARO_GLOBAL_APPEARANCE_CACHE_KEY)||"null");if(cached&&typeof cached==="object")globalAppearanceSettings={...globalAppearanceSettings,...cached};}catch(cacheError){console.warn("NOVARO appearance cache could not be read:",cacheError)}applyNovaroAppearance();renderNotifications();render();startNotificationStream();const startupResults=await Promise.allSettled([load(),loadGlobalAppearanceSettings(),loadNotifications()]);if(startupResults[0].status==="rejected")throw startupResults[0].reason;novaroStartupDataReady=true;if(startupResults[1].status==="rejected")console.warn("NOVARO shared appearance settings could not be refreshed; cached settings remain active:",startupResults[1].reason);render();startCatalogStream();startGlobalSettingsStream();openLinkedItemFromUrl()}
 async function load(){let q=db.from("branches").select("*").is("archived_at",null).eq("is_active",true).order("name_ar");if(profile.role!=="owner_admin"){let memberRows=await db.from("branch_members").select("branch_id").eq("user_id",user.id).eq("is_active",true);if(memberRows.error)throw memberRows.error;q=q.in("id",(memberRows.data||[]).map(x=>x.branch_id))}const aq=profile.role==="owner_admin"?db.from("branches").select("*").is("archived_at",null).order("name_ar"):q;const rq=profile.role==="owner_admin"?db.from("branches").select("*").not("archived_at","is",null).order("archived_at",{ascending:false}):Promise.resolve({data:[],error:null});let [b,ab,ar,i,cg,c]=await Promise.all([q,aq,rq,db.from("items").select("*,categories(name_ar,name_en)").eq("is_active",true).order("name_ar"),db.from("category_groups").select("*").order("sort_order"),db.from("categories").select("*").eq("is_active",true).order("sort_order")]);if(b.error)throw b.error;if(ab.error)throw ab.error;if(ar.error)throw ar.error;if(i.error)throw i.error;if(cg.error)throw cg.error;if(c.error)throw c.error;categoryGroups=cg.data||[];branches=b.data||[];allBranches=ab.data||[];archivedBranches=ar.data||[];const accessibleBranchIds=[...new Set([...branches,...allBranches].filter(x=>!x.archived_at&&x.is_active).map(x=>x.id))];const stockBranchIds=[...new Set(allBranches.map(x=>x.id).filter(Boolean))];const stockPromise=stockBranchIds.length?db.from("branch_item_stock").select("branch_id,item_id,quantity,updated_at").in("branch_id",stockBranchIds):Promise.resolve({data:[],error:null});const branchUserIds=[...new Set([...allBranches,...archivedBranches].flatMap(x=>[x.branch_login_user_id,x.branch_manager_user_id]).filter(Boolean))];const [st,pr,hr,he]=await Promise.all([stockPromise,branchUserIds.length?db.from("profiles").select("id,display_name,display_name_en").in("id",branchUserIds):Promise.resolve({data:[],error:null}),accessibleBranchIds.length?db.from("branch_headcount_roles").select("*").in("branch_id",accessibleBranchIds).order("sort_order").order("created_at"):Promise.resolve({data:[],error:null}),accessibleBranchIds.length?db.from("branch_employees").select("*").in("branch_id",accessibleBranchIds).order("created_at").order("id"):Promise.resolve({data:[],error:null})]);if(st.error)throw st.error;if(pr.error)throw pr.error;if(hr.error)throw hr.error;if(he.error)throw he.error;const stockRows=st.data||[];const snapshotTimes=stockRows.map(x=>x.updated_at).filter(Boolean).sort();const earliestSnapshot=stockRows.length>0&&snapshotTimes.length===stockRows.length?snapshotTimes[0]:null;const m=stockBranchIds.length?await (earliestSnapshot?db.from("stock_movements").select("branch_id,item_id,movement_type,quantity,created_at").in("branch_id",stockBranchIds).gt("created_at",earliestSnapshot):db.from("stock_movements").select("branch_id,item_id,movement_type,quantity,created_at").in("branch_id",stockBranchIds)):{data:[],error:null};if(m.error)throw m.error;const names=new Map((pr.data||[]).map(x=>[x.id,x]));const attachBranchAccountNames=x=>({...x,branch_manager_name:x.branch_login_manager_name||names.get(x.branch_login_user_id)?.display_name||"",branch_manager_name_en:x.branch_login_manager_name_en||names.get(x.branch_login_user_id)?.display_name_en||"",branch_account_name:names.get(x.branch_manager_user_id)?.display_name||"",branch_account_name_en:names.get(x.branch_manager_user_id)?.display_name_en||""});allBranches=allBranches.map(attachBranchAccountNames);branches=branches.map(attachBranchAccountNames);archivedBranches=archivedBranches.map(attachBranchAccountNames);items=i.data||[];cats=(c.data||[]).sort((a,b)=>{const ao=/^(other|أخرى)$/i.test((a.name_en||a.name_ar||"").trim()),bo=/^(other|أخرى)$/i.test((b.name_en||b.name_ar||"").trim());return ao===bo?Number(a.sort_order||0)-Number(b.sort_order||0):ao?1:-1});balances={};const liveByItem=new Map();for(const x of(st.data||[])){const k=x.branch_id+":"+x.item_id;const base={quantity:Number(x.quantity||0),updated_at:x.updated_at};liveByItem.set(k,base);balances[k]=base.quantity}for(const x of(m.data||[])){const k=x.branch_id+":"+x.item_id,base=liveByItem.get(k);if(base&&x.created_at&&new Date(x.created_at)<=new Date(base.updated_at))continue;const q=Number(x.quantity);balances[k]=(balances[k]||0)+(x.movement_type==="issue"?-q:q)}if(!branches.some(x=>x.id===branchId))branchId=(profile.role!=="owner_admin"&&branches.length===1)?branches[0].id:"";headcountRoles=hr.data||[];headcountEmployees=he.data||[]}
 const novaroNavToggle=$("novaroNavToggle"),novaroNavBackdrop=$("novaroNavBackdrop"),novaroNavLayout=$("appLayout");
-function novaroSetNavigationOpen(open){if(!novaroNavLayout||!novaroNavToggle||!novaroNavBackdrop)return;novaroNavLayout.classList.toggle("novaro-nav-open",!!open);novaroNavToggle.setAttribute("aria-expanded",open?"true":"false");novaroNavToggle.setAttribute("aria-label",language==="en"?(open?"Close main menu":"Open main menu"):(open?"إغلاق القائمة الرئيسية":"فتح القائمة الرئيسية"));novaroNavToggle.title=language==="en"?"Main menu":"القائمة الرئيسية";novaroNavBackdrop.hidden=!open;if(open){const first=novaroNavLayout.querySelector('#tabs button[data-p]:not([hidden])');if(first)first.focus({preventScroll:true});}else novaroNavToggle.focus({preventScroll:true});}
+function novaroSetNavigationOpen(open){if(!novaroNavLayout||!novaroNavToggle||!novaroNavBackdrop)return;var navPanel=novaroNavLayout.querySelector("#tabs");if(open&&navPanel)navPanel.scrollTop=0;novaroNavLayout.classList.toggle("novaro-nav-open",!!open);novaroNavToggle.setAttribute("aria-expanded",open?"true":"false");novaroNavToggle.setAttribute("aria-label",language==="en"?(open?"Close main menu":"Open main menu"):(open?"إغلاق القائمة الرئيسية":"فتح القائمة الرئيسية"));novaroNavToggle.title=language==="en"?"Main menu":"القائمة الرئيسية";novaroNavBackdrop.hidden=!open;if(open){const first=novaroNavLayout.querySelector('#tabs button[data-p]:not([hidden])');if(first)first.focus({preventScroll:true});}else novaroNavToggle.focus({preventScroll:true});}
 if(novaroNavToggle)novaroNavToggle.addEventListener("click",()=>novaroSetNavigationOpen(!novaroNavLayout.classList.contains("novaro-nav-open")));
 if(novaroNavBackdrop)novaroNavBackdrop.addEventListener("click",()=>novaroSetNavigationOpen(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&novaroNavLayout?.classList.contains("novaro-nav-open"))novaroSetNavigationOpen(false)});
