@@ -3491,7 +3491,7 @@ html[data-novaro-mode="light"] body #app#app #main .novaro-branch-reports-rebuil
   var app=document.getElementById("app"),login=document.getElementById("loginErr"),target=null;
   if(app&&app.classList.contains("hidden")&&login)target=login;
   if(!target)target=document.getElementById("formErr")||document.getElementById("userErr");
-  if(target){var detail="";if(item.type==="resource.load"){var d=item.details||{};detail="\\n"+(d.tag||"")+" "+(d.url||"");}target.textContent=item.message+detail;target.title=item.type+" | "+JSON.stringify(item.details||{});return;}
+  if(target){var detail="";if(item.type==="resource.load"){var d=item.details||{};detail="\n"+(d.tag||"")+" "+(d.url||"");}target.textContent=item.message+detail;target.title=item.type+" | "+JSON.stringify(item.details||{});return;}
   var main=document.getElementById("main");if(!main)return;
   var box=main.querySelector(".novaro-runtime-error");
   if(!box){box=document.createElement("div");box.className="novaro-runtime-error";box.setAttribute("role","alert");main.prepend(box);}
@@ -4225,9 +4225,9 @@ function novaroApplyColorMode(p){
  const bellSelector='#app .app-header .header-clock-panel #novaroAuditBell';
  const bellChildSelector=bellSelector+' svg,'+bellSelector+' svg *';
  colorModeCss += '\n'+modePrefix+headerButtonSelectors+','+modePrefix+bellSelector+
-   '{background:'+headerBg+'!important;background-color:'+(headerMode==='dark'?'#294638':'#e5f5ec')+'!important;border:1px solid '+headerBorder+'!important;color:'+headerText+'!important;-webkit-text-fill-color:'+headerText+'!important;box-shadow:0 3px 12px '+(headerMode==='dark'?'rgba(0,0,0,.28)':'rgba(33,107,85,.12)')+'!important}\\n'+
+   '{background:'+headerBg+'!important;background-color:'+(headerMode==='dark'?'#294638':'#e5f5ec')+'!important;border:1px solid '+headerBorder+'!important;color:'+headerText+'!important;-webkit-text-fill-color:'+headerText+'!important;box-shadow:0 3px 12px '+(headerMode==='dark'?'rgba(0,0,0,.28)':'rgba(33,107,85,.12)')+'!important}\n'+
    modePrefix+headerChildSelectors+','+modePrefix+bellChildSelector+
-   '{color:'+headerText+'!important;-webkit-text-fill-color:'+headerText+'!important;stroke:'+headerText+'!important;opacity:1!important;visibility:visible!important}\\n'+
+   '{color:'+headerText+'!important;-webkit-text-fill-color:'+headerText+'!important;stroke:'+headerText+'!important;opacity:1!important;visibility:visible!important}\n'+
    modePrefix+bellSelector+' .notification-badge{background:#e65f72!important;color:#fff!important;-webkit-text-fill-color:#fff!important;stroke:none!important}';
 
  /* Final header appearance rules: consistent colors for all header controls. */
