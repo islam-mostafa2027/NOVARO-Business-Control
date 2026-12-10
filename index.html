@@ -15517,40 +15517,27 @@ async function comparativeSave(){comparativeCapture();const st=window.novaroComp
 document.addEventListener("click",e=>{const open=e.target.closest?.("[data-open-comparative]");if(open){e.preventDefault();e.stopImmediatePropagation();const n=new Date();window.novaroComparativeState={date:[n.getFullYear(),String(n.getMonth()+1).padStart(2,"0"),"01"].join("-"),monthlyTarget:"",priorMonthlyTarget:"",rows:[],sheetMonths:[]};window.novaroComparativeSheetCache={};window.novaroComparativeReturnToMenu=!branchReportsComparisonPage;window.novaroComparativeOpen=true;branchReportsComparisonPage=true;if(window.novaroComparativeReturnToMenu)branchReportMenuOpen="comparison";branchReportsDailyTipOpen=false;branchReportsEmptyCategory="";render();comparativeLoadMonthTabs();return;}if(window.novaroComparativeOpen&&e.target.closest?.("#branchReportsComparisonBack")){e.preventDefault();e.stopImmediatePropagation();window.novaroComparativeOpen=false;if(window.novaroComparativeReturnToMenu){branchReportsComparisonPage=false;branchReportMenuOpen="comparison";window.novaroComparativeReturnToMenu=false;}render();return;}if(window.novaroComparativeOpen&&e.target.closest?.("#comparativeSave")){e.preventDefault();e.stopImmediatePropagation();comparativeSave();return;}if(window.novaroComparativeOpen&&window.novaroComparativeSuppressTabClickUntil>Date.now()){e.preventDefault();e.stopImmediatePropagation();return;}const addMonth=e.target.closest?.("#comparativeMonthAdd");if(window.novaroComparativeOpen&&addMonth){e.preventDefault();e.stopImmediatePropagation();comparativeCapture();const keys=window.novaroComparativeState.sheetMonths||[],last=keys.slice().sort().at(-1)||comparativeMonthKey(window.novaroComparativeState.date),m=/^(\d{4})-(\d{2})$/.exec(last||"");const d=m?new Date(Number(m[1]),Number(m[2]),1):new Date();const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");if(!keys.includes(key))keys.push(key);window.novaroComparativeState.sheetMonths=keys;window.novaroComparativeState.date=key+"-01";render();comparativeLoad();return;}const tab=e.target.closest?.("[data-comp-month]");if(window.novaroComparativeOpen&&tab&&!e.target.closest?.("[data-comp-delete-month]")){e.preventDefault();e.stopImmediatePropagation();const nextKey=String(tab.dataset.compMonth||"");if(!nextKey||nextKey===comparativeMonthKey(window.novaroComparativeState?.date))return;comparativeCapture();window.novaroComparativeState.date=nextKey+"-01";render();comparativeLoad();return;}const del=e.target.closest?.("[data-comp-delete-month]");if(window.novaroComparativeOpen&&del){e.preventDefault();e.stopImmediatePropagation();const key=del.dataset.compDeleteMonth;if(!confirm(language==="en"?"Delete this month sheet and its saved data?":"هل تريد حذف ورقة هذا الشهر وبياناتها المحفوظة؟"))return;(async()=>{try{const branch=salesReportBranches().find(b=>b.id===salesReportBranchId),res=await db.from("sales_report_comparative_sheets").delete().eq("branch_id",branch.id).eq("report_month",comparativeDbMonthKey(key+"-01"));if(res.error)throw res.error;const st=window.novaroComparativeState;st.sheetMonths=(st.sheetMonths||[]).filter(x=>x!==key);if(!st.sheetMonths.length){const now=new Date();st.date=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-01";st.sheetMonths=[comparativeMonthKey(st.date)];}else if(comparativeMonthKey(st.date)===key)st.date=st.sheetMonths.slice().sort().at(-1)+"-01";render();comparativeLoad();}catch(err){alert((language==="en"?"Delete failed: ":"فشل الحذف: ")+(err.message||String(err)));}})();return;}},true);
 function comparativeOpenPeriodModal(key){
  const currentKey=String(key||comparativeMonthKey(window.novaroComparativeState?.date)||"");
- if(document.getElementById("comparativePeriodModal"))return;
- const overlay=document.createElement("div");
- overlay.id="comparativePeriodModal";overlay.className="comparative-period-overlay";
- overlay.innerHTML='<section class="comparative-period-dialog" role="dialog" aria-modal="true"><h3>'+(language==="en"?"Choose month and year":"اختيار الشهر والسنة")+'</h3><input id="comparativePeriodValue" type="month" value="'+currentKey+'" aria-label="'+(language==="en"?"Month and year":"الشهر والسنة")+'"><div class="comparative-period-actions"><button type="button" data-comparative-period-cancel>'+(language==="en"?"Cancel":"إلغاء")+'</button><button type="button" data-comparative-period-confirm>'+(language==="en"?"Apply":"تطبيق")+'</button></div></section>';
- document.body.appendChild(overlay);
- const input=overlay.querySelector("#comparativePeriodValue");
- try{input?.showPicker?.();}catch(error){input?.focus();}
+ let input=document.getElementById("comparativeDirectMonthPicker");
+ if(!input){
+  input=document.createElement("input");input.id="comparativeDirectMonthPicker";input.type="month";
+  input.setAttribute("aria-label",language==="en"?"Choose month and year":"اختيار الشهر والسنة");
+  input.style.cssText="position:fixed;left:50%;top:50%;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1";
+  input.addEventListener("change",()=>{
+   const selected=String(input.value||"");
+   if(!/^\\d{4}-(0[1-9]|1[0-2])$/.test(selected))return;
+   comparativeCapture();
+   const st=window.novaroComparativeState;if(!st)return;
+   st.date=selected+"-01";
+   st.sheetMonths=Array.isArray(st.sheetMonths)?st.sheetMonths:[];
+   if(!st.sheetMonths.includes(selected)){st.sheetMonths.push(selected);st.sheetMonths.sort();}
+   render();comparativeLoad();
+  });
+  document.body.appendChild(input);
+ }
+ input.value=currentKey;
+ try{if(typeof input.showPicker==="function")input.showPicker();else input.click();}
+ catch(error){try{input.click();}catch(_){console.warn("Comparative native month picker unavailable:",error);}}
 }
-document.addEventListener("click",e=>{
- const overlay=document.getElementById("comparativePeriodModal");
- if(!overlay)return;
- const cancel=e.target.closest?.("[data-comparative-period-cancel]");
- const apply=e.target.closest?.("[data-comparative-period-confirm]");
- if(!cancel&&!apply&&e.target!==overlay)return;
- e.preventDefault();e.stopImmediatePropagation();
- if(cancel||e.target===overlay){overlay.remove();return;}
- const input=overlay.querySelector("#comparativePeriodValue"),key=String(input?.value||"");
- if(!/^\\d{4}-(0[1-9]|1[0-2])$/.test(key)){input?.focus();return;}
- comparativeCapture();
- const st=window.novaroComparativeState;
- if(!st)return;
- st.date=key+"-01";
- st.sheetMonths=Array.isArray(st.sheetMonths)?st.sheetMonths:[];
- if(!st.sheetMonths.includes(key)){st.sheetMonths.push(key);st.sheetMonths.sort();}
- overlay.remove();
- render();
- comparativeLoad();
-},true);
-document.addEventListener("keydown",e=>{
- if(e.key!=="Escape")return;
- const overlay=document.getElementById("comparativePeriodModal");
- if(!overlay)return;
- e.preventDefault();e.stopImmediatePropagation();overlay.remove();
-},true);
 let comparativeHoldStartX=0,comparativeHoldStartY=0,comparativeLastTapAt=0,comparativeLastTapKey="";
 document.addEventListener("pointerdown",e=>{
  const tab=e.target.closest?.(".comparative-page [data-comp-month]");
