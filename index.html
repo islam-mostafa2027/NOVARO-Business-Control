@@ -8598,6 +8598,23 @@ function openBranchAccountsPanel(id){
  if(!modal){modal=document.createElement("div");modal.id="novaroBranchAccountsPanel";modal.className="novaro-branch-accounts-overlay";document.body.appendChild(modal);}
  const close=en?"Close":"إغلاق";
  modal.innerHTML='<section class="novaro-branch-accounts-dialog" role="dialog" aria-modal="true"><div class="novaro-branch-accounts-head"><div><h3>'+esc(nameOf(b))+'</h3><p>'+(en?"Manage the two independent login accounts for this branch.":"إدارة حسابَي الدخول المستقلين لهذا الفرع.")+'</p></div><button type="button" class="soft branch-action-btn" data-close-branch-accounts aria-label="'+close+'">×</button></div><div class="novaro-branch-account-option"><div><strong>'+(en?"Branch account":"حساب الفرع")+'</strong><small>'+(en?"Login used by the branch":"حساب الدخول الخاص بالفرع")+'</small></div><button type="button" class="soft branch-action-btn" data-branch-account>'+(en?(b.branch_login_user_id?"Edit":"Create"):(b.branch_login_user_id?"تعديل":"إنشاء"))+'</button></div><div class="novaro-branch-account-option"><div><strong>'+(en?"Manager account":"حساب مدير الفرع")+'</strong><small>'+esc(en?(b.branch_account_name_en||b.branch_manager_name_en||"Not assigned"):(b.branch_account_name||b.branch_manager_name||"غير محدد"))+'</small></div><button type="button" class="soft branch-action-btn" data-manager-account>'+(en?(b.branch_manager_user_id?"Edit":"Create"):(b.branch_manager_user_id?"تعديل":"إنشاء"))+'</button></div></section>';
+ /* Pin the manager-edit and close controls to the notification button's bright mint, overriding all hover/pressed theme rules. */
+ const fixedMintButtons=[modal.querySelector("[data-manager-account]"),modal.querySelector("[data-close-branch-accounts]")].filter(Boolean);
+ fixedMintButtons.forEach(btn=>{
+  const applyMint=()=>{
+   btn.style.setProperty("background","#DFF5E9","important");
+   btn.style.setProperty("background-color","#DFF5E9","important");
+   btn.style.setProperty("background-image","linear-gradient(145deg,#F2FFF8 0%,#DFF5E9 100%)","important");
+   btn.style.setProperty("border","1px solid #B9DFCF","important");
+   btn.style.setProperty("color","#216B55","important");
+   btn.style.setProperty("-webkit-text-fill-color","#216B55","important");
+   btn.style.setProperty("box-shadow","0 3px 10px rgba(33,107,85,.12)","important");
+   btn.style.setProperty("filter","none","important");
+   btn.style.setProperty("opacity","1","important");
+  };
+  ["pointerenter","pointerleave","pointerdown","pointerup","focus","blur"].forEach(evt=>btn.addEventListener(evt,applyMint));
+  applyMint();
+ });
  modal.hidden=false;
  modal.querySelector("[data-close-branch-accounts]").onclick=()=>{modal.hidden=true};
  modal.onclick=e=>{if(e.target===modal)modal.hidden=true};
