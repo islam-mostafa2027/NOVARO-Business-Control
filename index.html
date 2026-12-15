@@ -16148,3 +16148,29 @@ html body #novaroBranchAccountsPanel .novaro-branch-accounts-dialog button :is(s
  -webkit-text-fill-color:currentColor!important;
 }
 </style>
+
+
+<style id="novaro-branch-account-button-explicit-mint-v2">
+/* Explicitly lock only the Branch account action to the same mint as its dialog siblings. */
+html body #novaroBranchAccountsPanel.novaro-branch-accounts-overlay .novaro-branch-accounts-dialog .novaro-branch-account-option > button.branch-action-btn[data-branch-account],
+html body #novaroBranchAccountsPanel.novaro-branch-accounts-overlay .novaro-branch-accounts-dialog .novaro-branch-account-option > button.branch-action-btn[data-branch-account]:is(:hover,:active,:focus,:focus-visible,:disabled) {
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  background:#DFF5E9!important;
+  background-color:#DFF5E9!important;
+  background-image:linear-gradient(145deg,#F2FFF8 0%,#DFF5E9 100%)!important;
+  border:1px solid #B9DFCF!important;
+  border-color:#B9DFCF!important;
+  color:#216B55!important;
+  -webkit-text-fill-color:#216B55!important;
+  opacity:1!important;
+  filter:none!important;
+  box-shadow:0 3px 10px rgba(33,107,85,.12)!important;
+  transform:none!important;
+}
+html body #novaroBranchAccountsPanel.novaro-branch-accounts-overlay .novaro-branch-accounts-dialog .novaro-branch-account-option > button.branch-action-btn[data-branch-account] :is(span,strong,svg) {
+  color:#216B55!important;
+  -webkit-text-fill-color:#216B55!important;
+  opacity:1!important;
+}
+</style>
