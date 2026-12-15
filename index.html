@@ -4783,7 +4783,22 @@ const NOVARO_SOUND_LIBRARY={
  chime:{label:{ar:"رنين هادئ",en:"Gentle chime"},wave:"sine",notes:[[880,0,.32],[1175,.25,.38]]},
  off:{label:{ar:"بدون صوت",en:"Muted"},wave:"sine",notes:[]}
 };
-let novaroSoundContext=null,novaroSoundMaster=null,novaroSoundNodes=[];
+let novaroSoundContext=null,novaroSoundMaster=null,novaroSoundNodes=[],novaroAudioUnlockInstalled=false;
+async function unlockNovaroAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+ try{
+  if(!novaroSoundContext||novaroSoundContext.state==="closed")novaroSoundContext=new AC();
+  if(novaroSoundContext.state!=="running")await novaroSoundContext.resume();
+  return novaroSoundContext.state==="running";
+ }catch(error){console.warn("NOVARO audio unlock:",error);return false}
+}
+if(!novaroAudioUnlockInstalled){
+ novaroAudioUnlockInstalled=true;
+ const unlockFromGesture=()=>{unlockNovaroAudio();};
+ document.addEventListener("pointerdown",unlockFromGesture,{capture:true,passive:true});
+ document.addEventListener("touchstart",unlockFromGesture,{capture:true,passive:true});
+ document.addEventListener("keydown",unlockFromGesture,true);
+}
 async function playNovaroNotificationSound(typeOverride,volumeOverride){
  const p=getNovaroPrefs(),type=typeOverride===undefined?p.sound:typeOverride,volume=Math.max(0,Math.min(100,Number(volumeOverride===undefined?p.volume:volumeOverride)||0)),tone=NOVARO_SOUND_LIBRARY[type]||NOVARO_SOUND_LIBRARY.double;
  if(!tone.notes.length||volume===0)return false;
@@ -7153,7 +7168,7 @@ document.addEventListener("click",async e=>{
  }
  const preview=e.target.closest("#fontPreview");if(preview&&novaroSettingsDraft){applyNovaroAppearance(novaroSettingsDraft);preview.classList.add("preview-applied");return}
  const toggle=e.target.closest("#soundPickerToggle");if(toggle){const panel=$("soundPickerPanel");if(panel){panel.classList.toggle("hidden");toggle.setAttribute("aria-expanded",String(!panel.classList.contains("hidden")))}return}
- const activate=e.target.closest("#activateSound");if(activate&&novaroSettingsDraft){saveNovaroPrefs({...getNovaroPrefs(),sound:novaroSettingsDraft.sound,volume:novaroSettingsDraft.volume});playNovaroNotificationSound(novaroSettingsDraft.sound,novaroSettingsDraft.volume);activate.textContent=language==="en"?"Tone activated":"تم اعتماد النغمة";return}
+ const activate=e.target.closest("#activateSound");if(activate&&novaroSettingsDraft){saveNovaroPrefs({...getNovaroPrefs(),sound:novaroSettingsDraft.sound,volume:novaroSettingsDraft.volume});const played=await playNovaroNotificationSound(novaroSettingsDraft.sound,novaroSettingsDraft.volume);activate.textContent=played?(language==="en"?"Tone activated":"تم اعتماد النغمة"):(language==="en"?"Tap to allow sound":"اضغط مرة أخرى للسماح بالصوت");return}
  const themeBtn=e.target.closest("[data-theme]");if(themeBtn&&novaroSettingsDraft){novaroSettingsDraft.theme=themeBtn.dataset.theme;applyNovaroAppearance(novaroSettingsDraft);syncSettingsControls();return}
  const soundBtn=e.target.closest("[data-sound]");if(soundBtn&&novaroSettingsDraft){novaroSettingsDraft.sound=soundBtn.dataset.sound;syncSettingsControls();playNovaroNotificationSound(novaroSettingsDraft.sound,novaroSettingsDraft.volume);return}
  if(e.target.id==="settingsBack"||e.target.id==="cancelProgramSettings"){if(e.target.id==="cancelProgramSettings"){novaroSettingsDraft=null;applyNovaroAppearance()}novaroGoBack();return}
