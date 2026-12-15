@@ -8550,12 +8550,18 @@ function editBranchManagerAccount(id){
    const explainManagerSaveError=async(error)=>{
     let message=String(error?.message||error||"");
     const context=error?.context;
-    if(context&&typeof context.json==="function"){
-     try{const payload=await context.clone().json();message=String(payload?.error||payload?.message||payload?.msg||message)}catch{}
+    if(context&&typeof context.clone==="function"){
+     try{
+      const raw=await context.clone().text();
+      if(raw){
+       try{const payload=JSON.parse(raw);message=String(payload?.error||payload?.message||payload?.msg||raw)}
+       catch{message=raw}
+      }
+     }catch{}
     }else if(context&&typeof context==="object"){
      message=String(context.error||context.message||context.msg||message);
     }
-    if(/duplicate key|users_email_partial_key|email_exists|already registered|already exists|database error updating user/i.test(message))
+    if(/duplicate key|unique constraint|23505|users_email_partial_key|email_exists|already registered|already exists|email.*in use|database error updating user/i.test(message))
      throw Error(en?"This email address is already used by another account. Please enter a different email address.":"البريد الإلكتروني ده مستخدم بالفعل في حساب آخر. من فضلك استخدم بريدًا إلكترونيًا مختلفًا.");
     throw error;
    };
