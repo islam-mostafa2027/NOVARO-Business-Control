@@ -8561,10 +8561,14 @@ function editBranchManagerAccount(id){
     }else if(context&&typeof context==="object"){
      message=String(context.error||context.message||context.msg||message);
     }
-    if(/EMAIL_ALREADY_IN_USE|duplicate key|unique constraint|23505|users_email_partial_key|email_exists|already registered|already exists|email.*in use|database error updating user/i.test(message))
-     throw Error(en?"This email address is already used by another account. Please enter a different email address.":"البريد الإلكتروني ده مستخدم بالفعل في حساب آخر. من فضلك استخدم بريدًا إلكترونيًا مختلفًا.");
+    if(/EMAIL_ALREADY_IN_USE_BY_OTHER_BRANCH/i.test(message))
+     throw Error(en?"This email is already used by another branch manager. Please change the email address and try again.":"البريد الإلكتروني مستخدم بالفعل في حساب مدير فرع آخر. برجاء تغييره والمحاولة مرة أخرى.");
+    if(/EMAIL_ALREADY_IN_USE|duplicate key|unique constraint|23505|users_email_partial_key|email_exists|user_already_exists|already registered|already been registered|already exists|already in use|email.*(in use|taken|used|registered)|database error updating user/i.test(message))
+     throw Error(en?"This email address is already used by another account. Please enter a different email address.":"البريد الإلكتروني مستخدم بالفعل في حساب آخر. برجاء تغييره والمحاولة مرة أخرى.");
+    if(/EMAIL_CHECK_FAILED/i.test(message))
+     throw Error(en?"Could not verify this email address right now. Please try again.":"تعذر التحقق من البريد الإلكتروني حاليًا. برجاء المحاولة مرة أخرى.");
     if(/MANAGER_AUTH_UPDATE_FAILED/i.test(message))
-     throw Error(en?"The manager login details could not be updated. Please check the email and password, then try again. If the problem continues, contact the system administrator.":"تعذر تحديث بيانات دخول مدير الفرع. راجع البريد الإلكتروني وكلمة المرور وحاول مرة أخرى. لو المشكلة استمرت، تواصل مع مسؤول النظام.");
+     throw Error(en?"Could not update the manager login details. Check the email and password and try again.":"تعذر تحديث بيانات دخول مدير الفرع. تأكد من صحة البريد الإلكتروني وكلمة المرور وحاول مرة أخرى.");
     if(/Edge Function returned a non-2xx status code|FunctionsHttpError|FunctionsRelayError|non-2xx/i.test(message))
      throw Error(en?"The manager account update was not completed. Please try again. If the problem continues, contact the system administrator.":"لم تكتمل عملية تعديل حساب مدير الفرع. حاول مرة أخرى، ولو المشكلة استمرت تواصل مع مسؤول النظام.");
     throw error;
@@ -16073,5 +16077,45 @@ html:root:root body #login#login#login button:not(.danger):not(.delete):not(.btn
  color:#34483F!important;
  -webkit-text-fill-color:#34483F!important;
  stroke:#34483F!important;
+}
+</style>
+
+
+<style id="novaro-final-clear-mint-buttons-v3">
+/* Clear, consistent mint tone across every application button and interaction state. */
+:root{
+ --g:#AEE8C8!important;--deep:#A0DDBB!important;--success:#AEE8C8!important;
+ --accent:#AEE8C8!important;--mint:#BCEBD1!important;
+ --nv-btn-primary:#AEE8C8!important;--nv-btn-primary-deep:#A0DDBB!important;
+ --nv-btn-soft-bg:#AEE8C8!important;--nv-btn-soft-text:#28543E!important;
+ --nv-btn-border:#83CBA4!important;
+}
+html body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]),
+html body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]),
+html body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]){
+ background:#AEE8C8!important;background-color:#AEE8C8!important;background-image:none!important;
+ border:1px solid #83CBA4!important;border-color:#83CBA4!important;
+ color:#28543E!important;-webkit-text-fill-color:#28543E!important;
+ box-shadow:0 2px 7px rgba(40,110,72,.13)!important;
+ filter:none!important;opacity:1!important;
+}
+html body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]),
+html body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]),
+html body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]){
+ background:#A0DDBB!important;background-color:#A0DDBB!important;background-image:none!important;
+ border-color:#72BF95!important;color:#234B37!important;-webkit-text-fill-color:#234B37!important;
+ box-shadow:0 0 0 2px rgba(114,191,149,.24)!important;filter:none!important;opacity:1!important;
+}
+html body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):active,
+html body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):active,
+html body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):active{
+ background:#94D5B1!important;background-color:#94D5B1!important;background-image:none!important;
+ border-color:#69B88D!important;color:#234B37!important;-webkit-text-fill-color:#234B37!important;
+ box-shadow:inset 0 1px 2px rgba(35,75,55,.10)!important;transform:none!important;
+}
+html body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) :is(span,strong,svg),
+html body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) :is(span,strong,svg),
+html body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) :is(span,strong,svg){
+ color:inherit!important;-webkit-text-fill-color:currentColor!important;stroke:currentColor!important;
 }
 </style>
