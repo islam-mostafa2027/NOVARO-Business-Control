@@ -8547,23 +8547,29 @@ function editBranchManagerAccount(id){
    const display_name=$("editManagerName").value.trim(),display_name_en=$("editManagerNameEn").value.trim(),email=$("editManagerEmail").value.trim().toLowerCase(),password=$("editManagerPassword").value;
    if(!display_name||!display_name_en||!email)throw Error(en?"Enter both manager names and email.":"اكتب اسم المدير بالعربية والإنجليزية والبريد الإلكتروني.");
    if(password&&password.length<8)throw Error(en?"Password must be at least 8 characters.":"كلمة المرور لازم تكون 8 أحرف على الأقل.");
-   const explainManagerSaveError=(error)=>{
-    const message=String(error?.message||error||"");
+   const explainManagerSaveError=async(error)=>{
+    let message=String(error?.message||error||"");
+    const context=error?.context;
+    if(context&&typeof context.json==="function"){
+     try{const payload=await context.clone().json();message=String(payload?.error||payload?.message||payload?.msg||message)}catch{}
+    }else if(context&&typeof context==="object"){
+     message=String(context.error||context.message||context.msg||message);
+    }
     if(/duplicate key|users_email_partial_key|email_exists|already registered|already exists|database error updating user/i.test(message))
      throw Error(en?"This email address is already used by another account. Please enter a different email address.":"البريد الإلكتروني ده مستخدم بالفعل في حساب آخر. من فضلك استخدم بريدًا إلكترونيًا مختلفًا.");
     throw error;
    };
    if(isManager){
     const authChanges={};if(email!==String(user.email||"").toLowerCase())authChanges.email=email;if(password)authChanges.password=password;
-    if(Object.keys(authChanges).length){const authUpdate=await db.auth.updateUser(authChanges);if(authUpdate.error)explainManagerSaveError(authUpdate.error)}
+    if(Object.keys(authChanges).length){const authUpdate=await db.auth.updateUser(authChanges);if(authUpdate.error)await explainManagerSaveError(authUpdate.error)}
     const profileUpdate=await db.from("profiles").update({display_name,display_name_en,updated_at:new Date().toISOString()}).eq("id",user.id).select("id").maybeSingle();
     if(profileUpdate.error)throw profileUpdate.error;if(!profileUpdate.data)throw Error(en?"Could not update your profile name.":"تعذر تحديث اسم الحساب. تحقق من صلاحيات الحساب.");
     profile.display_name=display_name;
    }else{
     const body={branch_id:id,display_name,display_name_en,email};if(password)body.password=password;
     const result=await db.functions.invoke("manage-branch-manager",{body});
-    if(result.data?.error)explainManagerSaveError(result.data.error);
-    if(result.error)explainManagerSaveError(result.error);
+    if(result.data?.error)await explainManagerSaveError(result.data.error);
+    if(result.error)await explainManagerSaveError(result.error);
    }
    await load();render();
   },en?"Save account":"حفظ الحساب");
