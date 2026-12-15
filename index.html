@@ -16032,90 +16032,63 @@ html body #app#app .comparative-page .comparative-table thead tr:nth-child(2) th
 
 
 
-<style id="novaro-final-mint-only-all-buttons-v2">
-/* Final application-wide rule: no dark-green button backgrounds in either appearance mode.
-   Destructive buttons keep their dedicated warning palette. */
+<style id="novaro-unified-bright-mint-all-buttons-v4">
+/* One bright mint treatment for every NOVARO button. Keep destructive actions distinct. */
 :root{
- --g:#CDEEDF!important;
- --deep:#BFE8D4!important;
- --success:#CDEEDF!important;
- --accent:#CDEEDF!important;
- --mint:#DDF4E8!important;
- --nv-btn-primary:#CDEEDF!important;
- --nv-btn-primary-deep:#BFE8D4!important;
- --nv-btn-soft-bg:#CDEEDF!important;
- --nv-btn-soft-text:#34483F!important;
- --nv-btn-border:#A8D9C1!important;
+ --g:#DFF5E9!important;
+ --deep:#DFF5E9!important;
+ --success:#DFF5E9!important;
+ --accent:#DFF5E9!important;
+ --mint:#DFF5E9!important;
+ --nv-btn-primary:#DFF5E9!important;
+ --nv-btn-primary-deep:#DFF5E9!important;
+ --nv-btn-soft-bg:#DFF5E9!important;
+ --nv-btn-soft-text:#216B55!important;
+ --nv-btn-border:#B9DFCF!important;
 }
-html:root:root body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]),
-html:root:root body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]),
-html:root:root body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]){
- background:#CDEEDF!important;
- background-color:#CDEEDF!important;
- background-image:none!important;
- border-color:#A8D9C1!important;
- color:#34483F!important;
- -webkit-text-fill-color:#34483F!important;
- box-shadow:none!important;
+html body #app button:not(.danger):not(.delete):not(.btn-danger):not(.btn-delete):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]),
+html body #login button:not(.danger):not(.delete):not(.btn-danger):not(.btn-delete):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]){
+ background:#DFF5E9!important;
+ background-color:#DFF5E9!important;
+ background-image:linear-gradient(145deg,#F2FFF8 0%,#DFF5E9 100%)!important;
+ border:1px solid #B9DFCF!important;
+ border-color:#B9DFCF!important;
+ color:#216B55!important;
+ -webkit-text-fill-color:#216B55!important;
+ box-shadow:0 3px 10px rgba(33,107,85,.12)!important;
  filter:none!important;
+ opacity:1!important;
 }
-html:root:root body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:active,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]),
-html:root:root body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:active,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]),
-html:root:root body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:active,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]){
- background:#BFE8D4!important;
- background-color:#BFE8D4!important;
- background-image:none!important;
- border-color:#9BCFB5!important;
- color:#34483F!important;
- -webkit-text-fill-color:#34483F!important;
- box-shadow:0 0 0 2px #BFE8D455!important;
+html body #app button:not(.danger):not(.delete):not(.btn-danger):not(.btn-delete):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:active,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"],[aria-expanded="true"]),
+html body #login button:not(.danger):not(.delete):not(.btn-danger):not(.btn-delete):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:active,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"],[aria-expanded="true"]){
+ background:#DFF5E9!important;
+ background-color:#DFF5E9!important;
+ background-image:linear-gradient(145deg,#F2FFF8 0%,#DFF5E9 100%)!important;
+ border-color:#B9DFCF!important;
+ color:#216B55!important;
+ -webkit-text-fill-color:#216B55!important;
+ box-shadow:0 3px 10px rgba(33,107,85,.12)!important;
  filter:none!important;
+ opacity:1!important;
+ transform:none!important;
 }
-html:root:root body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) *,
-html:root:root body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) *,
-html:root:root body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) *{
- color:#34483F!important;
- -webkit-text-fill-color:#34483F!important;
- stroke:#34483F!important;
+html body #app button:not(.danger):not(.delete):not(.btn-danger):not(.btn-delete):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) :is(span,strong,svg),
+html body #login button:not(.danger):not(.delete):not(.btn-danger):not(.btn-delete):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) :is(span,strong,svg){
+ color:inherit!important;
+ -webkit-text-fill-color:currentColor!important;
 }
-</style>
-
-
-<style id="novaro-final-clear-mint-buttons-v3">
-/* Clear, consistent mint tone across every application button and interaction state. */
-:root{
- --g:#AEE8C8!important;--deep:#A0DDBB!important;--success:#AEE8C8!important;
- --accent:#AEE8C8!important;--mint:#BCEBD1!important;
- --nv-btn-primary:#AEE8C8!important;--nv-btn-primary-deep:#A0DDBB!important;
- --nv-btn-soft-bg:#AEE8C8!important;--nv-btn-soft-text:#28543E!important;
- --nv-btn-border:#83CBA4!important;
-}
-html body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]),
-html body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]),
-html body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]){
- background:#AEE8C8!important;background-color:#AEE8C8!important;background-image:none!important;
- border:1px solid #83CBA4!important;border-color:#83CBA4!important;
- color:#28543E!important;-webkit-text-fill-color:#28543E!important;
- box-shadow:0 2px 7px rgba(40,110,72,.13)!important;
- filter:none!important;opacity:1!important;
-}
-html body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]),
-html body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]),
-html body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]){
- background:#A0DDBB!important;background-color:#A0DDBB!important;background-image:none!important;
- border-color:#72BF95!important;color:#234B37!important;-webkit-text-fill-color:#234B37!important;
- box-shadow:0 0 0 2px rgba(114,191,149,.24)!important;filter:none!important;opacity:1!important;
-}
-html body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):active,
-html body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):active,
-html body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):active{
- background:#94D5B1!important;background-color:#94D5B1!important;background-image:none!important;
- border-color:#69B88D!important;color:#234B37!important;-webkit-text-fill-color:#234B37!important;
- box-shadow:inset 0 1px 2px rgba(35,75,55,.10)!important;transform:none!important;
-}
-html body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) :is(span,strong,svg),
-html body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) :is(span,strong,svg),
-html body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) :is(span,strong,svg){
- color:inherit!important;-webkit-text-fill-color:currentColor!important;stroke:currentColor!important;
+/* The notification button is the visual reference: match its bright mint in either theme. */
+html[data-novaro-mode="light"] body #app .app-header.novaro-header-column .header-clock-panel .notification-wrap > button#novaroAuditBell.novaro-notification-control,
+html[data-novaro-mode="dark"] body #app .app-header.novaro-header-column .header-clock-panel .notification-wrap > button#novaroAuditBell.novaro-notification-control,
+html[data-novaro-mode="light"] body #app .app-header.novaro-header-column .header-clock-panel .notification-wrap > button#novaroAuditBell.novaro-notification-control:is(:hover,:focus,:focus-visible,:active),
+html[data-novaro-mode="dark"] body #app .app-header.novaro-header-column .header-clock-panel .notification-wrap > button#novaroAuditBell.novaro-notification-control:is(:hover,:focus,:focus-visible,:active){
+ background:#DFF5E9!important;
+ background-color:#DFF5E9!important;
+ background-image:linear-gradient(145deg,#F2FFF8 0%,#DFF5E9 100%)!important;
+ border:1px solid #B9DFCF!important;
+ border-color:#B9DFCF!important;
+ color:#216B55!important;
+ -webkit-text-fill-color:#216B55!important;
+ box-shadow:0 3px 10px rgba(33,107,85,.12)!important;
 }
 </style>
