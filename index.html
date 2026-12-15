@@ -8563,6 +8563,10 @@ function editBranchManagerAccount(id){
     }
     if(/EMAIL_ALREADY_IN_USE|duplicate key|unique constraint|23505|users_email_partial_key|email_exists|already registered|already exists|email.*in use|database error updating user/i.test(message))
      throw Error(en?"This email address is already used by another account. Please enter a different email address.":"البريد الإلكتروني ده مستخدم بالفعل في حساب آخر. من فضلك استخدم بريدًا إلكترونيًا مختلفًا.");
+    if(/MANAGER_AUTH_UPDATE_FAILED/i.test(message))
+     throw Error(en?"The manager login details could not be updated. Please check the email and password, then try again. If the problem continues, contact the system administrator.":"تعذر تحديث بيانات دخول مدير الفرع. راجع البريد الإلكتروني وكلمة المرور وحاول مرة أخرى. لو المشكلة استمرت، تواصل مع مسؤول النظام.");
+    if(/Edge Function returned a non-2xx status code|FunctionsHttpError|FunctionsRelayError|non-2xx/i.test(message))
+     throw Error(en?"The manager account update was not completed. Please try again. If the problem continues, contact the system administrator.":"لم تكتمل عملية تعديل حساب مدير الفرع. حاول مرة أخرى، ولو المشكلة استمرت تواصل مع مسؤول النظام.");
     throw error;
    };
    if(isManager){
@@ -16022,3 +16026,52 @@ html body #app#app .comparative-page .comparative-table thead tr:nth-child(2) th
 }
 </style>
 
+
+
+<style id="novaro-final-mint-only-all-buttons-v2">
+/* Final application-wide rule: no dark-green button backgrounds in either appearance mode.
+   Destructive buttons keep their dedicated warning palette. */
+:root{
+ --g:#CDEEDF!important;
+ --deep:#BFE8D4!important;
+ --success:#CDEEDF!important;
+ --accent:#CDEEDF!important;
+ --mint:#DDF4E8!important;
+ --nv-btn-primary:#CDEEDF!important;
+ --nv-btn-primary-deep:#BFE8D4!important;
+ --nv-btn-soft-bg:#CDEEDF!important;
+ --nv-btn-soft-text:#34483F!important;
+ --nv-btn-border:#A8D9C1!important;
+}
+html:root:root body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]),
+html:root:root body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]),
+html:root:root body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]){
+ background:#CDEEDF!important;
+ background-color:#CDEEDF!important;
+ background-image:none!important;
+ border-color:#A8D9C1!important;
+ color:#34483F!important;
+ -webkit-text-fill-color:#34483F!important;
+ box-shadow:none!important;
+ filter:none!important;
+}
+html:root:root body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:active,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]),
+html:root:root body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:active,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]),
+html:root:root body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]):is(:hover,:active,:focus,:focus-visible,.active,.selected,.is-selected,[aria-pressed="true"],[aria-current="page"]){
+ background:#BFE8D4!important;
+ background-color:#BFE8D4!important;
+ background-image:none!important;
+ border-color:#9BCFB5!important;
+ color:#34483F!important;
+ -webkit-text-fill-color:#34483F!important;
+ box-shadow:0 0 0 2px #BFE8D455!important;
+ filter:none!important;
+}
+html:root:root body #app#app#app button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) *,
+html:root:root body #appLayout#appLayout#appLayout button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) *,
+html:root:root body #login#login#login button:not(.danger):not(.delete):not(.btn-danger):not(.delete-btn):not(.branch-delete-btn):not([data-danger="true"]) *{
+ color:#34483F!important;
+ -webkit-text-fill-color:#34483F!important;
+ stroke:#34483F!important;
+}
+</style>
